@@ -260,338 +260,97 @@ building_wsg_stage = {
 	}
 }
 #农业部门
-building_wsg_agricultural_department = {
-	base_buildtime = 360
-	planet_limit = 1
-	building_sets = {
-		farming
-	}
-	category = resource
-	
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 800
-		}
-		upkeep = {
-			energy = 8
-		}
-	}
-	
-	planet_modifier = {
-		planet_farmers_food_produces_add = 2
-		district_farming_max_add = 3
-	}
-	triggered_planet_modifier = {
-		potential = { colony_type = col_farming }
-		planet_farmers_food_produces_add = 1
-	}
-	triggered_desc = {
-		trigger = {
-			NOT= {colony_type = col_farming }
-		}
-		text = wg_col_farming_notice
-	}
-	
-	prerequisites = {
-		"tech_building_wsg_base_resources_department"
-	}
-	upgrades = {
-		building_wsg_agricultural_department_2
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_resource_department_building
+	WSG_KEY = building_wsg_agricultural_department              # 建筑 ID
+	WSG_SET = farming                                           # 建筑集合与区划名
+	WSG_MODE = farming                                          # 类型变体（farming/mining/generator）
+	WSG_TIER = 1                                                # 建筑等级（1/2，自动计算造时、造价、维护与加成）
+	WSG_JOB_PLURAL = farmers                                    # 岗位产出修正复数
+	WSG_RES = food                                              # 产出资源 ID
+	WSG_COL_TYPE = col_farming                                  # 主专精星球类型 ID
+	WSG_DESC_KEY = wg_col_farming_notice                        # 非专精提示本地化键
+	WSG_TECH = tech_building_wsg_base_resources_department      # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                       # 是否含升级目标（yes/no）
+	WSG_UPGRADE = building_wsg_agricultural_department_2        # 升级目标建筑 ID
 }
 #农业部门
-building_wsg_agricultural_department_2 = {
-	base_buildtime = 720
-	can_build = no
-	building_sets = {
-		farming
-	}
-	category = resource
-	
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 1500
-		}
-		upkeep = {
-			energy = 15
-			sr_pantsu = 2
-		}
-	}
-	
-	planet_modifier = {
-		planet_farmers_food_produces_add = 5
-		district_farming_max_add = 5
-		planet_max_districts_add = 2
-	}
-	triggered_planet_modifier = {
-		potential = { colony_type = col_farming }
-		planet_farmers_food_produces_add = 2
-	}
-	triggered_desc = {
-		trigger = {
-			NOT= {colony_type = col_farming }
-		}
-		text = wg_col_farming_notice_2
-	}
-	
-	prerequisites = {
-		"tech_building_wsg_base_resources_department_2"
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_resource_department_building
+	WSG_KEY = building_wsg_agricultural_department_2                # 建筑 ID
+	WSG_SET = farming                                               # 建筑集合与区划名
+	WSG_MODE = farming                                              # 类型变体（farming/mining/generator）
+	WSG_TIER = 2                                                    # 建筑等级（1/2，自动计算造时、造价、维护与加成）
+	WSG_JOB_PLURAL = farmers                                        # 岗位产出修正复数
+	WSG_RES = food                                                  # 产出资源 ID
+	WSG_COL_TYPE = col_farming                                      # 主专精星球类型 ID
+	WSG_DESC_KEY = wg_col_farming_notice_2                          # 非专精提示本地化键
+	WSG_TECH = tech_building_wsg_base_resources_department_2        # 前置科技 ID
+	WSG_HAS_UPGRADE = no                                            # 是否含升级目标（yes/no）
+	WSG_UPGRADE = none                                              # 升级目标建筑 ID
 }
 #矿业部门
-building_wsg_minerals_department = {
-	base_buildtime = 360
-	planet_limit = 1
-	building_sets = {
-		mining
-	}
-	category = resource
-	
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 800
-		}
-		upkeep = {
-			energy = 8
-		}
-	}
-	
-	planet_modifier = {
-		planet_miners_minerals_produces_add = 2
-		district_mining_max_add = 3
-	}
-	#轨道采矿站
-	triggered_planet_modifier = {
-		potential = { uses_district_set = habitat }
-		district_mining_max_add = -3
-		planet_miners_minerals_produces_add = 1
-	}
-	triggered_planet_modifier = {
-		potential = { 
-			OR = {
-				colony_type = col_mining 
-				colony_type = col_habitat_mining
-			}	
-		}
-		planet_miners_minerals_produces_add = 1
-	}
-	triggered_desc = {
-		trigger = {
-			NOR = {
-				colony_type = col_mining 
-				colony_type = col_habitat_mining
-			}
-		}
-		text = wg_col_mining_notice
-	}
-	
-	prerequisites = {
-		"tech_building_wsg_base_resources_department"
-	}
-	upgrades = {
-		building_wsg_minerals_department_2
-	}
+inline_script = {
+	script = wsg_buildings/wsg_resource_department_building
+	WSG_KEY = building_wsg_minerals_department                  # 建筑 ID
+	WSG_SET = mining                                            # 建筑集合与区划名
+	WSG_MODE = mining                                           # 类型变体（farming/mining/generator）
+	WSG_TIER = 1                                                # 建筑等级（1/2，自动计算造时、造价、维护与加成）
+	WSG_JOB_PLURAL = miners                                     # 岗位产出修正复数
+	WSG_RES = minerals                                          # 产出资源 ID
+	WSG_COL_TYPE = col_mining                                   # 主专精星球类型 ID
+	WSG_DESC_KEY = wg_col_mining_notice                         # 非专精提示本地化键
+	WSG_TECH = tech_building_wsg_base_resources_department      # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                       # 是否含升级目标（yes/no）
+	WSG_UPGRADE = building_wsg_minerals_department_2            # 升级目标建筑 ID
 }
 
 #矿业部门
-building_wsg_minerals_department_2 = {
-	base_buildtime = 720
-	can_build = no
-
-	category = resource
-	building_sets = {
-		mining
-	}
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 1500
-		}
-		upkeep = {
-			energy = 15
-			sr_pantsu = 2
-		}
-	}
-	
-	planet_modifier = {
-		planet_miners_minerals_produces_add = 5
-		district_mining_max_add = 5
-		planet_max_districts_add = 2
-	}
-	#轨道采矿站
-	triggered_planet_modifier = {
-		potential = { uses_district_set = habitat }
-		district_mining_max_add = -5
-		planet_miners_minerals_produces_add = 1
-	}
-	triggered_planet_modifier = {
-		potential = { 
-			OR = {
-				colony_type = col_mining 
-				colony_type = col_habitat_mining
-			}	
-		}
-		planet_miners_minerals_produces_add = 2
-	}
-	triggered_desc = {
-		trigger = {
-			NOR = {
-				colony_type = col_mining 
-				colony_type = col_habitat_mining
-			}
-		}
-		text = wg_col_mining_notice_2
-	}
-	
-	prerequisites = {
-		"tech_building_wsg_base_resources_department_2"
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_resource_department_building
+	WSG_KEY = building_wsg_minerals_department_2                    # 建筑 ID
+	WSG_SET = mining                                                # 建筑集合与区划名
+	WSG_MODE = mining                                               # 类型变体（farming/mining/generator）
+	WSG_TIER = 2                                                    # 建筑等级（1/2，自动计算造时、造价、维护与加成）
+	WSG_JOB_PLURAL = miners                                         # 岗位产出修正复数
+	WSG_RES = minerals                                              # 产出资源 ID
+	WSG_COL_TYPE = col_mining                                       # 主专精星球类型 ID
+	WSG_DESC_KEY = wg_col_mining_notice_2                           # 非专精提示本地化键
+	WSG_TECH = tech_building_wsg_base_resources_department_2        # 前置科技 ID
+	WSG_HAS_UPGRADE = no                                            # 是否含升级目标（yes/no）
+	WSG_UPGRADE = none                                              # 升级目标建筑 ID
 }
 
 #发电
-building_wsg_power_department = {
-	base_buildtime = 360
-	planet_limit = 1
-	building_sets = {
-		generator
-	}
-	category = resource
-	
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 800
-		}
-		upkeep = {
-			energy = 10
-		}
-	}
-	
-	planet_modifier = {
-		planet_technician_energy_produces_add = 2
-		district_generator_max_add = 3
-		planet_buildings_energy_upkeep_mult = -0.05
-	}
-	#轨道发电站
-	triggered_planet_modifier = {
-		potential = { uses_district_set = habitat }
-		district_generator_max_add = -3
-		planet_technician_energy_produces_add = 1
-	}
-	triggered_planet_modifier = {
-		potential = { 
-			OR = {
-				colony_type = col_generator 
-				colony_type = col_habitat_energy 
-			}	
-		}
-		planet_technician_energy_produces_add = 1
-	}
-	triggered_desc = {
-		trigger = {
-			NOR = {
-				colony_type = col_generator 
-				colony_type = col_habitat_energy 
-			}
-		}
-		text = wg_col_generator_notice
-	}
-	
-	prerequisites = {
-		"tech_building_wsg_base_resources_department"
-	}	
-	upgrades = {
-		building_wsg_power_department_2
-	}
+inline_script = {
+	script = wsg_buildings/wsg_resource_department_building
+	WSG_KEY = building_wsg_power_department                     # 建筑 ID
+	WSG_SET = generator                                         # 建筑集合与区划名
+	WSG_MODE = generator                                        # 类型变体（farming/mining/generator）
+	WSG_TIER = 1                                                # 建筑等级（1/2，自动计算造时、造价、维护与加成）
+	WSG_JOB_PLURAL = technician                                 # 岗位产出修正复数
+	WSG_RES = energy                                            # 产出资源 ID
+	WSG_COL_TYPE = col_generator                                # 主专精星球类型 ID
+	WSG_DESC_KEY = wg_col_generator_notice                      # 非专精提示本地化键
+	WSG_TECH = tech_building_wsg_base_resources_department      # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                       # 是否含升级目标（yes/no）
+	WSG_UPGRADE = building_wsg_power_department_2               # 升级目标建筑 ID
 }
 
 #发电
-building_wsg_power_department_2 = {
-	base_buildtime = 720
-	can_build = no
-	building_sets = {
-		generator
-	}
-	category = resource
-	
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 1500
-		}
-		upkeep = {
-			energy = 20
-			sr_pantsu = 2
-		}
-	}
-	
-	planet_modifier = {
-		planet_technician_energy_produces_add = 5
-		district_generator_max_add = 5
-		planet_buildings_energy_upkeep_mult = -0.10
-		planet_max_districts_add = 2
-	}
-	#轨道发电站
-	triggered_planet_modifier = {
-		potential = { uses_district_set = habitat }
-		district_generator_max_add = -5
-		planet_technician_energy_produces_add = 1
-	}
-	triggered_planet_modifier = {
-		potential = { 
-			OR = {
-				colony_type = col_generator 
-				colony_type = col_habitat_energy 
-			}	
-		}
-		planet_technician_energy_produces_add = 2
-	}
-	triggered_desc = {
-		trigger = {
-			NOR = {
-				colony_type = col_generator 
-				colony_type = col_habitat_energy 
-			}
-		}
-		text = wg_col_generator_notice_2
-	}
-	
-	prerequisites = {
-		"tech_building_wsg_base_resources_department_2"
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_resource_department_building
+	WSG_KEY = building_wsg_power_department_2                       # 建筑 ID
+	WSG_SET = generator                                             # 建筑集合与区划名
+	WSG_MODE = generator                                            # 类型变体（farming/mining/generator）
+	WSG_TIER = 2                                                    # 建筑等级（1/2，自动计算造时、造价、维护与加成）
+	WSG_JOB_PLURAL = technician                                     # 岗位产出修正复数
+	WSG_RES = energy                                                # 产出资源 ID
+	WSG_COL_TYPE = col_generator                                    # 主专精星球类型 ID
+	WSG_DESC_KEY = wg_col_generator_notice_2                        # 非专精提示本地化键
+	WSG_TECH = tech_building_wsg_base_resources_department_2        # 前置科技 ID
+	WSG_HAS_UPGRADE = no                                            # 是否含升级目标（yes/no）
+	WSG_UPGRADE = none                                              # 升级目标建筑 ID
 }
 
 # building_wg_psi = {

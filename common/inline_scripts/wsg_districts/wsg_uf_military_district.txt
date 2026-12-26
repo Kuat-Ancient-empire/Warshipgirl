@@ -1,0 +1,51 @@
+# 联舰军事区划完整顶层模板（普通/环世界/自动 4 合 1，数值按 WSG_TIER 自动计算）
+# 参数说明：
+#   WSG_KEY          ：区划 ID
+#   WSG_TIER         ：生态位档位（1=天幕世界 / 2=环世界，自动计算造价、维护费、住房与岗位）
+#   WSG_BUILDTIME    ：建造时间（auto_uf_military 为 1600，其余 720，显式保留）
+#   WSG_ZONE_SLOT    ：专精槽位 ID
+#   WSG_DISTRICT_SET ：区划集 ID
+#   WSG_CONVERT_KIND ：转换名单类型（world / rw）
+#   WSG_CONVERT_PAIR ：互转的目标区划 ID
+$WSG_KEY$ = {
+	base_buildtime = $WSG_BUILDTIME$
+	icon = district_uf_military
+	zone_slots = { $WSG_ZONE_SLOT$ }
+	show_on_uncolonized = {
+		exists = from
+		OR = {
+			uses_district_set = $WSG_DISTRICT_SET$
+		}
+	}
+	inline_script = {
+		script = wsg_districts/wsg_potential_district_set
+		WSG_DISTRICT_SET = $WSG_DISTRICT_SET$
+	}
+	conversion_ratio = 1
+	inline_script = {
+		script = wsg_districts/sub/wsg_uf_mil_convert_$WSG_CONVERT_KIND$
+		WSG_CONVERT_PAIR = $WSG_CONVERT_PAIR$
+	}
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = @[ 1000 * $WSG_TIER$ ]
+			sr_uf = @[ 50 * $WSG_TIER$ + 50 ]
+		}
+		upkeep = {
+			inline_script = wsg_districts/sub/wsg_uf_mil_energy_$WSG_TIER$
+			sr_uf = @[ 3 * $WSG_TIER$ + 2 ]
+		}
+	}
+	planet_modifier = {
+		planet_housing_add = @[ 1500 * $WSG_TIER$ - 500 ]
+		job_uf_hm_soldier_add = @[ 100 * $WSG_TIER$ + 100 ]
+		job_uf_admin_add = @[ 600 * $WSG_TIER$ ]
+	}
+	triggered_desc = {
+		text = job_uf_admin_effect_desc
+	}
+	triggered_desc = {
+		text = job_uf_hm_soldier_effect_desc
+	}
+}

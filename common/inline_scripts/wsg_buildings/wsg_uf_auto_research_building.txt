@@ -1,0 +1,109 @@
+# 联舰自动科研完整建筑模板（1/2/3 级合一，规律数值按 WSG_TIER 自动计算）
+# 参数说明：
+#   WSG_KEY           ：建筑 ID
+#   WSG_ICON          ：图标 ID
+#   WSG_TIER          ：建筑等级（1/2/3；自动计算造时=360/480/720、基础科研=25/50/100、自动缩放=5/10/20、缩放维护=2/3/5、能量维护=15/20/30、稀有维护=无/1/3）
+#   WSG_COST_MINERALS ：矿物造价（450/500/500，显式保留）
+#   WSG_COST_UF       ：联舰资源造价（20/50/50，显式保留）
+#   WSG_COL_PROD      ：自动星球专精额外三项科研产出（10/20/50 非规律，显式保留）
+#   WSG_UP1_PROD      ：升级科技 1 额外三项科研产出（15/20/50，显式保留）
+#   WSG_UP2_PROD      ：升级科技 2 额外三项科研产出（25/50/80，显式保留）
+#   WSG_UP3_PROD      ：升级科技 3 额外三项科研产出（35/80/170，显式保留）
+#   WSG_CENTER_PROD   ：搭配科学中心额外三项科研产出（70/150/300，显式保留）
+#   WSG_MULT          ：建筑科研产出百分比加成（0.005/0.02/0.03 非线性，显式保留）
+#   WSG_IS_UPGRADED   ：是否为升级态（yes 含 can_build=no、科技前置与稀有维护）
+#   WSG_TECH          ：前置科技 ID（T1 传 none）
+#   WSG_HAS_UPGRADE   ：是否可继续升级（yes / no）
+#   WSG_UPGRADE_TARGET：升级目标建筑 ID（T3 传 none）
+$WSG_KEY$ = {
+	base_buildtime = @[ 360 - 60 * $WSG_TIER$ + 60 * $WSG_TIER$ * $WSG_TIER$ ]
+	icon = $WSG_ICON$
+	inline_script = {
+		script = wsg_buildings/sub/wsg_uf_auto_res_tier_$WSG_IS_UPGRADED$
+		WSG_TECH = $WSG_TECH$
+	}
+	category = research
+	inline_script = "buildings/wg_building_sets_all"
+	inline_script = {
+		script = wsg_buildings/wsg_potential_owner_auth_no_slave
+		WSG_AUTHORITY = auth_united_fleet
+	}
+	planet_modifier = {
+		planet_buildings_physics_research_produces_mult = $WSG_MULT$
+		planet_buildings_society_research_produces_mult = $WSG_MULT$
+		planet_buildings_engineering_research_produces_mult = $WSG_MULT$
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = $WSG_COST_MINERALS$
+			sr_uf = $WSG_COST_UF$
+		}
+		produces = {
+			physics_research = @[ 25 - 12.5 * $WSG_TIER$ + 12.5 * $WSG_TIER$ * $WSG_TIER$ ]
+			society_research = @[ 25 - 12.5 * $WSG_TIER$ + 12.5 * $WSG_TIER$ * $WSG_TIER$ ]
+			engineering_research = @[ 25 - 12.5 * $WSG_TIER$ + 12.5 * $WSG_TIER$ * $WSG_TIER$ ]
+		}
+		produces = {
+			multiplier = auto_building_upgrade
+			physics_research = @[ 5 - 2.5 * $WSG_TIER$ + 2.5 * $WSG_TIER$ * $WSG_TIER$ ]
+			society_research = @[ 5 - 2.5 * $WSG_TIER$ + 2.5 * $WSG_TIER$ * $WSG_TIER$ ]
+			engineering_research = @[ 5 - 2.5 * $WSG_TIER$ + 2.5 * $WSG_TIER$ * $WSG_TIER$ ]
+		}
+		upkeep = {
+			multiplier = auto_building_upgrade
+			energy = @[ 2 - 0.5 * $WSG_TIER$ + 0.5 * $WSG_TIER$ * $WSG_TIER$ ]
+		}
+		produces = {
+			trigger = {
+				colony_type = col_uf_auto_world
+			}
+			physics_research = $WSG_COL_PROD$
+			society_research = $WSG_COL_PROD$
+			engineering_research = $WSG_COL_PROD$
+		}
+		produces = {
+			trigger = {
+				owner = { has_technology = tech_uf_research_upgrade_1 }
+			}
+			physics_research = $WSG_UP1_PROD$
+			society_research = $WSG_UP1_PROD$
+			engineering_research = $WSG_UP1_PROD$
+		}
+		produces = {
+			trigger = {
+				owner = { has_technology = tech_uf_research_upgrade_2 }
+			}
+			physics_research = $WSG_UP2_PROD$
+			society_research = $WSG_UP2_PROD$
+			engineering_research = $WSG_UP2_PROD$
+		}
+		produces = {
+			trigger = {
+				owner = { has_technology = tech_uf_research_upgrade_3 }
+			}
+			physics_research = $WSG_UP3_PROD$
+			society_research = $WSG_UP3_PROD$
+			engineering_research = $WSG_UP3_PROD$
+		}
+		upkeep = {
+			energy = @[ 15 - 2.5 * $WSG_TIER$ + 2.5 * $WSG_TIER$ * $WSG_TIER$ ]
+			inline_script = {
+				script = wsg_buildings/sub/wsg_uf_auto_res_rare_$WSG_IS_UPGRADED$
+				WSG_TIER = $WSG_TIER$
+			}
+		}
+		produces = {
+			trigger = {
+				has_building = building_uf_science_center
+			}
+			physics_research = $WSG_CENTER_PROD$
+			society_research = $WSG_CENTER_PROD$
+			engineering_research = $WSG_CENTER_PROD$
+		}
+	}
+	inline_script = {
+		script = wsg_buildings/sub/wsg_research_upgrade_$WSG_HAS_UPGRADE$
+		WSG_UPGRADE = $WSG_UPGRADE_TARGET$
+	}
+}

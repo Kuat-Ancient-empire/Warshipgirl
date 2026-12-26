@@ -1,183 +1,65 @@
 #深海建造器
-building_sh_assembly_plant = {
-	base_buildtime = 240
-	planet_limit = 1
-
-	category = pop_assembly
-	
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_shenhai	
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-	}
-
-	building_sets = {
-		government
-		urban
-	}
-
-	convert_to = {
-		"building_sh_nano_assembly_plant"
-	}
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_1
-	triggered_planet_modifier = {
-		bonus_pop_growth = 1
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 250
-		}
-		upkeep = {
-			minerals = 2
-			energy = 2
-		}
-		upkeep = {
-			trigger = {
-				exists = assembling_species
-				assembling_species = {
-					OR = {
-						has_trait = sh_trait_building2E
-						has_trait = sh_trait_building22E
-					}
-				}
-			}
-			sr_se = 5
-		}
-	}	
-	
-	prerequisites = {
-		"tech_sh_assembly"
-	}
-	
-	upgrades = {
-		building_sh_assembly_plantU
-	}
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_sh_assembly_plant                    # 建筑 ID
+	WSG_VARIANT = sh                                        # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = no                                        # 是否显式输出 icon（yes/no）
+	WSG_ICON = none                                         # 图标 ID
+	WSG_BUILDTIME = 240                                     # 建造时间
+	WSG_LEVEL = 1                                           # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 0                                             # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 250                                      # 矿物建造成本
+	WSG_COST_RARE_ON = none                                 # 稀有资源造价子模板
+	WSG_COST_RARE_V = 0                                     # 额外稀有资源造价数量
+	WSG_UPK_BASE = 2                                        # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = none                                 # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_sh_nano_assembly_plant      # 主 convert_to 目标
+	WSG_CONVERT_ALT = none                                  # 次 convert_to 目标
+	WSG_TECH = tech_sh_assembly                             # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                   # 是否可升级（yes/no）
+	WSG_UPGRADE = building_sh_assembly_plantU               # 升级目标建筑 ID
 }
 
 #深海建造器MK2
-building_sh_assembly_plantU = {
-	base_buildtime = 240
-	can_build = no
-
-	category = pop_assembly
-	building_sets = {
-		government
-		urban
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_shenhai	
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-	}
-	allow = {
-		pop_amount >= 1000
-	}	
-
-	convert_to = {
-		"building_sh_nano_assembly_plantU"
-	}
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_2
-	triggered_planet_modifier = {
-		bonus_pop_growth = 2
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-		}
-		upkeep = {
-			minerals = 10
-			energy = 10
-			sr_pantsu = 1
-		}
-		upkeep = {
-			trigger = {
-				exists = assembling_species
-				assembling_species = {
-					OR = {
-						has_trait = sh_trait_building2E
-						has_trait = sh_trait_building22E
-					}
-				}
-			}
-			sr_se = 5
-		}
-	}	
-
-	upgrades = {
-		building_sh_assembly_plantF
-	}
-	
-	prerequisites = {
-		"tech_sh_assembly2"
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_sh_assembly_plantU                   # 建筑 ID
+	WSG_VARIANT = sh                                        # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = no                                        # 是否显式输出 icon（yes/no）
+	WSG_ICON = none                                         # 图标 ID
+	WSG_BUILDTIME = 240                                     # 建造时间
+	WSG_LEVEL = 2                                           # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 1000                                          # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 500                                      # 矿物建造成本
+	WSG_COST_RARE_ON = none                                 # 稀有资源造价子模板
+	WSG_COST_RARE_V = 0                                     # 额外稀有资源造价数量
+	WSG_UPK_BASE = 10                                       # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = pantsu                               # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_sh_nano_assembly_plantU     # 主 convert_to 目标
+	WSG_CONVERT_ALT = none                                  # 次 convert_to 目标
+	WSG_TECH = tech_sh_assembly2                            # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                   # 是否可升级（yes/no）
+	WSG_UPGRADE = building_sh_assembly_plantF               # 升级目标建筑 ID
 }
 
 #深海建造器MK3
-building_sh_assembly_plantF = {
-	base_buildtime = 400
-	can_build = no
-	building_sets = {
-		government
-		urban
-	}
-	category = pop_assembly
-	
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_shenhai	
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-	}
-	allow = {
-		pop_amount >= 2000
-	}	
-
-	convert_to = {
-		"building_sh_nano_assembly_plantF"
-	}
-
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_4
-	triggered_planet_modifier = {
-		bonus_pop_growth = 3
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 800
-			sr_se = 40
-		}
-		upkeep = {
-			minerals = 15
-			energy = 15
-			sr_pantsu = 1
-			sr_se = 1
-		}
-		upkeep = {
-			trigger = {
-				exists = assembling_species
-				assembling_species = {
-					OR = {
-						has_trait = sh_trait_building2E
-						has_trait = sh_trait_building22E
-					}
-				}
-			}
-			sr_se = 5
-		}
-	}	
-	
-	prerequisites = {
-		"tech_sh_assembly3"
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_sh_assembly_plantF                   # 建筑 ID
+	WSG_VARIANT = sh                                        # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = no                                        # 是否显式输出 icon（yes/no）
+	WSG_ICON = none                                         # 图标 ID
+	WSG_BUILDTIME = 400                                     # 建造时间
+	WSG_LEVEL = 3                                           # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 2000                                          # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 800                                      # 矿物建造成本
+	WSG_COST_RARE_ON = se                                   # 稀有资源造价子模板
+	WSG_COST_RARE_V = 40                                    # 额外稀有资源造价数量
+	WSG_UPK_BASE = 15                                       # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = se_pantsu                            # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_sh_nano_assembly_plantF     # 主 convert_to 目标
+	WSG_CONVERT_ALT = none                                  # 次 convert_to 目标
+	WSG_TECH = tech_sh_assembly3                            # 前置科技 ID
+	WSG_HAS_UPGRADE = no                                    # 是否可升级（yes/no）
+	WSG_UPGRADE = none                                      # 升级目标建筑 ID
 }

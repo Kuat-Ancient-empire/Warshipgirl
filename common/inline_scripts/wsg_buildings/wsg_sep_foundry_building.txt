@@ -1,0 +1,64 @@
+# S飞升合金重工厂完整建筑模板（1/2 级合一，全部数值按 WSG_TIER 自动计算）
+# 参数说明：
+#   WSG_KEY         ：建筑 ID
+#   WSG_TIER        ：建筑等级（1/2，自动计算造时、岗位、产出、造价、维护费与 AI 合金产出）
+#   WSG_HAS_UPGRADE ：是否可升级（yes / no）
+#   WSG_UPGRADE     ：升级目标建筑 ID（2 级填 none）
+$WSG_KEY$ = {
+	base_buildtime = @[ 240 + 120 * $WSG_TIER$ ]
+	category = manufacturing
+	inline_script = wsg_buildings/sub/wsg_sep_fdy_tier_$WSG_TIER$
+	building_sets = {
+		government
+		industrial
+		factory
+		foundry
+	}
+	inline_script = {
+		script = wsg_buildings/wsg_potential_owner_auth_no_slave
+		WSG_AUTHORITY = auth_warshipgirls
+	}
+	planet_modifier = {
+		job_sep_foundry_add = @[ 100 * $WSG_TIER$ ]
+		planet_metallurgists_alloys_produces_add = @[ 0.25 * $WSG_TIER$ ]
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = @[ 3000 - 500 * $WSG_TIER$ ]
+			sr_se = @[ 120 + 30 * $WSG_TIER$ ]
+		}
+		upkeep = {
+			energy = @[ 20 + 10 * $WSG_TIER$ ]
+			sr_se = @[ 2 + 3 * $WSG_TIER$ ]
+		}
+	}
+	prerequisites = {
+		"tech_$WSG_KEY$"
+	}
+	inline_script = {
+		script = wsg_buildings/sub/wsg_dept_upgrade_$WSG_HAS_UPGRADE$
+		WSG_UPGRADE = $WSG_UPGRADE$
+	}
+	triggered_desc = {
+		trigger = {
+			is_planet_class = pc_wsg_port
+		}
+		text = sep_foundry_pc_port_effect
+	}
+	triggered_desc = {
+		trigger = {
+			is_planet_class = pc_ringworld_habitable_wsg
+		}
+		text = sep_foundry_pc_rw_wsg_effect_desc
+	}
+	triggered_desc = {
+		text = job_sep_foundry_effect_desc
+	}
+	ai_resource_production = {
+		alloys = @[ 5 * $WSG_TIER$ ]
+		trigger = {
+			always = yes
+		}
+	}
+}

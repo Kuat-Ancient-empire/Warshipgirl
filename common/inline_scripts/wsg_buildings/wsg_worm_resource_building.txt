@@ -1,0 +1,105 @@
+# 螺旋三件套完整建筑模板（farming / mining / generator）
+# 参数说明：
+#   WSG_KEY         ：建筑 ID
+#   WSG_VARIANT     ：类型变体（farming / mining / generator）
+#   WSG_DISTRICT    ：区划类型（farming / mining / generator）
+#   WSG_JOB_KEY     ：普通帝国岗位修正键前缀（farmer / miner / technician）
+#   WSG_JOB_PLURAL  ：产出加成岗位复数（farmers / miners / technician）
+#   WSG_RES         ：产出资源 ID（food / minerals / energy）
+#   WSG_FE_JOB      ：堕落圣卫岗位后缀（farm / mine / generator）
+#   WSG_DRONE_JOB   ：格式塔岗位 ID（agri_drone / mining_drone / technician_drone）
+$WSG_KEY$ = {
+	base_buildtime = @b2_time
+	category = resource
+	planet_limit = 1
+	empire_limit = {
+		base = 1
+		modifier = {
+			factor = $WSG_KEY$_allow
+		}
+	}
+	inline_script = "buildings/wg_building_sets_all"
+	inline_script = wsg_buildings/sub/wsg_worm_head_$WSG_VARIANT$
+	potential = {
+		exists = owner
+		owner = {
+			check_variable = { which = $WSG_KEY$_allow value > 0 }
+		}
+	}
+	planet_modifier = {
+		district_$WSG_DISTRICT$_max_add = 5
+		planet_$WSG_JOB_PLURAL$_$WSG_RES$_produces_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_fallen_empire_spiritualist = no
+			}
+		}
+		modifier = {
+			job_$WSG_JOB_KEY$_add = 500
+		}
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_fallen_empire_spiritualist = yes }
+		}
+		modifier = {
+			job_fe_acolyte_$WSG_FE_JOB$_add = 500
+		}
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_gestalt = yes }
+		}
+		modifier = {
+			job_$WSG_DRONE_JOB$_add = 500
+		}
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = @b2_minerals
+		}
+		inline_script = wsg_buildings/sub/wsg_worm_cost_$WSG_VARIANT$
+		upkeep = {
+			energy = 5
+		}
+	}
+	prerequisites = {
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_gestalt = yes }
+		}
+		text = job_$WSG_DRONE_JOB$_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+				is_fallen_empire_spiritualist = no
+			}
+		}
+		text = job_$WSG_JOB_KEY$_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_fallen_empire_spiritualist = yes }
+		}
+		text = job_fe_acolyte_$WSG_FE_JOB$_effect_desc
+	}
+	ai_resource_production = {
+		$WSG_RES$ = 3
+		trigger = {
+			always = yes
+		}
+	}
+}

@@ -1,0 +1,74 @@
+# 联舰科研完整建筑模板（1/2/3 级合一，已统一 modifier 包裹，等差/常规数值按 WSG_TIER 计算）
+# 参数说明：
+#   WSG_KEY          ：建筑 ID
+#   WSG_TIER         ：建筑等级（1/2/3；自动计算造时=360/480/720、sr_uf造价=20/50/80、能量维护=5/10/15、稀有维护=无/1/3、基础岗位=100/200/300）
+#   WSG_IS_UPGRADED  ：是否为升级态（yes / no）
+#   WSG_COST_MIN     ：矿物造价（400/300/500 非线性，显式保留）
+#   WSG_HAS_UPGRADE  ：是否可升级（yes / no）
+#   WSG_UPGRADE      ：升级目标建筑 ID（T3 填 none）
+#   WSG_TECH         ：前置科技 ID（T1 填 none）
+#   WSG_MULT         ：科研岗位产出百分比加成（0.005/0.02/0.03 非线性，显式保留）
+#   WSG_UPG_JOB      ：升级科技 2 后额外三类基础科研岗位数量（100/200/200 封顶，显式保留）
+#   WSG_UPG_UF_JOB_ON：升级科技 2 后是否额外增加联舰研究员（yes / no）
+$WSG_KEY$ = {
+	base_buildtime = @[ 360 - 60 * $WSG_TIER$ + 60 * $WSG_TIER$ * $WSG_TIER$ ]
+	icon = $WSG_KEY$
+	inline_script = {
+		script = wsg_buildings/sub/wsg_uf_res_upgraded_$WSG_IS_UPGRADED$
+		WSG_TECH = $WSG_TECH$
+	}
+	building_sets = {
+		government
+		research
+	}
+	category = research
+	inline_script = {
+		script = wsg_buildings/wsg_potential_owner_auth_no_slave
+		WSG_AUTHORITY = auth_united_fleet
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = $WSG_COST_MIN$
+			sr_uf = @[ -10 + 30 * $WSG_TIER$ ]
+		}
+		upkeep = {
+			inline_script = {
+				script = wsg_buildings/sub/wsg_uf_auto_res_rare_$WSG_IS_UPGRADED$
+				WSG_TIER = $WSG_TIER$
+			}
+			energy = @[ 5 * $WSG_TIER$ ]
+		}
+	}
+	inline_script = {
+		script = wsg_buildings/sub/wsg_research_upgrade_$WSG_HAS_UPGRADE$
+		WSG_UPGRADE = $WSG_UPGRADE$
+	}
+	planet_modifier = {
+		job_uf_researcher_add = @[ 100 * $WSG_TIER$ ]
+		job_physicist_add = @[ 100 * $WSG_TIER$ ]
+		job_biologist_add = @[ 100 * $WSG_TIER$ ]
+		job_engineer_add = @[ 100 * $WSG_TIER$ ]
+		planet_jobs_physics_research_produces_mult = $WSG_MULT$
+		planet_jobs_society_research_produces_mult = $WSG_MULT$
+		planet_jobs_engineering_research_produces_mult = $WSG_MULT$
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_technology = tech_uf_research_upgrade_2 }
+		}
+		modifier = {
+			job_physicist_add = $WSG_UPG_JOB$
+			job_biologist_add = $WSG_UPG_JOB$
+			job_engineer_add = $WSG_UPG_JOB$
+			inline_script = wsg_buildings/sub/wsg_uf_res_extra_uf_$WSG_UPG_UF_JOB_ON$
+		}
+	}
+	triggered_desc = {
+		text = job_researcher_effect_desc
+	}
+	triggered_desc = {
+		text = job_uf_researcher_effect_desc
+	}
+}

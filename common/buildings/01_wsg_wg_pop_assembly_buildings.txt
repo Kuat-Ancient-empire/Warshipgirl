@@ -1,302 +1,129 @@
 #港区建造器
-building_warshipgirl_assembly_plant = {
-	base_buildtime = 240
-	planet_limit = 1
-	category = pop_assembly
-	potential = {
-		exists = owner
-		owner = {
-			has_authority = auth_warshipgirls
-			NOR = {
-				has_ascension_perk = ap_project_s
-				has_ascension_perk = ap_become_the_gray
-			}
-		}
-	}
-	building_sets = {
-		government
-		urban
-	}
-	convert_to = {
-		"building_warshipgirl_senergy_assembly_plant"
-		"building_warshipgirl_nano_assembly_plant"
-	}
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_1
-	triggered_planet_modifier = {
-		bonus_pop_growth = 1
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 300
-		}
-		upkeep = {
-			minerals = 5
-			energy = 5
-		}
-	}
-	prerequisites = {
-		"tech_warshipgirl_assembly_plant"
-	}
-	upgrades = {
-		building_warshipgirl_assembly_plantU
-	}
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_warshipgirl_assembly_plant                       # 建筑 ID
+	WSG_VARIANT = wg                                                    # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = no                                                    # 是否显式输出 icon（yes/no）
+	WSG_ICON = none                                                     # 图标 ID
+	WSG_BUILDTIME = 240                                                 # 建造时间
+	WSG_LEVEL = 1                                                       # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 0                                                         # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 300                                                  # 矿物建造成本
+	WSG_COST_RARE_ON = none                                             # 稀有资源造价子模板
+	WSG_COST_RARE_V = 0                                                 # 额外稀有资源造价数量
+	WSG_UPK_BASE = 5                                                    # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = none                                             # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_warshipgirl_senergy_assembly_plant      # 主 convert_to 目标
+	WSG_CONVERT_ALT = building_warshipgirl_nano_assembly_plant          # 次 convert_to 目标
+	WSG_TECH = tech_warshipgirl_assembly_plant                          # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                               # 是否可升级（yes/no）
+	WSG_UPGRADE = building_warshipgirl_assembly_plantU                  # 升级目标建筑 ID
 }
 
-building_warshipgirl_assembly_plantU = {
-	base_buildtime = 480
-	can_build = no
-	category = pop_assembly
-	potential = {
-		exists = owner
-		owner = {
-			has_authority = auth_warshipgirls
-			NOR = {
-				has_ascension_perk = ap_project_s
-				has_ascension_perk = ap_become_the_gray
-			}
-		}
-	}
-	building_sets = {
-		government
-		urban
-	}
-	allow = {
-		pop_amount >= 1400
-	}
-	convert_to = {
-		"building_warshipgirl_senergy_assembly_plantU"
-		"building_warshipgirl_nano_assembly_plantU"
-	}
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_2
-	triggered_planet_modifier = {
-		bonus_pop_growth = 2
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-			sr_pantsu = 50
-		}
-		upkeep = {
-			minerals = 10
-			energy = 10
-			sr_pantsu = 1
-		}
-	}
-	upgrades = {
-		building_warshipgirl_assembly_plantF
-	}
-	prerequisites = {
-		"tech_warshipgirl_assembly_plantU"
-	}
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_warshipgirl_assembly_plantU                      # 建筑 ID
+	WSG_VARIANT = wg                                                    # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = no                                                    # 是否显式输出 icon（yes/no）
+	WSG_ICON = none                                                     # 图标 ID
+	WSG_BUILDTIME = 480                                                 # 建造时间
+	WSG_LEVEL = 2                                                       # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 1400                                                      # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 500                                                  # 矿物建造成本
+	WSG_COST_RARE_ON = pantsu                                           # 稀有资源造价子模板
+	WSG_COST_RARE_V = 50                                                # 额外稀有资源造价数量
+	WSG_UPK_BASE = 10                                                   # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = pantsu                                           # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_warshipgirl_senergy_assembly_plantU     # 主 convert_to 目标
+	WSG_CONVERT_ALT = building_warshipgirl_nano_assembly_plantU         # 次 convert_to 目标
+	WSG_TECH = tech_warshipgirl_assembly_plantU                         # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                               # 是否可升级（yes/no）
+	WSG_UPGRADE = building_warshipgirl_assembly_plantF                  # 升级目标建筑 ID
 }
 
-building_warshipgirl_assembly_plantF = {
-	base_buildtime = 640
-	can_build = no
-	category = pop_assembly
-	potential = {
-		exists = owner
-		owner = {
-			has_authority = auth_warshipgirls
-			NOR = {
-				has_ascension_perk = ap_project_s
-				has_ascension_perk = ap_become_the_gray
-			}
-		}
-	}
-	building_sets = {
-		government
-		urban
-	}
-	allow = {
-		pop_amount >= 1900
-	}
-	convert_to = {
-		"building_warshipgirl_senergy_assembly_plantF"
-		"building_warshipgirl_nano_assembly_plantF"
-	}
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_4	
-	triggered_planet_modifier = {
-		bonus_pop_growth = 3
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-			sr_neo = 50
-		}
-		upkeep = {
-			minerals = 15
-			energy = 15
-			sr_neo = 1
-			sr_pantsu = 1
-		}
-	}
-	prerequisites = {
-		"tech_warshipgirl_assembly_plantF"
-	}
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_warshipgirl_assembly_plantF                      # 建筑 ID
+	WSG_VARIANT = wg                                                    # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = no                                                    # 是否显式输出 icon（yes/no）
+	WSG_ICON = none                                                     # 图标 ID
+	WSG_BUILDTIME = 640                                                 # 建造时间
+	WSG_LEVEL = 3                                                       # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 1900                                                      # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 500                                                  # 矿物建造成本
+	WSG_COST_RARE_ON = neo                                              # 稀有资源造价子模板
+	WSG_COST_RARE_V = 50                                                # 额外稀有资源造价数量
+	WSG_UPK_BASE = 15                                                   # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = neo_pantsu                                       # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_warshipgirl_senergy_assembly_plantF     # 主 convert_to 目标
+	WSG_CONVERT_ALT = building_warshipgirl_nano_assembly_plantF         # 次 convert_to 目标
+	WSG_TECH = tech_warshipgirl_assembly_plantF                         # 前置科技 ID
+	WSG_HAS_UPGRADE = no                                                # 是否可升级（yes/no）
+	WSG_UPGRADE = none                                                  # 升级目标建筑 ID
 }
 
 ###########################################
 ##            S飞升建造器                 ##
 ###########################################
-building_warshipgirl_senergy_assembly_plant = {
-	base_buildtime = 240
-	planet_limit = 1
-	category = pop_assembly
-	icon = building_warshipgirl_assembly_plant
-	potential = {
-		exists = owner
-		owner = {
-			has_authority = auth_warshipgirls
-			has_ascension_perk = ap_project_s
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-	}
-	building_sets = {
-		government
-		urban
-	}
-	convert_to = { "building_warshipgirl_nano_assembly_plant" }
-	triggered_planet_modifier = {
-		bonus_pop_growth = 1
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}	
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_1	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 300
-		}
-		upkeep = {
-			minerals = 5
-			energy = 5
-		}
-		upkeep = {
-			trigger = {
-				exists = assembling_species
-				assembling_species = {
-					has_trait = wsg_trait_mass_assembly
-				}
-			}
-			sr_se = 5
-		}
-	}
-	prerequisites = {
-		"tech_warshipgirl_assembly_plant"
-	}
-	upgrades = {
-		building_warshipgirl_senergy_assembly_plantU
-	}
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_warshipgirl_senergy_assembly_plant           # 建筑 ID
+	WSG_VARIANT = wgs                                               # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = yes                                               # 是否显式输出 icon（yes/no）
+	WSG_ICON = building_warshipgirl_assembly_plant                  # 图标 ID
+	WSG_BUILDTIME = 240                                             # 建造时间
+	WSG_LEVEL = 1                                                   # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 0                                                     # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 300                                              # 矿物建造成本
+	WSG_COST_RARE_ON = none                                         # 稀有资源造价子模板
+	WSG_COST_RARE_V = 0                                             # 额外稀有资源造价数量
+	WSG_UPK_BASE = 5                                                # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = none                                         # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_warshipgirl_nano_assembly_plant     # 主 convert_to 目标
+	WSG_CONVERT_ALT = none                                          # 次 convert_to 目标
+	WSG_TECH = tech_warshipgirl_assembly_plant                      # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                           # 是否可升级（yes/no）
+	WSG_UPGRADE = building_warshipgirl_senergy_assembly_plantU      # 升级目标建筑 ID
 }
 
-building_warshipgirl_senergy_assembly_plantU = {
-	base_buildtime = 480
-	can_build = no
-	category = pop_assembly
-	potential = {
-		exists = owner
-		owner = {
-			has_authority = auth_warshipgirls
-			has_ascension_perk = ap_project_s
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-	}
-	building_sets = {
-		government
-		urban
-	}
-	allow = {
-		pop_amount >= 1400
-	}
-	convert_to = { "building_warshipgirl_nano_assembly_plantU" }
-	triggered_planet_modifier = {
-		bonus_pop_growth = 2
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_2
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-			sr_pantsu = 50
-		}
-		upkeep = {
-			minerals = 10
-			energy = 10
-			sr_pantsu = 1
-		}
-		upkeep = {
-			trigger = {
-				exists = assembling_species
-				assembling_species = {
-					has_trait = wsg_trait_mass_assembly
-				}
-			}
-			sr_se = 5
-		}
-	}
-	upgrades = {
-		building_warshipgirl_senergy_assembly_plantF
-	}
-	prerequisites = {
-		"tech_warshipgirl_assembly_plantU"
-	}
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_warshipgirl_senergy_assembly_plantU              # 建筑 ID
+	WSG_VARIANT = wgs                                                   # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = no                                                    # 是否显式输出 icon（yes/no）
+	WSG_ICON = none                                                     # 图标 ID
+	WSG_BUILDTIME = 480                                                 # 建造时间
+	WSG_LEVEL = 2                                                       # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 1400                                                      # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 500                                                  # 矿物建造成本
+	WSG_COST_RARE_ON = pantsu                                           # 稀有资源造价子模板
+	WSG_COST_RARE_V = 50                                                # 额外稀有资源造价数量
+	WSG_UPK_BASE = 10                                                   # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = pantsu                                           # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_warshipgirl_nano_assembly_plantU        # 主 convert_to 目标
+	WSG_CONVERT_ALT = none                                              # 次 convert_to 目标
+	WSG_TECH = tech_warshipgirl_assembly_plantU                         # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                               # 是否可升级（yes/no）
+	WSG_UPGRADE = building_warshipgirl_senergy_assembly_plantF          # 升级目标建筑 ID
 }
 
-building_warshipgirl_senergy_assembly_plantF = {
-	base_buildtime = 640
-	can_build = no
-	category = pop_assembly
-	potential = {
-		exists = owner
-		owner = {
-			has_authority = auth_warshipgirls
-			has_ascension_perk = ap_project_s
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-	}
-	building_sets = {
-		government
-		urban
-	}
-	allow = {
-		pop_amount >= 1900
-	}
-	convert_to = { "building_warshipgirl_nano_assembly_plantF" }
-	triggered_planet_modifier = {
-		bonus_pop_growth = 3
-		multiplier = planet.value:wg_planet_pop_assembly_average_int
-	}
-	custom_tooltip = wg_planet_pop_assembly_average_int_tooltip_4	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-			sr_se = 50
-		}
-		upkeep = {
-			minerals = 15
-			energy = 15
-			sr_se = 1
-			sr_pantsu = 1
-		}
-		upkeep = {
-			trigger = {
-				exists = assembling_species
-				assembling_species = {
-					has_trait = wsg_trait_mass_assembly
-				}
-			}
-			sr_se = 5
-		}
-	}
-	prerequisites = {
-		"tech_warshipgirl_senergy_assembly_plantF"
-	}
+inline_script = {
+	script = wsg_buildings/wsg_assembly_plant_building
+	WSG_KEY = building_warshipgirl_senergy_assembly_plantF              # 建筑 ID
+	WSG_VARIANT = wgs                                                   # 政体变体（wg/wgs/sh）
+	WSG_ICON_ON = no                                                    # 是否显式输出 icon（yes/no）
+	WSG_ICON = none                                                     # 图标 ID
+	WSG_BUILDTIME = 640                                                 # 建造时间
+	WSG_LEVEL = 3                                                       # 建筑阶数（1/2/3，驱动准入、成长值与 tooltip）
+	WSG_POP = 1900                                                      # 人口门槛（1 阶忽略）
+	WSG_COST_MIN = 500                                                  # 矿物建造成本
+	WSG_COST_RARE_ON = se                                               # 稀有资源造价子模板
+	WSG_COST_RARE_V = 50                                                # 额外稀有资源造价数量
+	WSG_UPK_BASE = 15                                                   # 矿物/能量基础维护费（深海 1 级特例为 2）
+	WSG_UPK_RARE_MOD = se_pantsu                                        # 额外稀有资源维护模式
+	WSG_CONVERT_MAIN = building_warshipgirl_nano_assembly_plantF        # 主 convert_to 目标
+	WSG_CONVERT_ALT = none                                              # 次 convert_to 目标
+	WSG_TECH = tech_warshipgirl_senergy_assembly_plantF                 # 前置科技 ID
+	WSG_HAS_UPGRADE = no                                                # 是否可升级（yes/no）
+	WSG_UPGRADE = none                                                  # 升级目标建筑 ID
 }

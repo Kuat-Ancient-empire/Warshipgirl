@@ -1,31 +1,31 @@
+# 港区/深海/S飞升科研建筑通用模板（9 合 1，按等级自动计算倍率与 AI 产出）
 # 参数说明：
-# WSG_BUILDING_KEY    ：建筑定义键名
-# WSG_TIER            ：建筑等级（自动计算岗位倍率=WSG_TIER、AI三科研=@[ 2 * WSG_TIER ]）
-# WSG_BUILDTIME       ：基础建造时间
-# WSG_CAN_BUILD       ：是否可直接建造（yes/no）
-# WSG_POT_MODE        ：准入条件子模板（wsg_base/sh/sep_t1/sep_high）
-# WSG_ALLOW_MODE      ：建造条件子模板（none/capital/pop1900）
-# WSG_CONVERT_MODE    ：转换目标子模板（wsg/gray）
-# WSG_CONVERT_SEP     ：转 S 飞后对应建筑（gray 模式填 none）
-# WSG_CONVERT_GRAY    ：转灰风后对应建筑
-# WSG_BONUS_MULT      ：三项科研产出加成倍率（数值如 0.01/0.015/0.02/0.025）
-# WSG_UPKEEP_MULT     ：研究者维护费修正（负数如 -0.01/-0.015/-0.02/-0.025）
-# WSG_JOB_KEY         ：专属研究员岗位修正键（如 job_wsg_researcher_add）
-# WSG_RES_MODE        ：造价子模板（t1/1rare/1rare_no_e/2rare）
-# WSG_COST_MINERALS   ：建造成本（矿物）
-# WSG_UPKEEP_ENERGY   ：维护费（能量币）
-# WSG_RARE_1          ：稀有资源1 ID（无则填 none）
-# WSG_COST_RARE_1     ：稀有资源1建造成本
-# WSG_UPKEEP_RARE_1   ：稀有资源1维护费
-# WSG_RARE_2          ：稀有资源2 ID（无则填 none）
-# WSG_COST_RARE_2     ：稀有资源2建造成本
-# WSG_UPKEEP_RARE_2   ：稀有资源2维护费
-# WSG_PREREQ          ：前置科技 ID
-# WSG_HAS_UPGRADE     ：是否有升级目标（yes/no）
-# WSG_UPGRADE         ：升级目标建筑 ID（无则填 none）
-# WSG_DESC_MODE       ：描述子模板（single/both）
-# WSG_JOB_DESC        ：岗位提示本地化键
-# WSG_EXTRA_MODE      ：额外修正子模板（none/sh_t3）
+#   WSG_BUILDING_KEY    ：建筑定义键名
+#   WSG_TIER            ：建筑等级（1/2/3，自动计算科研加成/维护费修正/岗位倍率与 AI 三科研产出）
+#   WSG_BUILDTIME       ：基础建造时间
+#   WSG_CAN_BUILD       ：是否可直接建造（yes/no）
+#   WSG_POT_MODE        ：准入条件子模板（wsg_base/sh/sep_t1/sep_high）
+#   WSG_ALLOW_MODE      ：建造条件子模板（none/capital/pop1900）
+#   WSG_CONVERT_MODE    ：转换目标子模板（wsg/gray）
+#   WSG_CONVERT_SEP     ：转 S 飞后对应建筑（gray 模式填 none）
+#   WSG_CONVERT_GRAY    ：转灰风后对应建筑
+#   WSG_BONUS_BASE      ：科研产出加成基准值（常规填 0.005；S 飞 2/3 级特例填 0.01）
+#   WSG_JOB_KEY         ：专属研究员岗位修正键（如 job_wsg_researcher_add）
+#   WSG_RES_MODE        ：造价子模板（t1/1rare/1rare_no_e/2rare）
+#   WSG_COST_MINERALS   ：建造成本（矿物）
+#   WSG_UPKEEP_ENERGY   ：维护费（能量币）
+#   WSG_RARE_1          ：稀有资源1 ID（无则填 none）
+#   WSG_COST_RARE_1     ：稀有资源1建造成本
+#   WSG_UPKEEP_RARE_1   ：稀有资源1维护费
+#   WSG_RARE_2          ：稀有资源2 ID（无则填 none）
+#   WSG_COST_RARE_2     ：稀有资源2建造成本
+#   WSG_UPKEEP_RARE_2   ：稀有资源2维护费
+#   WSG_PREREQ          ：前置科技 ID
+#   WSG_HAS_UPGRADE     ：是否有升级目标（yes/no）
+#   WSG_UPGRADE         ：升级目标建筑 ID（无则填 none）
+#   WSG_DESC_MODE       ：描述子模板（single/both）
+#   WSG_JOB_DESC        ：岗位提示本地化键
+#   WSG_EXTRA_MODE      ：额外修正子模板（none/sh_t3）
 $WSG_BUILDING_KEY$ = {
 	base_buildtime = $WSG_BUILDTIME$
 	inline_script = wsg_buildings/sub/wsg_research_can_build_$WSG_CAN_BUILD$
@@ -43,10 +43,10 @@ $WSG_BUILDING_KEY$ = {
 	}
 
 	planet_modifier = {
-		planet_jobs_physics_research_produces_mult = $WSG_BONUS_MULT$
-		planet_jobs_society_research_produces_mult = $WSG_BONUS_MULT$
-		planet_jobs_engineering_research_produces_mult = $WSG_BONUS_MULT$
-		planet_researchers_upkeep_mult = $WSG_UPKEEP_MULT$
+		planet_jobs_physics_research_produces_mult = @[ $WSG_BONUS_BASE$ + 0.005 * $WSG_TIER$ ]
+		planet_jobs_society_research_produces_mult = @[ $WSG_BONUS_BASE$ + 0.005 * $WSG_TIER$ ]
+		planet_jobs_engineering_research_produces_mult = @[ $WSG_BONUS_BASE$ + 0.005 * $WSG_TIER$ ]
+		planet_researchers_upkeep_mult = @[ 0 - $WSG_BONUS_BASE$ - 0.005 * $WSG_TIER$ ]
 	}
 
 	triggered_planet_modifier = {

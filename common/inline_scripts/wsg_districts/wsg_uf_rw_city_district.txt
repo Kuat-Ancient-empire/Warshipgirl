@@ -1,0 +1,50 @@
+# 联舰环世界居住区划完整顶层模板（普通/自动 2 合 1，全部数值按 WSG_TIER 自动计算）
+# 参数说明：
+#   WSG_KEY          ：区划 ID
+#   WSG_TIER         ：档位（1=环世界 / 2=自动环世界，自动计算造时、造价、维护费、住房与岗位）
+#   WSG_DISTRICT_SET ：区划集 ID
+#   WSG_CONVERT_PAIR ：互转目标区划 ID
+$WSG_KEY$ = {
+	base_buildtime = @[ 1080 * $WSG_TIER$ - 360 ]
+	icon = district_uf_housing
+	zone_slots = {
+		slot_wsg_city
+		slot_wsg_city_01
+		slot_wsg_city_02
+	}
+	show_on_uncolonized = {
+		exists = from
+		from = { is_regular_empire = yes }
+		uses_district_set = $WSG_DISTRICT_SET$
+	}
+	potential = {
+		exists = owner
+		uses_district_set = $WSG_DISTRICT_SET$
+	}
+	conversion_ratio = 1
+	convert_to = {
+		$WSG_CONVERT_PAIR$
+	}
+	inline_script = {
+		script = wsg_districts/wsg_resources_district_rare
+		WSG_COST_MINERALS = @[ 500 * $WSG_TIER$ + 1000 ]
+		WSG_RARE_RESOURCE = sr_uf
+		WSG_COST_RARE = 100
+		WSG_UPKEEP_RARE = @[ 2 * $WSG_TIER$ + 1 ]
+		WSG_HAS_ENERGY = yes
+		WSG_UPKEEP_ENERGY = @[ 5 * $WSG_TIER$ + 5 ]
+	}
+	planet_modifier = {
+		planet_housing_add = @[ 2000 * $WSG_TIER$ + 2000 ]
+		job_uf_entertainer_add = @[ 2000 * $WSG_TIER$ - 1000 ]
+		job_uf_food_writer_add = @[ 1500 * $WSG_TIER$ - 1000 ]
+		planet_stability_add = 5
+		planet_jobs_produces_mult = 0.05
+	}
+	triggered_desc = {
+		text = job_uf_entertainer_effect_desc
+	}
+	triggered_desc = {
+		text = job_uf_food_writer_effect_desc
+	}
+}

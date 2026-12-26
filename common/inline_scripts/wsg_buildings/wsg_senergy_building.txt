@@ -1,13 +1,12 @@
+# 深海能源工厂通用模板（1/2/3 级合一，按等级自动计算岗位、造价与维护费）
 # 参数说明：
-# WSG_BUILDING_KEY    ：建筑定义键名
-# WSG_TIER            ：建筑等级（自动计算合金造价=@[ 100 + 100 * WSG_TIER ]、AI sr_se=@[ 2 + 2 * WSG_TIER ]）
-# WSG_BUILDTIME       ：基础建造时间
-# WSG_POT_MODE        ：准入条件子模板（t1/high）
-# WSG_RES_MODE        ：等级造价与条件子模板（t1_only/t_high）
-# WSG_JOB_AMOUNT      ：深海能源岗数量
-# WSG_UPKEEP_ENERGY   ：基础能量维护费
-# WSG_HAS_UPGRADE     ：是否有升级目标（yes/no）
-# WSG_UPGRADE         ：升级目标建筑 ID（无则填 none）
+#   WSG_BUILDING_KEY    ：建筑定义键名
+#   WSG_TIER            ：建筑等级（1/2/3；自动计算岗位=200/400/700、能量维护=15/25/40、合金造价=200/300/400、AI sr_se=4/6/8）
+#   WSG_BUILDTIME       ：基础建造时间
+#   WSG_POT_MODE        ：准入条件子模板（t1/high）
+#   WSG_RES_MODE        ：等级造价与条件子模板（t1_only/t_high）
+#   WSG_HAS_UPGRADE     ：是否有升级目标（yes/no）
+#   WSG_UPGRADE         ：升级目标建筑 ID（无则填 none）
 $WSG_BUILDING_KEY$ = {
 	base_buildtime = $WSG_BUILDTIME$
 	category = manufacturing
@@ -26,14 +25,13 @@ $WSG_BUILDING_KEY$ = {
 	triggered_planet_modifier = {
 		potential = { exists = owner }
 		modifier = {
-			job_wsg_senergy_add = $WSG_JOB_AMOUNT$
+			job_wsg_senergy_add = @[ 100 + 50 * $WSG_TIER$ + 50 * $WSG_TIER$ * $WSG_TIER$ ]
 		}
 	}
 
 	inline_script = {
 		script = wsg_buildings/sub/wsg_senergy_$WSG_RES_MODE$
 		WSG_TIER = $WSG_TIER$
-		WSG_UPKEEP_ENERGY = $WSG_UPKEEP_ENERGY$
 	}
 
 	triggered_desc = {

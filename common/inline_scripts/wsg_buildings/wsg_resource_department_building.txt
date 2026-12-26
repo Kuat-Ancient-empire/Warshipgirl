@@ -1,0 +1,61 @@
+# 港区基础资源部门完整建筑模板（农业/矿业/发电 T1 & T2 六合一，数值按 WSG_TIER 自动计算）
+# 参数说明：
+#   WSG_KEY         ：建筑 ID
+#   WSG_SET         ：建筑集合与区划名（farming / mining / generator）
+#   WSG_MODE        ：类型变体（farming / mining / generator）
+#   WSG_TIER        ：建筑等级（1/2，自动计算造时、成本、维护费、岗位加成、区划上限与专精加成）
+#   WSG_JOB_PLURAL  ：岗位产出修正复数（farmers / miners / technician）
+#   WSG_RES         ：产出资源 ID（food / minerals / energy）
+#   WSG_COL_TYPE    ：主专精星球类型 ID（col_farming / col_mining / col_generator）
+#   WSG_DESC_KEY    ：非专精提示本地化键
+#   WSG_TECH        ：前置科技 ID
+#   WSG_HAS_UPGRADE ：是否含升级目标（yes / no）
+#   WSG_UPGRADE     ：升级目标建筑 ID（T2 填 none）
+$WSG_KEY$ = {
+	base_buildtime = @[ 360 * $WSG_TIER$ ]
+	inline_script = wsg_buildings/sub/wsg_dept_tier_$WSG_TIER$
+	building_sets = {
+		$WSG_SET$
+	}
+	category = resource
+	inline_script = {
+		script = wsg_buildings/wsg_potential_owner_auth_no_slave
+		WSG_AUTHORITY = auth_warshipgirls
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = @[ 100 + 700 * $WSG_TIER$ ]
+		}
+		upkeep = {
+			inline_script = {
+				script = wsg_buildings/sub/wsg_dept_energy_$WSG_MODE$
+				WSG_TIER = $WSG_TIER$
+			}
+			inline_script = wsg_buildings/sub/wsg_dept_upk_$WSG_TIER$
+		}
+	}
+	planet_modifier = {
+		planet_$WSG_JOB_PLURAL$_$WSG_RES$_produces_add = @[ -1 + 3 * $WSG_TIER$ ]
+		district_$WSG_SET$_max_add = @[ 1 + 2 * $WSG_TIER$ ]
+		inline_script = {
+			script = wsg_buildings/sub/wsg_dept_mod_extra_$WSG_MODE$_$WSG_TIER$
+			WSG_TIER = $WSG_TIER$
+		}
+	}
+	inline_script = {
+		script = wsg_buildings/sub/wsg_dept_trig_$WSG_MODE$
+		WSG_TIER = $WSG_TIER$
+		WSG_JOB_PLURAL = $WSG_JOB_PLURAL$
+		WSG_RES = $WSG_RES$
+		WSG_COL_TYPE = $WSG_COL_TYPE$
+		WSG_DESC_KEY = $WSG_DESC_KEY$
+	}
+	prerequisites = {
+		"$WSG_TECH$"
+	}
+	inline_script = {
+		script = wsg_buildings/sub/wsg_dept_upgrade_$WSG_HAS_UPGRADE$
+		WSG_UPGRADE = $WSG_UPGRADE$
+	}
+}

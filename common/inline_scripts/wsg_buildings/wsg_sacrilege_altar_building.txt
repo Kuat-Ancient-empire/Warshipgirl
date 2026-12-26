@@ -1,0 +1,24 @@
+# 渎圣祭坛完整建筑模板（1/2/3 基础态与 1_2/2_2/3_2 升级态六合一）
+# 参数说明：
+#   WSG_KEY       ：建筑定义键名
+#   WSG_STAGE     ：祭坛阶段（1=基础态 / 2=升级态）
+#   WSG_LEVEL     ：当前祭坛编号（1/2/3）
+#   WSG_ALLOW_MODE：升级态准入模式（flag=1_2 检查总旗标 / prev=检查前置建筑或旗标；阶段 1 忽略）
+#   WSG_PREV_LEVEL：前置祭坛编号（阶段 2 的 2_2/3_2 使用，其余填 0）
+#   WSG_STABILITY ：升级态稳定度加成（5/10/20 非线性，显式保留；阶段 1 忽略）
+#   WSG_AMENITIES ：升级态舒适度百分比加成（0.10/0.10/0.50 非线性，显式保留；阶段 1 忽略）
+#   WSG_PRODUCES  ：升级态全岗位产出百分比加成（0.10/0.20/0.70 非线性，显式保留；阶段 1 忽略）
+#   WSG_EVENT_ID  ：升级态建成触发事件 ID（阶段 1 填 none）
+$WSG_KEY$ = {
+	can_build = no
+	inline_script = {
+		script = wsg_buildings/sub/wsg_altar_stage_$WSG_STAGE$
+		WSG_LEVEL = $WSG_LEVEL$
+		WSG_ALLOW_MODE = $WSG_ALLOW_MODE$
+		WSG_PREV_LEVEL = $WSG_PREV_LEVEL$
+		WSG_STABILITY = $WSG_STABILITY$
+		WSG_AMENITIES = $WSG_AMENITIES$
+		WSG_PRODUCES = $WSG_PRODUCES$
+		WSG_EVENT_ID = $WSG_EVENT_ID$
+	}
+}

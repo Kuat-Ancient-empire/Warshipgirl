@@ -125,138 +125,26 @@ building_sep_factory = {
 }
 
 #合金厂1
-building_sep_foundry = {
-	base_buildtime = 360
-	category = manufacturing	
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
-	}
-	building_sets = {
-		government
-		industrial
-		factory
-		foundry
-	}
-	allow = {
-	}
-	
-	planet_modifier = {
-		job_sep_foundry_add = 100
-		planet_metallurgists_alloys_produces_add = 0.25
-	}
-
-	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 2500
-			sr_se = 150
-		}	
-		upkeep = {
-			energy = 30
-			sr_se = 5
-		}
-	}	
-	
-	prerequisites = {
-		"tech_building_sep_foundry"
-	}
-	upgrades = {
-		building_sep_foundry2
-	}
-	
-	triggered_desc = {
-		trigger = {
-			is_planet_class = pc_wsg_port
-		}
-		text = sep_foundry_pc_port_effect
-	}
-	triggered_desc = {
-		trigger = {
-			is_planet_class = pc_ringworld_habitable_wsg
-		}
-		text = sep_foundry_pc_rw_wsg_effect_desc
-	}
-	triggered_desc = {
-		text = job_sep_foundry_effect_desc
-	}
-
-	ai_resource_production = {
-		alloys = 5
-		trigger = {
-			always = yes
-		}
-	}
+inline_script = {
+	script = wsg_buildings/wsg_sep_foundry_building
+	WSG_KEY = building_sep_foundry          # 建筑 ID
+	WSG_TIER = 1                            # 建筑等级（1/2，自动计算造时、岗位、产出与造价维护）
+	WSG_HAS_UPGRADE = yes                   # 是否含升级目标（yes/no）
+	WSG_UPGRADE = building_sep_foundry2     # 升级目标建筑 ID
 }
-building_sep_foundry2 = {
-	base_buildtime = 480
-	category = manufacturing
-	can_build = no
-	building_sets = {
-		government
-		industrial
-		factory
-		foundry
-	}
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
-	}
-	allow = {
-		has_upgraded_capital = yes
-	}
-	
-	planet_modifier = {
-		job_sep_foundry_add = 200
-		planet_metallurgists_alloys_produces_add = 0.5
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 2000
-			sr_se = 180
-		}	
-		upkeep = {
-			energy = 40
-			sr_se = 8
-		}
-	}	
-	
-	prerequisites = {
-		"tech_building_sep_foundry2"
-	}
-	
-	triggered_desc = {
-		trigger = {
-			is_planet_class = pc_wsg_port
-		}
-		text = sep_foundry_pc_port_effect
-	}
-	triggered_desc = {
-		trigger = {
-			is_planet_class = pc_ringworld_habitable_wsg
-		}
-		text = sep_foundry_pc_rw_wsg_effect_desc
-	}
-	triggered_desc = {
-		text = job_sep_foundry_effect_desc
-	}
-
-	ai_resource_production = {
-		alloys = 10
-		trigger = {
-			always = yes
-		}
-	}
+inline_script = {
+	script = wsg_buildings/wsg_sep_foundry_building
+	WSG_KEY = building_sep_foundry2     # 建筑 ID
+	WSG_TIER = 2                        # 建筑等级（1/2，自动计算造时、岗位、产出与造价维护）
+	WSG_HAS_UPGRADE = no                # 是否含升级目标（yes/no）
+	WSG_UPGRADE = none                  # 升级目标建筑 ID
 }
 
 #一级科研
 inline_script = {
 	script = wsg_buildings/wsg_research_building
 	WSG_BUILDING_KEY = building_sep_research            # 建筑定义键名
-	WSG_TIER = 1                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_TIER = 1                                        # 建筑等级（自动计算倍率、维护费修正、岗位与 AI 产出）
 	WSG_BUILDTIME = 300                                 # 基础建造时间
 	WSG_CAN_BUILD = yes                                 # 是否可直接建造（yes/no）
 	WSG_POT_MODE = sep_t1                               # 准入条件子模板
@@ -264,8 +152,7 @@ inline_script = {
 	WSG_CONVERT_MODE = gray                             # 转换目标子模板
 	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
 	WSG_CONVERT_GRAY = building_gray_nano_research      # 转灰风后对应建筑
-	WSG_BONUS_MULT = @[ 0.005 + 0.005 * 1 ]             # 三项科研产出加成倍率
-	WSG_UPKEEP_MULT = @[ -0.005 - 0.005 * 1 ]           # 研究者维护费修正
+	WSG_BONUS_BASE = 0.005                              # 科研加成基准值（常规 0.005，S 飞 2/3 级为 0.01）
 	WSG_JOB_KEY = job_wsg_researcher_add                # 专属研究员岗位修正键
 	WSG_RES_MODE = t1                                   # 造价子模板
 	WSG_COST_MINERALS = 350                             # 建造成本（矿物）
@@ -286,7 +173,7 @@ inline_script = {
 inline_script = {
 	script = wsg_buildings/wsg_research_building
 	WSG_BUILDING_KEY = building_sep_research2           # 建筑定义键名
-	WSG_TIER = 2                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_TIER = 2                                        # 建筑等级（自动计算倍率、维护费修正、岗位与 AI 产出）
 	WSG_BUILDTIME = 360                                 # 基础建造时间
 	WSG_CAN_BUILD = no                                  # 是否可直接建造（yes/no）
 	WSG_POT_MODE = sep_high                             # 准入条件子模板
@@ -294,8 +181,7 @@ inline_script = {
 	WSG_CONVERT_MODE = gray                             # 转换目标子模板
 	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
 	WSG_CONVERT_GRAY = building_gray_nano_research2     # 转灰风后对应建筑
-	WSG_BONUS_MULT = @[ 0.01 * 2 ]                      # 三项科研产出加成倍率
-	WSG_UPKEEP_MULT = @[ -0.01 * 2 ]                    # 研究者维护费修正
+	WSG_BONUS_BASE = 0.01                               # 科研加成基准值（常规 0.005，S 飞 2/3 级为 0.01）
 	WSG_JOB_KEY = job_wsg_researcher_add                # 专属研究员岗位修正键
 	WSG_RES_MODE = 2rare                                # 造价子模板
 	WSG_COST_MINERALS = 400                             # 建造成本（矿物）
@@ -316,7 +202,7 @@ inline_script = {
 inline_script = {
 	script = wsg_buildings/wsg_research_building
 	WSG_BUILDING_KEY = building_sep_research3           # 建筑定义键名
-	WSG_TIER = 3                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_TIER = 3                                        # 建筑等级（自动计算倍率、维护费修正、岗位与 AI 产出）
 	WSG_BUILDTIME = 360                                 # 基础建造时间
 	WSG_CAN_BUILD = no                                  # 是否可直接建造（yes/no）
 	WSG_POT_MODE = sep_high                             # 准入条件子模板
@@ -324,8 +210,7 @@ inline_script = {
 	WSG_CONVERT_MODE = gray                             # 转换目标子模板
 	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
 	WSG_CONVERT_GRAY = building_gray_nano_research3     # 转灰风后对应建筑
-	WSG_BONUS_MULT = 0.025                              # 三项科研产出加成倍率
-	WSG_UPKEEP_MULT = -0.025                            # 研究者维护费修正
+	WSG_BONUS_BASE = 0.01                               # 科研加成基准值（常规 0.005，S 飞 2/3 级为 0.01）
 	WSG_JOB_KEY = job_wsg_researcher_add                # 专属研究员岗位修正键
 	WSG_RES_MODE = 2rare                                # 造价子模板
 	WSG_COST_MINERALS = 400                             # 建造成本（矿物）
@@ -347,36 +232,30 @@ inline_script = {
 inline_script = {
 	script = wsg_buildings/wsg_senergy_building
 	WSG_BUILDING_KEY = building_wsg_senergy_1       # 建筑定义键名
-	WSG_TIER = 1                                    # 建筑等级（自动计算合金造价与 AI sr_se 产出）
+	WSG_TIER = 1                                    # 建筑等级（1/2/3，自动计算岗位、维护费、造价与 AI 产出）
 	WSG_BUILDTIME = 800                             # 基础建造时间
 	WSG_POT_MODE = t1                               # 准入条件子模板
 	WSG_RES_MODE = t1_only                          # 等级造价与条件子模板
-	WSG_JOB_AMOUNT = 200                            # 深海能源岗数量
-	WSG_UPKEEP_ENERGY = 15                          # 基础能量维护费
 	WSG_HAS_UPGRADE = yes                           # 是否有升级目标（yes/no）
 	WSG_UPGRADE = building_wsg_senergy_2            # 升级目标建筑 ID
 }
 inline_script = {
 	script = wsg_buildings/wsg_senergy_building
 	WSG_BUILDING_KEY = building_wsg_senergy_2       # 建筑定义键名
-	WSG_TIER = 2                                    # 建筑等级（自动计算合金造价与 AI sr_se 产出）
+	WSG_TIER = 2                                    # 建筑等级（1/2/3，自动计算岗位、维护费、造价与 AI 产出）
 	WSG_BUILDTIME = 600                             # 基础建造时间
 	WSG_POT_MODE = high                             # 准入条件子模板
 	WSG_RES_MODE = t_high                           # 等级造价与条件子模板
-	WSG_JOB_AMOUNT = 400                            # 深海能源岗数量
-	WSG_UPKEEP_ENERGY = 25                          # 基础能量维护费
 	WSG_HAS_UPGRADE = yes                           # 是否有升级目标（yes/no）
 	WSG_UPGRADE = building_wsg_senergy_3            # 升级目标建筑 ID
 }
 inline_script = {
 	script = wsg_buildings/wsg_senergy_building
 	WSG_BUILDING_KEY = building_wsg_senergy_3       # 建筑定义键名
-	WSG_TIER = 3                                    # 建筑等级（自动计算合金造价与 AI sr_se 产出）
+	WSG_TIER = 3                                    # 建筑等级（1/2/3，自动计算岗位、维护费、造价与 AI 产出）
 	WSG_BUILDTIME = 600                             # 基础建造时间
 	WSG_POT_MODE = high                             # 准入条件子模板
 	WSG_RES_MODE = t_high                           # 等级造价与条件子模板
-	WSG_JOB_AMOUNT = 700                            # 深海能源岗数量
-	WSG_UPKEEP_ENERGY = 40                          # 基础能量维护费
 	WSG_HAS_UPGRADE = no                            # 是否有升级目标（yes/no）
 	WSG_UPGRADE = none                              # 升级目标建筑 ID
 }

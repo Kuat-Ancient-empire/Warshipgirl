@@ -448,454 +448,104 @@ building_uf_science_center = {
 }
 
 #科研站
-building_uf_research = {
-	base_buildtime = 360
-	icon = building_uf_research
-	building_sets = {
-		government
-		research
-	}
-	category = research
-	
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_united_fleet       # 要求的国家政体 ID
-	}
-			
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 400
-			sr_uf = 20
-		}	
-		upkeep = {
-			energy = 5
-		}
-	}
-	upgrades = {
-		"building_uf_research_2"
-	}
-	planet_modifier = {
-		job_uf_researcher_add = 100
-		job_physicist_add = 100 
-        job_biologist_add = 100 
-        job_engineer_add = 100
-		planet_jobs_physics_research_produces_mult = 0.005
-		planet_jobs_society_research_produces_mult = 0.005
-		planet_jobs_engineering_research_produces_mult = 0.005
-	}
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { has_technology = tech_uf_research_upgrade_2 }
-		}
-		modifier = {
-			job_physicist_add = 100 
-			job_biologist_add = 100 
-			job_engineer_add = 100
-		}
-	}
-	
-
-	triggered_desc = {
-		text = job_researcher_effect_desc
-	}
-    triggered_desc = {
-		text = job_uf_researcher_effect_desc
-	}	
-
+inline_script = {
+	script = wsg_buildings/wsg_uf_research_building
+	WSG_KEY = building_uf_research              # 建筑 ID
+	WSG_TIER = 1                                # 建筑等级（1/2/3，自动计算造时、sr_uf、维护与基础岗位）
+	WSG_IS_UPGRADED = no                        # 是否为升级态（yes/no）
+	WSG_COST_MIN = 400                          # 矿物造价（非线性保留）
+	WSG_HAS_UPGRADE = yes                       # 是否可升级（yes/no）
+	WSG_UPGRADE = building_uf_research_2        # 升级目标建筑 ID
+	WSG_TECH = none                             # 前置科技 ID
+	WSG_MULT = 0.005                            # 科研产出加成倍率（非线性保留）
+	WSG_UPG_JOB = 100                           # 升级科技 2 额外基础岗位（封顶 200）
+	WSG_UPG_UF_JOB_ON = no                      # 升级科技 2 是否加联舰研究员
 }
 #自动化科研站
-building_uf_auto_research = {
-	base_buildtime = 360
-	icon = building_uf_research_auto
-	inline_script = "buildings/wg_building_sets_all"
-	category = research
-	
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_united_fleet       # 要求的国家政体 ID
-	}
-
-	planet_modifier = {
-		planet_buildings_physics_research_produces_mult = 0.005
-		planet_buildings_society_research_produces_mult = 0.005
-		planet_buildings_engineering_research_produces_mult = 0.005
-	}
-			
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 450
-			sr_uf = 20
-		}
-		produces = {
-			physics_research = 25
-			society_research = 25
-			engineering_research = 25
-		}
-		produces = {
-			multiplier = auto_building_upgrade
-			physics_research = 5
-			society_research = 5
-			engineering_research = 5
-		}
-		upkeep = {
-			multiplier = auto_building_upgrade
-			energy = 2
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			physics_research = 10
-			society_research = 10
-			engineering_research = 10
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_1 }
-			}
-			physics_research = 15
-			society_research = 15
-			engineering_research = 15
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_2 }
-			}
-			physics_research = 25
-			society_research = 25
-			engineering_research = 25
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_3 }
-			}
-			physics_research = 35
-			society_research = 35
-			engineering_research = 35
-		}
-		upkeep = {
-			energy = 15
-		}
-		produces = {
-			trigger = {
-				has_building = building_uf_science_center
-			}
-			physics_research = 70
-			society_research = 70
-			engineering_research = 70
-		}
-	}
-	upgrades = {
-		"building_uf_auto_research_2"
-	}	
-
+inline_script = {
+	script = wsg_buildings/wsg_uf_auto_research_building
+	WSG_KEY = building_uf_auto_research                     # 建筑 ID
+	WSG_ICON = building_uf_research_auto                    # 图标 ID
+	WSG_TIER = 1                                            # 建筑等级（1/2/3，自动计算造时、基础/缩放产出与维护）
+	WSG_COST_MINERALS = 450                                 # 矿物造价（非线性保留）
+	WSG_COST_UF = 20                                        # sr_uf 造价（非线性保留）
+	WSG_COL_PROD = 10                                       # 自动星球专精额外三科研产出
+	WSG_UP1_PROD = 15                                       # 升级科技 1 额外三科研产出
+	WSG_UP2_PROD = 25                                       # 升级科技 2 额外三科研产出
+	WSG_UP3_PROD = 35                                       # 升级科技 3 额外三科研产出
+	WSG_CENTER_PROD = 70                                    # 科学中心协同额外三科研产出
+	WSG_MULT = 0.005                                        # 建筑科研产出加成倍率（非线性保留）
+	WSG_IS_UPGRADED = no                                    # 是否为升级态（yes/no）
+	WSG_TECH = none                                         # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                   # 是否可继续升级（yes/no）
+	WSG_UPGRADE_TARGET = building_uf_auto_research_2        # 升级目标建筑 ID
 }
 #科研站2
-building_uf_research_2 = {
-	base_buildtime = 480
-	icon = building_uf_research_2
-    can_build = no
-	category = research
-	allow = {
-		has_upgraded_capital = yes
-	}
-	building_sets = {
-		government
-		research
-	}
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_united_fleet       # 要求的国家政体 ID
-	}
-			
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 300
-			sr_uf = 50
-		}	
-		upkeep = {
-			exotic_gases = 1
-			sr_uf = 1
-			energy = 10
-		}
-	}
-	upgrades = {
-		"building_uf_research_3"
-	}
-	prerequisites = { "tech_uf_research_2" }
-	planet_modifier = {
-		job_uf_researcher_add = 200
-		job_physicist_add = 200 
-        job_biologist_add = 200 
-        job_engineer_add = 200
-		planet_jobs_physics_research_produces_mult = 0.02
-		planet_jobs_society_research_produces_mult = 0.02
-		planet_jobs_engineering_research_produces_mult = 0.02
-	}
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { has_technology = tech_uf_research_upgrade_2 }
-		}
-		job_physicist_add = 200 
-        job_biologist_add = 200 
-        job_engineer_add = 200
-	}
-
-	triggered_desc = {
-		text = job_researcher_effect_desc
-	}
-    triggered_desc = {
-		text = job_uf_researcher_effect_desc
-	}	
-
+inline_script = {
+	script = wsg_buildings/wsg_uf_research_building
+	WSG_KEY = building_uf_research_2            # 建筑 ID
+	WSG_TIER = 2                                # 建筑等级（1/2/3，自动计算造时、sr_uf、维护与基础岗位）
+	WSG_IS_UPGRADED = yes                       # 是否为升级态（yes/no）
+	WSG_COST_MIN = 300                          # 矿物造价（非线性保留）
+	WSG_HAS_UPGRADE = yes                       # 是否可升级（yes/no）
+	WSG_UPGRADE = building_uf_research_3        # 升级目标建筑 ID
+	WSG_TECH = tech_uf_research_2               # 前置科技 ID
+	WSG_MULT = 0.02                             # 科研产出加成倍率（非线性保留）
+	WSG_UPG_JOB = 200                           # 升级科技 2 额外基础岗位（封顶 200）
+	WSG_UPG_UF_JOB_ON = no                      # 升级科技 2 是否加联舰研究员
 }
 #自动化科研站
-building_uf_auto_research_2 = {
-	base_buildtime = 480
-	icon = building_uf_research_2_auto
-    can_build = no
-	category = research
-	inline_script = "buildings/wg_building_sets_all"
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_united_fleet       # 要求的国家政体 ID
-	}
-
-	planet_modifier = {
-		planet_buildings_physics_research_produces_mult = 0.02
-		planet_buildings_society_research_produces_mult = 0.02
-		planet_buildings_engineering_research_produces_mult = 0.02
-	}
-			
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-			sr_uf = 50
-		}
-		produces = {
-			multiplier = auto_building_upgrade
-			physics_research = 10
-			society_research = 10
-			engineering_research = 10
-		}
-		upkeep = {
-			multiplier = auto_building_upgrade
-			energy = 3
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			physics_research = 20
-			society_research = 20
-			engineering_research = 20
-		}
-		produces = {
-			physics_research = 50
-			society_research = 50
-			engineering_research = 50
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_1 }
-			}
-			physics_research = 20
-			society_research = 20
-			engineering_research = 20
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_2 }
-			}
-			physics_research = 50
-			society_research = 50
-			engineering_research = 50
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_3 }
-			}
-			physics_research = 80
-			society_research = 80
-			engineering_research = 80
-		}
-		upkeep = {
-			exotic_gases = 1
-			sr_uf = 1
-			energy = 20
-		}
-		produces = {
-			trigger = {
-				has_building = building_uf_science_center
-			}
-			physics_research = 150
-			society_research = 150
-			engineering_research = 150
-		}
-	}
-	prerequisites = { "tech_uf_research_2" }
-	upgrades = {
-		"building_uf_auto_research_3"
-	}	
-
+inline_script = {
+	script = wsg_buildings/wsg_uf_auto_research_building
+	WSG_KEY = building_uf_auto_research_2                   # 建筑 ID
+	WSG_ICON = building_uf_research_2_auto                  # 图标 ID
+	WSG_TIER = 2                                            # 建筑等级（1/2/3，自动计算造时、基础/缩放产出与维护）
+	WSG_COST_MINERALS = 500                                 # 矿物造价（非线性保留）
+	WSG_COST_UF = 50                                        # sr_uf 造价（非线性保留）
+	WSG_COL_PROD = 20                                       # 自动星球专精额外三科研产出
+	WSG_UP1_PROD = 20                                       # 升级科技 1 额外三科研产出
+	WSG_UP2_PROD = 50                                       # 升级科技 2 额外三科研产出
+	WSG_UP3_PROD = 80                                       # 升级科技 3 额外三科研产出
+	WSG_CENTER_PROD = 150                                   # 科学中心协同额外三科研产出
+	WSG_MULT = 0.02                                         # 建筑科研产出加成倍率（非线性保留）
+	WSG_IS_UPGRADED = yes                                   # 是否为升级态（yes/no）
+	WSG_TECH = tech_uf_research_2                           # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                                   # 是否可继续升级（yes/no）
+	WSG_UPGRADE_TARGET = building_uf_auto_research_3        # 升级目标建筑 ID
 }
 
 #科研站3
-building_uf_research_3 = {
-	base_buildtime = 720
-	icon = building_uf_research_3
-    can_build = no
-	category = research
-	allow = {
-		has_upgraded_capital = yes
-	}
-	building_sets = {
-		government
-		research
-	}
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_united_fleet       # 要求的国家政体 ID
-	}
-			
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-			sr_uf = 80
-		}	
-		upkeep = {
-			exotic_gases = 3
-			sr_uf = 3
-			energy = 15
-		}
-	}
-
-	prerequisites = { "tech_uf_research_3" }
-	planet_modifier = {
-		job_uf_researcher_add = 300
-		job_physicist_add = 300 
-        job_biologist_add = 300 
-        job_engineer_add = 300
-		planet_jobs_physics_research_produces_mult = 0.03
-		planet_jobs_society_research_produces_mult = 0.03
-		planet_jobs_engineering_research_produces_mult = 0.03
-	}
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { has_technology = tech_uf_research_upgrade_2 }
-		}
-		modifier = {
-			job_physicist_add = 200 
-        	job_biologist_add = 200 
-        	job_engineer_add = 200
-			job_uf_researcher_add = 100
-		}
-	}
-
-	triggered_desc = {
-		text = job_researcher_effect_desc
-	}
-    triggered_desc = {
-		text = job_uf_researcher_effect_desc
-	}	
-
+inline_script = {
+	script = wsg_buildings/wsg_uf_research_building
+	WSG_KEY = building_uf_research_3        # 建筑 ID
+	WSG_TIER = 3                            # 建筑等级（1/2/3，自动计算造时、sr_uf、维护与基础岗位）
+	WSG_IS_UPGRADED = yes                   # 是否为升级态（yes/no）
+	WSG_COST_MIN = 500                      # 矿物造价（非线性保留）
+	WSG_HAS_UPGRADE = no                    # 是否可升级（yes/no）
+	WSG_UPGRADE = none                      # 升级目标建筑 ID
+	WSG_TECH = tech_uf_research_3           # 前置科技 ID
+	WSG_MULT = 0.03                         # 科研产出加成倍率（非线性保留）
+	WSG_UPG_JOB = 200                       # 升级科技 2 额外基础岗位（封顶 200）
+	WSG_UPG_UF_JOB_ON = yes                 # 升级科技 2 是否加联舰研究员
 }
 #自动化科研站
-building_uf_auto_research_3 = {
-	base_buildtime = 720
-	icon = building_uf_research_3_auto
-    can_build = no
-	category = research
-	inline_script = "buildings/wg_building_sets_all"
-	inline_script = {
-		script = wsg_buildings/wsg_potential_owner_auth_no_slave
-		WSG_AUTHORITY = auth_united_fleet       # 要求的国家政体 ID
-	}
-
-	planet_modifier = {
-		planet_buildings_physics_research_produces_mult = 0.03
-		planet_buildings_society_research_produces_mult = 0.03
-		planet_buildings_engineering_research_produces_mult = 0.03
-	}
-			
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-			sr_uf = 50
-		}
-		produces = {
-			multiplier = auto_building_upgrade
-			physics_research = 20
-			society_research = 20
-			engineering_research = 20
-		}
-		upkeep = {
-			multiplier = auto_building_upgrade
-			energy = 5
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			physics_research = 50
-			society_research = 50
-			engineering_research = 50
-		}
-		produces = {
-			physics_research = 100
-			society_research = 100
-			engineering_research = 100
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_1 }
-			}
-			physics_research = 50
-			society_research = 50
-			engineering_research = 50
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_2 }
-			}
-			physics_research = 80
-			society_research = 80
-			engineering_research = 80
-		}
-		produces = {
-			trigger = {
-				owner = { has_technology = tech_uf_research_upgrade_3 }
-			}
-			physics_research = 170
-			society_research = 170
-			engineering_research = 170
-		}
-		upkeep = {
-			exotic_gases = 3
-			sr_uf = 3
-			energy = 30
-		}
-		produces = {
-			trigger = {
-				has_building = building_uf_science_center
-			}
-			physics_research = 300
-			society_research = 300
-			engineering_research = 300
-		}
-	}
-	prerequisites = { "tech_uf_research_3" }
-
-
+inline_script = {
+	script = wsg_buildings/wsg_uf_auto_research_building
+	WSG_KEY = building_uf_auto_research_3       # 建筑 ID
+	WSG_ICON = building_uf_research_3_auto      # 图标 ID
+	WSG_TIER = 3                                # 建筑等级（1/2/3，自动计算造时、基础/缩放产出与维护）
+	WSG_COST_MINERALS = 500                     # 矿物造价（非线性保留）
+	WSG_COST_UF = 50                            # sr_uf 造价（非线性保留）
+	WSG_COL_PROD = 50                           # 自动星球专精额外三科研产出
+	WSG_UP1_PROD = 50                           # 升级科技 1 额外三科研产出
+	WSG_UP2_PROD = 80                           # 升级科技 2 额外三科研产出
+	WSG_UP3_PROD = 170                          # 升级科技 3 额外三科研产出
+	WSG_CENTER_PROD = 300                       # 科学中心协同额外三科研产出
+	WSG_MULT = 0.03                             # 建筑科研产出加成倍率（非线性保留）
+	WSG_IS_UPGRADED = yes                       # 是否为升级态（yes/no）
+	WSG_TECH = tech_uf_research_3               # 前置科技 ID
+	WSG_HAS_UPGRADE = no                        # 是否可继续升级（yes/no）
+	WSG_UPGRADE_TARGET = none                   # 升级目标建筑 ID
 }
 ####
 #超维捕获站

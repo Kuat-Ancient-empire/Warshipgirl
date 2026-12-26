@@ -1,0 +1,68 @@
+# 港区/S飞升/深海人口组装厂完整建筑模板（9 合 1）
+# 参数说明：
+#   WSG_KEY         ：建筑 ID
+#   WSG_VARIANT     ：政体变体（wg / wgs / sh）
+#   WSG_ICON_ON     ：是否显式输出 icon（yes / no，仅 S 飞升 T1 为 yes）
+#   WSG_ICON        ：图标 ID（WSG_ICON_ON = no 时忽略）
+#   WSG_BUILDTIME   ：建造时间（各族非线性，显式保留）
+#   WSG_LEVEL       ：建筑阶数（1 / 2 / 3，统一驱动准入、growth 基础值与 tooltip_1/2/4）
+#   WSG_POP         ：人口门槛（1 阶忽略；深海与港区递增步长不同，显式保留）
+#   WSG_COST_MIN    ：矿物建造成本
+#   WSG_COST_RARE_ON：是否含额外稀有资源造价（none / pantsu / neo / se）
+#   WSG_COST_RARE_V ：额外稀有资源造价数量
+#   WSG_UPK_BASE    ：矿物与能量基础维护费（港区为 5*L；深海 1 级特例为 2，显式保留）
+#   WSG_UPK_RARE_MOD：额外稀有资源维护模式（none / pantsu / neo_pantsu / se_pantsu）
+#   WSG_CONVERT_MAIN：主 convert_to 目标（wg 时为 senergy，其余为 nano）
+#   WSG_CONVERT_ALT ：次 convert_to 目标（仅 wg 变体使用，其余填 none）
+#   WSG_TECH        ：前置科技 ID
+#   WSG_HAS_UPGRADE ：是否可升级（yes / no）
+#   WSG_UPGRADE     ：升级目标建筑 ID（3 阶填 none）
+$WSG_KEY$ = {
+	base_buildtime = $WSG_BUILDTIME$
+	inline_script = {
+		script = wsg_buildings/sub/wsg_asm_icon_$WSG_ICON_ON$
+		WSG_ICON = $WSG_ICON$
+	}
+	inline_script = {
+		script = wsg_buildings/sub/wsg_asm_tier_$WSG_LEVEL$
+		WSG_POP = $WSG_POP$
+	}
+	category = pop_assembly
+	building_sets = {
+		government
+		urban
+	}
+	inline_script = {
+		script = wsg_buildings/sub/wsg_asm_pot_$WSG_VARIANT$
+		WSG_CONVERT_MAIN = $WSG_CONVERT_MAIN$
+		WSG_CONVERT_ALT = $WSG_CONVERT_ALT$
+	}
+	inline_script = wsg_buildings/sub/wsg_asm_tooltip_$WSG_LEVEL$
+	triggered_planet_modifier = {
+		bonus_pop_growth = $WSG_LEVEL$
+		multiplier = planet.value:wg_planet_pop_assembly_average_int
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = $WSG_COST_MIN$
+			inline_script = {
+				script = wsg_buildings/sub/wsg_asm_cost_$WSG_COST_RARE_ON$
+				WSG_COST_RARE_V = $WSG_COST_RARE_V$
+			}
+		}
+		upkeep = {
+			minerals = $WSG_UPK_BASE$
+			energy = $WSG_UPK_BASE$
+			inline_script = wsg_buildings/sub/wsg_asm_upk_$WSG_UPK_RARE_MOD$
+		}
+		inline_script = wsg_buildings/sub/wsg_asm_trait_upk_$WSG_VARIANT$
+	}
+	prerequisites = {
+		"$WSG_TECH$"
+	}
+	inline_script = {
+		script = wsg_buildings/sub/wsg_asm_upgrade_$WSG_HAS_UPGRADE$
+		WSG_UPGRADE = $WSG_UPGRADE$
+	}
+}

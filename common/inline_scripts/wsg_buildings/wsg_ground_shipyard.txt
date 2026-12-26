@@ -1,0 +1,43 @@
+# 地面造船厂通用完整建筑模板（港区/深海 · 1/2 级合一，数值自动计算）
+# 参数说明：
+#   WSG_KEY       ：建筑 ID
+#   WSG_TIER      ：建筑等级（1 / 2，自动计算造时、造价、维护费与船坞速度）
+#   WSG_AUTH      ：要求政体 ID
+#   WSG_OTHER_AUTH：对立政体 ID（用于 destroy_trigger）
+#   WSG_CONVERT   ：切换政体后转换的目标建筑 ID
+#   WSG_EXTRA_KEY ：1 级填升级目标建筑 ID，2 级填前置科技 ID
+$WSG_KEY$ = {
+	base_buildtime = @[ 240 + 240 * $WSG_TIER$ ]
+	category = army
+	inline_script = "buildings/wg_building_sets_all"
+	inline_script = {
+		script = wsg_buildings/sub/wsg_gsy_tier_$WSG_TIER$
+		WSG_AUTH = $WSG_AUTH$
+		WSG_EXTRA_KEY = $WSG_EXTRA_KEY$
+	}
+	convert_to = {
+		"$WSG_CONVERT$"
+	}
+	destroy_trigger = {
+		exists = owner
+		free_building_slots = 0
+		owner = { has_authority = $WSG_OTHER_AUTH$ }
+	}
+	planet_modifier = {
+		planet_army_build_speed_mult = 0.20
+	}
+	country_modifier = {
+		starbase_shipyard_build_speed_mult = @[ 0.1 * $WSG_TIER$ ]
+	}
+	resources = {
+		category = planet_buildings_strongholds
+		cost = {
+			alloys = @[ 300 * $WSG_TIER$ ]
+		}
+		upkeep = {
+			energy = @[ -5 + 10 * $WSG_TIER$ ]
+			alloys = @[ -1 + 2 * $WSG_TIER$ ]
+			inline_script = wsg_buildings/sub/wsg_gsy_upk_$WSG_TIER$
+		}
+	}
+}

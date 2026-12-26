@@ -1,350 +1,40 @@
 # 螺旋培养农场
-building_wg_worm_farming = {
-	base_buildtime = @b2_time
-	category = resource
-	planet_limit = 1
-	empire_limit = {
-		base = 1
-		modifier = {
-			factor = building_wg_worm_farming_allow
-		}
-	}
-	inline_script = "buildings/wg_building_sets_all"
-	planet_modifier = {
-		district_farming_max_add = 5
-		planet_farmers_food_produces_mult = 0.25
-	}
-
-	allow = {
-		exists = owner
-		has_upgraded_capital = yes		
-	}
-
-	potential = {
-		exists = owner
-		owner = {
-			check_variable = { which = building_wg_worm_farming_allow value > 0 }
-		}
-	}
-
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
-				is_fallen_empire_spiritualist = no
-			}
-		}
-		modifier = {
-			job_farmer_add = 500
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { is_fallen_empire_spiritualist = yes }
-		}
-		modifier = {
-			job_fe_acolyte_farm_add = 500
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { is_gestalt = yes }
-		}
-		modifier = {
-			job_agri_drone_add = 500
-		}
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = @b2_minerals
-		}
-		upkeep = {
-			energy = 5
-		}
-	}
-
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = { is_gestalt = yes }
-		}
-		text = job_agri_drone_effect_desc
-	}
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = {
-				is_gestalt = no
-				is_fallen_empire_spiritualist = no
-			}
-		}
-		text = job_farmer_effect_desc
-	}
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = { is_fallen_empire_spiritualist = yes }
-		}
-		text = job_fe_acolyte_farm_effect_desc
-	}
-
-	prerequisites = {
-		
-	}
-
-	ai_resource_production = {
-		food = 3
-		trigger = {
-			always = yes
-		}
-	}
+inline_script = {
+	script = wsg_buildings/wsg_worm_resource_building
+	WSG_KEY = building_wg_worm_farming      # 建筑 ID
+	WSG_VARIANT = farming                   # 类型变体（farming/mining/generator）
+	WSG_DISTRICT = farming                  # 区划类型 ID
+	WSG_JOB_KEY = farmer                    # 普通帝国岗位名
+	WSG_JOB_PLURAL = farmers                # 产出修正岗位复数
+	WSG_RES = food                          # 产出资源 ID
+	WSG_FE_JOB = farm                       # 堕落圣卫岗位后缀
+	WSG_DRONE_JOB = agri_drone              # 格式塔岗位 ID
 }
 
 # 螺旋开挖矿井
-building_wg_worm_mining = {
-	base_buildtime = @b2_time
-	category = resource
-	planet_limit = 1
-	empire_limit = {
-		base = 1
-		modifier = {
-			factor = building_wg_worm_mining_allow
-		}
-	}
-	inline_script = "buildings/wg_building_sets_all"
-	allow = {
-		has_upgraded_capital = yes
-		NOT = { has_modifier = resort_colony }
-	}
-
-	potential = {
-		exists = owner
-		owner = {
-			check_variable = { which = building_wg_worm_mining_allow value > 0 }
-		}
-	}
-
-
-	planet_modifier = {
-		district_mining_max_add = 5
-		planet_miners_minerals_produces_mult = 0.25
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
-				is_fallen_empire_spiritualist = no
-			}
-		}
-		modifier = {
-			job_miner_add = 500
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { is_fallen_empire_spiritualist = yes }
-		}
-		modifier = {
-			job_fe_acolyte_mine_add = 500
-		}
-	}
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { is_gestalt = yes }
-		}
-		modifier = {
-			job_mining_drone_add = 500
-		}
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = @b2_minerals
-		}
-		cost = {
-			trigger = {
-				owner = {
-					is_robot_empire = yes
-				}
-			}
-			minerals = 300
-			alloys = 150
-		}
-		upkeep = {
-			energy = 5
-		}
-	}
-
-	prerequisites = {
-	}
-
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = { is_gestalt = yes }
-		}
-		text = job_mining_drone_effect_desc
-	}
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = {
-				is_gestalt = no
-				is_fallen_empire_spiritualist = no
-			}
-		}
-		text = job_miner_effect_desc
-	}
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = { is_fallen_empire_spiritualist = yes }
-		}
-		text = job_fe_acolyte_mine_effect_desc
-	}
-	ai_resource_production = {
-		minerals = 3
-		trigger = {
-			always = yes
-		}
-	}
+inline_script = {
+	script = wsg_buildings/wsg_worm_resource_building
+	WSG_KEY = building_wg_worm_mining       # 建筑 ID
+	WSG_VARIANT = mining                    # 类型变体（farming/mining/generator）
+	WSG_DISTRICT = mining                   # 区划类型 ID
+	WSG_JOB_KEY = miner                     # 普通帝国岗位名
+	WSG_JOB_PLURAL = miners                 # 产出修正岗位复数
+	WSG_RES = minerals                      # 产出资源 ID
+	WSG_FE_JOB = mine                       # 堕落圣卫岗位后缀
+	WSG_DRONE_JOB = mining_drone            # 格式塔岗位 ID
 }
 
 # 螺旋发电池
-building_wg_worm_generator = {
-	base_buildtime = @b2_time
-	planet_limit = 1
-	category = resource
-	icon = building_energy_nexus
-	empire_limit = {
-		base = 1
-		modifier = {
-			factor = building_wg_worm_generator_allow
-		}
-	}
-	inline_script = "buildings/wg_building_sets_all"
-	destroy_trigger = {
-		has_modifier = resort_colony
-	}
-
-	allow = {
-		has_upgraded_capital = yes
-		NOT = { has_modifier = resort_colony }
-	}
-
-	potential = {
-		exists = owner
-		owner = {
-			check_variable = { which = building_wg_worm_generator_allow value > 0 }
-		}
-	}
-
-	planet_modifier = {
-		district_generator_max_add = 5
-		planet_technician_energy_produces_mult = 0.25
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
-				is_fallen_empire_spiritualist = no
-			}
-		}
-		modifier = {
-			job_technician_add = 500
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { is_fallen_empire_spiritualist = yes }
-		}
-		modifier = {
-			job_fe_acolyte_generator_add = 500
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { is_gestalt = yes }
-		}
-		modifier = {
-			job_technician_drone_add = 500
-		}
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = @b2_minerals
-		}
-		cost = {
-			trigger = {
-				owner = {
-					is_robot_empire = yes
-				}
-			}
-			minerals = 100
-			alloys = 100
-		}
-		upkeep = {
-			energy = 5
-		}
-	}
-
-	prerequisites = {
-	}
-
-
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = { is_gestalt = yes }
-		}
-		text = job_technician_drone_effect_desc
-	}
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = {
-				is_gestalt = no
-				is_fallen_empire_spiritualist = no
-			}
-		}
-		text = job_technician_effect_desc
-	}
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = { is_fallen_empire_spiritualist = yes }
-		}
-		text = job_fe_acolyte_generator_effect_desc
-	}
-
-	ai_resource_production = {
-		energy = 3
-		trigger = {
-			always = yes
-		}
-	}
+inline_script = {
+	script = wsg_buildings/wsg_worm_resource_building
+	WSG_KEY = building_wg_worm_generator    # 建筑 ID
+	WSG_VARIANT = generator                 # 类型变体（farming/mining/generator）
+	WSG_DISTRICT = generator                # 区划类型 ID
+	WSG_JOB_KEY = technician                # 普通帝国岗位名
+	WSG_JOB_PLURAL = technician             # 产出修正岗位复数
+	WSG_RES = energy                        # 产出资源 ID
+	WSG_FE_JOB = generator                  # 堕落圣卫岗位后缀
+	WSG_DRONE_JOB = technician_drone        # 格式塔岗位 ID
 }
 
 building_loop_institute = {
@@ -727,365 +417,127 @@ building_alien_slicer_sh = {
 	}
 }
 #
-building_wsg_ground_shipyard = {
-	base_buildtime = 480
-
-	category = army
-	inline_script = "buildings/wg_building_sets_all"
-	empire_limit = {
-	 	base = 10
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			is_militarist = yes
-			has_authority = auth_warshipgirls 
-		}
-	}
-	convert_to = {
-		"building_sh_ground_shipyard"
-	}
-	
-	destroy_trigger = {
-		exists = owner
-		free_building_slots = 0
-		owner = { has_authority = auth_shenhai }
-	}	
-	planet_modifier = {
-		planet_army_build_speed_mult  = 0.20
-	}
-	country_modifier = {
-		starbase_shipyard_build_speed_mult = 0.10
-	}
-	
-	upgrades = {
-		"building_wsg_ground_shipyard_2"
-	}
-
-	resources = {
-		category = planet_buildings_strongholds
-		cost = {
-			alloys = 300
-		}			
-		upkeep = {
-			energy = 5
-			alloys = 1
-		}
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_ground_shipyard
+	WSG_KEY = building_wsg_ground_shipyard              # 建筑 ID
+	WSG_TIER = 1                                        # 等级（1/2，自动计算数值）
+	WSG_AUTH = auth_warshipgirls                        # 要求的政体 ID
+	WSG_OTHER_AUTH = auth_shenhai                       # 对立政体 ID（自动摧毁判定）
+	WSG_CONVERT = building_sh_ground_shipyard           # 政体转换目标建筑 ID
+	WSG_EXTRA_KEY = building_wsg_ground_shipyard_2      # 升级目标建筑 ID
 }
 
-building_wsg_ground_shipyard_2 = {
-	base_buildtime = 720
-    can_build = no
-	category = army
-	inline_script = "buildings/wg_building_sets_all"
-	potential = {
-		exists = owner
-		owner = { 
-			OR = {
-				is_fanatic_militarist = yes
-			}
-			has_authority = auth_warshipgirls 
-		}
-	}
-	convert_to = {
-		"building_sh_ground_shipyard_2"
-	}
-	prerequisites = {
-		"tech_building_wsg_ground_shipyard_2"
-	}
-	
-	destroy_trigger = {
-		exists = owner
-		free_building_slots = 0
-		owner = { has_authority = auth_shenhai }
-	}	
-	planet_modifier = {
-		planet_army_build_speed_mult  = 0.20
-	}
-	country_modifier = {
-		starbase_shipyard_build_speed_mult = 0.20
-	}
-	
-	resources = {
-		category = planet_buildings_strongholds
-		cost = {
-			alloys = 600
-		}			
-		upkeep = {
-			energy = 15
-			alloys = 3
-			sr_pantsu = 2
-		}
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_ground_shipyard
+	WSG_KEY = building_wsg_ground_shipyard_2                # 建筑 ID
+	WSG_TIER = 2                                            # 等级（1/2，自动计算数值）
+	WSG_AUTH = auth_warshipgirls                            # 要求的政体 ID
+	WSG_OTHER_AUTH = auth_shenhai                           # 对立政体 ID（自动摧毁判定）
+	WSG_CONVERT = building_sh_ground_shipyard_2             # 政体转换目标建筑 ID
+	WSG_EXTRA_KEY = tech_building_wsg_ground_shipyard_2     # 前置科技 ID
 }
 
-building_sh_ground_shipyard = {
-	base_buildtime = 480
-
-	category = army
-	inline_script = "buildings/wg_building_sets_all"
-	empire_limit = {
-	 	base = 10
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			is_militarist = yes
-			has_authority = auth_shenhai
-		}
-	}
-	convert_to = {
-		"building_wsg_ground_shipyard"
-	}
-	
-	destroy_trigger = {
-		exists = owner
-		free_building_slots = 0
-		owner = { has_authority = auth_warshipgirls }
-	}	
-	planet_modifier = {
-		planet_army_build_speed_mult  = 0.20
-	}
-	country_modifier = {
-		starbase_shipyard_build_speed_mult = 0.10
-	}
-	
-	upgrades = {
-		"building_sh_ground_shipyard_2"
-	}
-
-	resources = {
-		category = planet_buildings_strongholds
-		cost = {
-			alloys = 300
-		}			
-		upkeep = {
-			energy = 5
-			alloys = 1
-		}
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_ground_shipyard
+	WSG_KEY = building_sh_ground_shipyard               # 建筑 ID
+	WSG_TIER = 1                                        # 等级（1/2，自动计算数值）
+	WSG_AUTH = auth_shenhai                             # 要求的政体 ID
+	WSG_OTHER_AUTH = auth_warshipgirls                  # 对立政体 ID（自动摧毁判定）
+	WSG_CONVERT = building_wsg_ground_shipyard          # 政体转换目标建筑 ID
+	WSG_EXTRA_KEY = building_sh_ground_shipyard_2       # 升级目标建筑 ID
 }
 
-building_sh_ground_shipyard_2 = {
-	base_buildtime = 720
-    can_build = no
-	category = army
-	inline_script = "buildings/wg_building_sets_all"
-	potential = {
-		exists = owner
-		owner = { 
-			OR = {
-				is_fanatic_militarist = yes
-			}
-			has_authority = auth_shenhai 
-		}
-	}
-	convert_to = {
-		"building_wsg_ground_shipyard_2"
-	}
-	prerequisites = {
-		"tech_building_sh_ground_shipyard_2"
-	}
-	
-	destroy_trigger = {
-		exists = owner
-		free_building_slots = 0
-		owner = { has_authority = auth_warshipgirls }
-	}	
-	planet_modifier = {
-		planet_army_build_speed_mult  = 0.20
-	}
-	country_modifier = {
-		starbase_shipyard_build_speed_mult = 0.20
-	}
-	
-	resources = {
-		category = planet_buildings_strongholds
-		cost = {
-			alloys = 600
-		}			
-		upkeep = {
-			energy = 15
-			alloys = 3
-			sr_pantsu = 2
-		}
-	}	
+inline_script = {
+	script = wsg_buildings/wsg_ground_shipyard
+	WSG_KEY = building_sh_ground_shipyard_2                 # 建筑 ID
+	WSG_TIER = 2                                            # 等级（1/2，自动计算数值）
+	WSG_AUTH = auth_shenhai                                 # 要求的政体 ID
+	WSG_OTHER_AUTH = auth_warshipgirls                      # 对立政体 ID（自动摧毁判定）
+	WSG_CONVERT = building_wsg_ground_shipyard_2            # 政体转换目标建筑 ID
+	WSG_EXTRA_KEY = tech_building_sh_ground_shipyard_2      # 前置科技 ID
 }
 
 
-building_wg_sacrilege_altar_1 = {
-	can_build = no
-    icon = building_wg_sacrilege_altar
-    can_demolish = no
-	can_be_ruined = no
-	can_be_disabled = yes
-	inline_script = "buildings/wg_building_sets_all"
-	planet_modifier = {
-		planet_stability_add = 5
-		planet_amenities_mult = 0.1
-		planet_jobs_society_research_produces_mult = 0.1
-		#planet_max_buildings_add = 1
-	}
-	destroy_trigger = {
-		always = no
-	}
-	upgrades = {
-		"building_wg_sacrilege_altar_1_2"
-	}
+inline_script = {
+	script = wsg_buildings/wsg_sacrilege_altar_building
+	WSG_KEY = building_wg_sacrilege_altar_1     # 建筑定义键名
+	WSG_STAGE = 1                               # 阶段（1=基础态 / 2=升级态）
+	WSG_LEVEL = 1                               # 祭坛编号（1/2/3）
+	WSG_ALLOW_MODE = flag                       # 升级态准入模式（阶段 1 忽略）
+	WSG_PREV_LEVEL = 0                          # 前置祭坛编号（阶段 1 忽略）
+	WSG_STABILITY = 0                           # 升级态稳定度（阶段 1 忽略）
+	WSG_AMENITIES = 0                           # 升级态舒适度（阶段 1 忽略）
+	WSG_PRODUCES = 0                            # 升级态全产出（阶段 1 忽略）
+	WSG_EVENT_ID = none                         # 建成事件 ID（阶段 1 忽略）
 }
 
 
-building_wg_sacrilege_altar_1_2 = {
-	can_build = no
-    icon = building_wg_sacrilege_altar_2
-	base_buildtime = 360
-    can_demolish = no
-	can_be_ruined = no
-	can_be_disabled = yes
-    allow = {
-		#exists = owner
-		custom_tooltip = {
-			fail_text = custom_building_wg_sacrilege_altar_1_upgraded
-			owner = { 
-				has_country_flag = building_wg_sacrilege_altar_allowed	
-			}
-		}
-	}
-	inline_script = "buildings/wg_building_sets_all"
-	destroy_trigger = {
-		always = no
-	}
-	planet_modifier = {
-		planet_stability_add = 5
-		planet_amenities_mult = 0.10
-		planet_jobs_produces_mult = 0.10
-		#planet_max_buildings_add = 1
-	}
-	on_built = {
-		planet = {
-			carrier_event = { id = wg_boss.356 } 
-		}
-	}
+inline_script = {
+	script = wsg_buildings/wsg_sacrilege_altar_building
+	WSG_KEY = building_wg_sacrilege_altar_1_2       # 建筑定义键名
+	WSG_STAGE = 2                                   # 阶段（1=基础态 / 2=升级态）
+	WSG_LEVEL = 1                                   # 祭坛编号（1/2/3）
+	WSG_ALLOW_MODE = flag                           # 升级态准入模式（检查总旗标）
+	WSG_PREV_LEVEL = 0                              # 前置祭坛编号（flag 模式忽略）
+	WSG_STABILITY = 5                               # 稳定度加成（非线性保留）
+	WSG_AMENITIES = 0.10                            # 舒适度百分比加成（非线性保留）
+	WSG_PRODUCES = 0.10                             # 全岗位产出百分比加成（非线性保留）
+	WSG_EVENT_ID = wg_boss.356                      # 建成触发事件 ID
 }
 
 
-building_wg_sacrilege_altar_2 = {
-	can_build = no
-    icon = building_wg_sacrilege_altar
-    can_demolish = no
-	can_be_ruined = no
-	can_be_disabled = yes
-    destroy_trigger = {
-		always = no
-	}
-	inline_script = "buildings/wg_building_sets_all"
-	planet_modifier = {
-		planet_stability_add = 5
-		planet_amenities_mult = 0.1
-		planet_jobs_society_research_produces_mult = 0.1
-		#planet_max_buildings_add = 1
-	}
-	
-	upgrades = {
-		"building_wg_sacrilege_altar_2_2"
-	}
+inline_script = {
+	script = wsg_buildings/wsg_sacrilege_altar_building
+	WSG_KEY = building_wg_sacrilege_altar_2     # 建筑定义键名
+	WSG_STAGE = 1                               # 阶段（1=基础态 / 2=升级态）
+	WSG_LEVEL = 2                               # 祭坛编号（1/2/3）
+	WSG_ALLOW_MODE = flag                       # 升级态准入模式（阶段 1 忽略）
+	WSG_PREV_LEVEL = 0                          # 前置祭坛编号（阶段 1 忽略）
+	WSG_STABILITY = 0                           # 升级态稳定度（阶段 1 忽略）
+	WSG_AMENITIES = 0                           # 升级态舒适度（阶段 1 忽略）
+	WSG_PRODUCES = 0                            # 升级态全产出（阶段 1 忽略）
+	WSG_EVENT_ID = none                         # 建成事件 ID（阶段 1 忽略）
 }
 
 
-building_wg_sacrilege_altar_2_2 = {
-	can_build = no
-    icon = building_wg_sacrilege_altar_2
-    can_demolish = no
-	can_be_ruined = no
-	can_be_disabled = yes
-	base_buildtime = 360
-    allow = {
-		#exists = owner
-		custom_tooltip = {
-			fail_text = custom_building_wg_sacrilege_altar_1_2_upgraded
-			OR = { 
-				owner = { 
-					has_country_flag = building_wg_sacrilege_altar_1_2_upgraded
-				}
-				has_building = building_wg_sacrilege_altar_1_2
-			}
-		}
-	}
-	inline_script = "buildings/wg_building_sets_all"
-	planet_modifier = {
-		planet_stability_add = 10
-		planet_amenities_mult = 0.10
-		planet_jobs_produces_mult = 0.20
-		#planet_max_buildings_add = 3
-	}
-	on_built = {
-		planet = {
-			carrier_event = { id = wg_boss.357 } 
-		}
-	}
-	destroy_trigger = {
-		always = no
-	}
+inline_script = {
+	script = wsg_buildings/wsg_sacrilege_altar_building
+	WSG_KEY = building_wg_sacrilege_altar_2_2       # 建筑定义键名
+	WSG_STAGE = 2                                   # 阶段（1=基础态 / 2=升级态）
+	WSG_LEVEL = 2                                   # 祭坛编号（1/2/3）
+	WSG_ALLOW_MODE = prev                           # 升级态准入模式（检查前置建筑或旗标）
+	WSG_PREV_LEVEL = 1                              # 前置祭坛编号
+	WSG_STABILITY = 10                              # 稳定度加成（非线性保留）
+	WSG_AMENITIES = 0.10                            # 舒适度百分比加成（非线性保留）
+	WSG_PRODUCES = 0.20                             # 全岗位产出百分比加成（非线性保留）
+	WSG_EVENT_ID = wg_boss.357                      # 建成触发事件 ID
 }
 
-building_wg_sacrilege_altar_3 = {
-	can_build = no
-    icon = building_wg_sacrilege_altar
-    can_demolish = no
-	can_be_ruined = no
-	can_be_disabled = yes
-
-	planet_modifier = {
-		planet_stability_add = 5
-		planet_amenities_mult = 0.1
-		planet_jobs_society_research_produces_mult = 0.1
-		#planet_max_buildings_add = 1
-	}
-	inline_script = "buildings/wg_building_sets_all"
-	destroy_trigger = {
-		always = no
-	}
-	upgrades = {
-		"building_wg_sacrilege_altar_3_2"
-	}
+inline_script = {
+	script = wsg_buildings/wsg_sacrilege_altar_building
+	WSG_KEY = building_wg_sacrilege_altar_3     # 建筑定义键名
+	WSG_STAGE = 1                               # 阶段（1=基础态 / 2=升级态）
+	WSG_LEVEL = 3                               # 祭坛编号（1/2/3）
+	WSG_ALLOW_MODE = flag                       # 升级态准入模式（阶段 1 忽略）
+	WSG_PREV_LEVEL = 0                          # 前置祭坛编号（阶段 1 忽略）
+	WSG_STABILITY = 0                           # 升级态稳定度（阶段 1 忽略）
+	WSG_AMENITIES = 0                           # 升级态舒适度（阶段 1 忽略）
+	WSG_PRODUCES = 0                            # 升级态全产出（阶段 1 忽略）
+	WSG_EVENT_ID = none                         # 建成事件 ID（阶段 1 忽略）
 }
 
 
-building_wg_sacrilege_altar_3_2 = {
-	can_build = no
-    icon = building_wg_sacrilege_altar_2
-    can_demolish = no
-	can_be_ruined = no
-	can_be_disabled = yes
-	base_buildtime = 360
-	allow = {
-		#exists = owner
-		custom_tooltip = {
-			fail_text = custom_building_wg_sacrilege_altar_2_2_upgraded
-			OR = { 
-				owner = { 
-					has_country_flag = building_wg_sacrilege_altar_2_2_upgraded
-				}
-				has_building = building_wg_sacrilege_altar_2_2
-			}
-		}
-	}
-	planet_modifier = {
-		planet_stability_add = 20
-		planet_amenities_mult = 0.50
-		planet_jobs_produces_mult = 0.70
-		#planet_max_buildings_add = 6
-	}
-	on_built = {
-		planet = {
-			carrier_event = { id = wg_boss.358 } 
-		}
-	}
-	inline_script = "buildings/wg_building_sets_all"
-	destroy_trigger = {
-		always = no
-	}
+inline_script = {
+	script = wsg_buildings/wsg_sacrilege_altar_building
+	WSG_KEY = building_wg_sacrilege_altar_3_2       # 建筑定义键名
+	WSG_STAGE = 2                                   # 阶段（1=基础态 / 2=升级态）
+	WSG_LEVEL = 3                                   # 祭坛编号（1/2/3）
+	WSG_ALLOW_MODE = prev                           # 升级态准入模式（检查前置建筑或旗标）
+	WSG_PREV_LEVEL = 2                              # 前置祭坛编号
+	WSG_STABILITY = 20                              # 稳定度加成（非线性保留）
+	WSG_AMENITIES = 0.50                            # 舒适度百分比加成（非线性保留）
+	WSG_PRODUCES = 0.70                             # 全岗位产出百分比加成（非线性保留）
+	WSG_EVENT_ID = wg_boss.358                      # 建成触发事件 ID
 }
 
 building_wg_golden_toilet = {

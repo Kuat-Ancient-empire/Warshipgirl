@@ -160,50 +160,15 @@ district_uf_science = {
 		text = job_uf_researcher_effect_desc
 	}
 }
-district_uf_military = {
-	base_buildtime = 720
-	#is_uncapped = {}
-	icon = district_uf_military
-	zone_slots = { slot_wsg_3 }
-	show_on_uncolonized = {
-		exists = from
-		OR = {
-			uses_district_set  = uf_world
-		}
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_potential_district_set
-		WSG_DISTRICT_SET = uf_world     # 允许建造该区划的区划集 ID
-	}
-	conversion_ratio = 1
-	convert_to = {
-		district_city
-		district_nexus
-		district_hive
-		district_arcology_housing
-		district_auto_uf_military
-	}	
-	inline_script = {
-		script = wsg_districts/wsg_resources_district_rare
-		WSG_COST_MINERALS = 1000        # 建造成本（矿物）
-		WSG_RARE_RESOURCE = sr_uf       # 稀有资源 ID
-		WSG_COST_RARE = 100             # 稀有资源建造成本
-		WSG_UPKEEP_RARE = 5             # 稀有资源维护费
-		WSG_HAS_ENERGY = no             # 是否包含能量维护费
-		WSG_UPKEEP_ENERGY = 0           # 能量维护费
-	}
-	planet_modifier = {
-		planet_housing_add = 1000
-		job_uf_hm_soldier_add = 200
-		job_uf_admin_add = 600
-	}
-	triggered_desc = {
-		text = job_uf_admin_effect_desc
-	}
-	triggered_desc = {
-		text = job_uf_hm_soldier_effect_desc
-	}
+inline_script = {
+	script = wsg_districts/wsg_uf_military_district
+	WSG_KEY = district_uf_military                      # 区划 ID
+	WSG_TIER = 1                                        # 档位（1=天幕世界 / 2=环世界，自动计算造价/维护/住房/岗位）
+	WSG_BUILDTIME = 720                                 # 建造时间（auto_uf 为 1600，其余 720）
+	WSG_ZONE_SLOT = slot_wsg_3                          # 专精槽位 ID
+	WSG_DISTRICT_SET = uf_world                         # 区划集 ID
+	WSG_CONVERT_KIND = world                            # 转换列表类型（world/rw）
+	WSG_CONVERT_PAIR = district_auto_uf_military        # 互转目标区划 ID
 }
 district_uf_entertainment = {
 	base_buildtime = 720
@@ -327,57 +292,12 @@ district_uf_hyperdimensional_matter = {
 }
 
 ##环世界
-district_rw_uf_city = {
-	base_buildtime = 720
-	#is_uncapped = {}
-	icon = district_uf_housing
-	#default_starting_district = yes
-	zone_slots = {
-		slot_wsg_city
-		slot_wsg_city_01
-		slot_wsg_city_02
-	}
-	show_on_uncolonized = {
-		exists = from
-		from = { is_regular_empire = yes }
-		uses_district_set = rw_uf_world
-	}
-
-	potential = {
-		exists = owner
-		uses_district_set = rw_uf_world
-	}
-    conversion_ratio = 1
-	convert_to = {
-		district_rw_auto_uf_city
-	}	
-	
-	inline_script = {
-		script = wsg_districts/wsg_resources_district_rare
-		WSG_COST_MINERALS = 1500        # 建造成本（矿物）
-		WSG_RARE_RESOURCE = sr_uf       # 稀有资源 ID
-		WSG_COST_RARE = 100             # 稀有资源建造成本
-		WSG_UPKEEP_RARE = 3             # 稀有资源维护费
-		WSG_HAS_ENERGY = yes            # 是否包含能量维护费
-		WSG_UPKEEP_ENERGY = 10          # 能量维护费
-	}	
-
-	planet_modifier = {
-		planet_housing_add = 4000
-		job_uf_entertainer_add = 1000
-		job_uf_food_writer_add = 500
-		planet_stability_add = 5
-		planet_jobs_produces_mult = 0.05
-	}
-
-	triggered_desc = {
-		text = job_uf_entertainer_effect_desc
-	}
-	triggered_desc = {
-		text = job_uf_food_writer_effect_desc
-	}
-
-
+inline_script = {
+	script = wsg_districts/wsg_uf_rw_city_district
+	WSG_KEY = district_rw_uf_city                   # 区划 ID
+	WSG_TIER = 1                                    # 档位（1=环世界 / 2=自动环世界，自动计算全部数值）
+	WSG_DISTRICT_SET = rw_uf_world                  # 区划集 ID
+	WSG_CONVERT_PAIR = district_rw_auto_uf_city     # 互转目标区划 ID
 }
 district_rw_uf_alloys = {
 	base_buildtime = 720
@@ -469,48 +389,15 @@ district_rw_uf_science = {
 		WSG_UPKEEP_ENERGY = 15          # 能量维护费
 	}
 }
-district_rw_uf_military = {
-	base_buildtime = 720
-	#is_uncapped = {}
-	icon = district_uf_military 
-	zone_slots = { slot_wsg_3 }
-	show_on_uncolonized = {
-		exists = from
-		OR = {
-			uses_district_set  = rw_uf_world
-		}
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_potential_district_set
-		WSG_DISTRICT_SET = rw_uf_world      # 允许建造该区划的区划集 ID
-	}	
-	
-	conversion_ratio = 1
-	convert_to = {
-		district_rw_auto_uf_military
-	}
-	
-	inline_script = {
-		script = wsg_districts/wsg_resources_district_rare
-		WSG_COST_MINERALS = 2000        # 建造成本（矿物）
-		WSG_RARE_RESOURCE = sr_uf       # 稀有资源 ID
-		WSG_COST_RARE = 150             # 稀有资源建造成本
-		WSG_UPKEEP_RARE = 8             # 稀有资源维护费
-		WSG_HAS_ENERGY = yes            # 是否包含能量维护费
-		WSG_UPKEEP_ENERGY = 15          # 能量维护费
-	}
-	planet_modifier = {
-		planet_housing_add = 2500
-		job_uf_hm_soldier_add = 300
-		job_uf_admin_add = 1200
-	}
-	triggered_desc = {
-		text = job_uf_admin_effect_desc
-	}
-	triggered_desc = {
-		text = job_uf_hm_soldier_effect_desc
-	}
+inline_script = {
+	script = wsg_districts/wsg_uf_military_district
+	WSG_KEY = district_rw_uf_military                   # 区划 ID
+	WSG_TIER = 2                                        # 档位（1=天幕世界 / 2=环世界，自动计算造价/维护/住房/岗位）
+	WSG_BUILDTIME = 720                                 # 建造时间（auto_uf 为 1600，其余 720）
+	WSG_ZONE_SLOT = slot_wsg_3                          # 专精槽位 ID
+	WSG_DISTRICT_SET = rw_uf_world                      # 区划集 ID
+	WSG_CONVERT_KIND = rw                               # 转换列表类型（world/rw）
+	WSG_CONVERT_PAIR = district_rw_auto_uf_military     # 互转目标区划 ID
 }
 district_rw_uf_rare_resource = {
 	base_buildtime = 720
@@ -701,458 +588,79 @@ district_auto_uf_housing = {
 		}
 	}
 }
-district_auto_uf_military = {
-	base_buildtime = 1600
-	#is_uncapped = {}
-	icon = district_uf_military
-	zone_slots = { slot_wsg_1 }
-	show_on_uncolonized = {
-		exists = from
-		OR = {
-			uses_district_set  = auto_uf_world
-		}
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_potential_district_set
-		WSG_DISTRICT_SET = auto_uf_world    # 允许建造该区划的区划集 ID
-	}
-	conversion_ratio = 1
-	convert_to = {
-		district_city
-		district_nexus
-		district_hive
-		district_arcology_housing
-		district_uf_military
-	}	
-	inline_script = {
-		script = wsg_districts/wsg_resources_district_rare
-		WSG_COST_MINERALS = 1000        # 建造成本（矿物）
-		WSG_RARE_RESOURCE = sr_uf       # 稀有资源 ID
-		WSG_COST_RARE = 100             # 稀有资源建造成本
-		WSG_UPKEEP_RARE = 5             # 稀有资源维护费
-		WSG_HAS_ENERGY = no             # 是否包含能量维护费
-		WSG_UPKEEP_ENERGY = 0           # 能量维护费
-	}
-	planet_modifier = {
-		planet_housing_add = 1000
-		job_uf_hm_soldier_add = 200
-		job_uf_admin_add = 600
-	}
-	triggered_desc = {
-		text = job_uf_admin_effect_desc
-	}
-	triggered_desc = {
-		text = job_uf_hm_soldier_effect_desc
-	}
+inline_script = {
+	script = wsg_districts/wsg_uf_military_district
+	WSG_KEY = district_auto_uf_military         # 区划 ID
+	WSG_TIER = 1                                # 档位（1=天幕世界 / 2=环世界，自动计算造价/维护/住房/岗位）
+	WSG_BUILDTIME = 1600                        # 建造时间（auto_uf 为 1600，其余 720）
+	WSG_ZONE_SLOT = slot_wsg_1                  # 专精槽位 ID
+	WSG_DISTRICT_SET = auto_uf_world            # 区划集 ID
+	WSG_CONVERT_KIND = world                    # 转换列表类型（world/rw）
+	WSG_CONVERT_PAIR = district_uf_military     # 互转目标区划 ID
 }
-district_auto_uf_alloys = {
-	base_buildtime = 1600
-	#is_uncapped = {}
-	icon = district_uf_alloys
-	zone_slots = { slot_wsg_2 }
-	show_on_uncolonized = {
-		exists = from
-		OR = {
-			uses_district_set  = auto_uf_world
-		}
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_potential_district_set
-		WSG_DISTRICT_SET = auto_uf_world    # 允许建造该区划的区划集 ID
-	}
-	
-	conversion_ratio = 1
-	convert_to = {
-		district_city
-		district_nexus
-		district_hive
-		district_uf_alloys
-	}	
-	
-	resources = {
-		category = planet_districts
-		cost = {
-			minerals = 1000
-			sr_uf = 100
-		}
-		produces = {
-			alloys = 400
-			consumer_goods = 50
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			alloys = 50
-			consumer_goods = 20
-		}
-		produces = {
-			multiplier = auto_building_upgrade
-			alloys = 20
-			consumer_goods = 5
-		}
-		upkeep = {
-			multiplier = auto_building_upgrade
-			minerals = 10
-			energy = 10
-		}
-		upkeep = {
-			minerals = 100
-			energy = 50
-			sr_uf = 5
-			volatile_motes = 5
-		}	
-	}	
-
+inline_script = {
+	script = wsg_districts/wsg_uf_auto_alloys_district
+	WSG_KEY = district_auto_uf_alloys           # 区划 ID
+	WSG_TIER = 1                                # 档位（1=自动天幕世界 / 2=自动环世界，自动计算全部数值）
+	WSG_ZONE_SLOT = slot_wsg_2                  # 专精槽位 ID
+	WSG_DISTRICT_SET = auto_uf_world            # 区划集 ID
+	WSG_CONVERT_KIND = world_basic              # 转换列表类型（world_basic/rw）
+	WSG_CONVERT_PAIR = district_uf_alloys       # 互转目标区划 ID
 }
-district_auto_uf_science = {
-	base_buildtime = 1600
-	#is_uncapped = {}
-	icon = district_uf_science
-	zone_slots = { slot_wsg_3 }
-	show_on_uncolonized = {
-		exists = from
-		OR = {
-			uses_district_set  = auto_uf_world
-		}
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_potential_district_set
-		WSG_DISTRICT_SET = auto_uf_world    # 允许建造该区划的区划集 ID
-	}
-	
-	conversion_ratio = 1
-	convert_to = {
-		district_city
-		district_nexus
-		district_hive
-		district_uf_science
-	}	
-	resources = {
-		category = planet_districts
-		cost = {
-			minerals = 1000
-			sr_uf = 100
-		}
-		produces = {
-			multiplier = auto_building_upgrade
-			physics_research = 25
-			society_research = 25
-			engineering_research = 25
-		}
-		upkeep = {
-			multiplier = auto_building_upgrade
-			energy = 10
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			physics_research = 50
-			society_research = 50
-			engineering_research = 50
-		}
-		produces = {
-			physics_research = 400
-			society_research = 400
-			engineering_research = 400
-		}
-		produces = {
-			trigger = {
-				has_building = building_uf_science_center
-			}
-			physics_research = 300
-			society_research = 300
-			engineering_research = 300
-		}
-		upkeep = {
-			energy = 50
-			exotic_gases = 5
-			sr_uf = 5
-		}	
-	}
-	planet_modifier = {
-		planet_districts_physics_research_produces_mult = 0.05
-		planet_districts_society_research_produces_mult = 0.05
-		planet_districts_engineering_research_produces_mult = 0.05
-	}
+inline_script = {
+	script = wsg_districts/wsg_uf_auto_science_district
+	WSG_KEY = district_auto_uf_science          # 区划 ID
+	WSG_TIER = 1                                # 档位（1=自动天幕世界 / 2=自动环世界，自动计算全部数值）
+	WSG_DISTRICT_SET = auto_uf_world            # 区划集 ID
+	WSG_CONVERT_KIND = world_basic              # 转换列表类型（world_basic/rw）
+	WSG_CONVERT_PAIR = district_uf_science      # 互转目标区划 ID
+	WSG_MOD_SCOPE = districts                   # 修正作用域前缀（原版差异保留）
 }
-district_auto_uf_hyperdimensional_matter = {
-	base_buildtime = 2400
-	#is_uncapped = {}
-	icon = district_uf_hyperdimensional_matter
-	zone_slots = { slot_wsg_4 }
-	show_on_uncolonized = {
-		exists = from
-		owner = { has_ascension_perk = ap_uf_4 }
-		uses_district_set = auto_uf_world
-	}
-
-	potential = {
-		exists = owner
-		owner = { has_ascension_perk = ap_uf_4 }
-		uses_district_set = auto_uf_world
-	}
-	
-	conversion_ratio = 1
-	convert_to = {
-		district_city
-		district_nexus
-		district_hive
-		district_uf_hyperdimensional_matter
-	}	
-	resources = {
-		category = planet_districts
-		produces = {
-			sr_uf = 50
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			sr_uf = 5
-		}
-		cost = {
-			alloys = 1500
-			sr_uf = 200
-		}
-		upkeep = {
-			energy = 150
-			alloys = 80
-		}
-	}
-
+inline_script = {
+	script = wsg_districts/wsg_uf_auto_hm_district
+	WSG_KEY = district_auto_uf_hyperdimensional_matter          # 区划 ID
+	WSG_TIER = 1                                                # 档位（1=自动天幕世界 / 2=自动环世界，自动计算全部数值）
+	WSG_ZONE_SLOT = slot_wsg_4                                  # 专精槽位 ID
+	WSG_DISTRICT_SET = auto_uf_world                            # 区划集 ID
+	WSG_CONVERT_KIND = world_basic                              # 转换列表类型（world_basic/rw）
+	WSG_CONVERT_PAIR = district_uf_hyperdimensional_matter      # 互转目标区划 ID
 }
 
 ##自动化超维环世界
-district_rw_auto_uf_city = {
-	base_buildtime = 1800
-	#is_uncapped = {}
-	icon = district_uf_housing
-	#default_starting_district = yes
-	zone_slots = {
-		slot_wsg_city
-		slot_wsg_city_01
-		slot_wsg_city_02
-	}
-	show_on_uncolonized = {
-		exists = from
-		from = { is_regular_empire = yes }
-		uses_district_set = rw_auto_uf_world
-	}
-
-	potential = {
-		exists = owner
-		uses_district_set = rw_auto_uf_world
-	}
-	conversion_ratio = 1
-	convert_to = {
-		district_rw_uf_city
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_resources_district_rare
-		WSG_COST_MINERALS = 2000        # 建造成本（矿物）
-		WSG_RARE_RESOURCE = sr_uf       # 稀有资源 ID
-		WSG_COST_RARE = 100             # 稀有资源建造成本
-		WSG_UPKEEP_RARE = 5             # 稀有资源维护费
-		WSG_HAS_ENERGY = yes            # 是否包含能量维护费
-		WSG_UPKEEP_ENERGY = 15          # 能量维护费
-	}	
-
-	planet_modifier = {
-		planet_housing_add = 6000
-		job_uf_entertainer_add = 3000
-		job_uf_food_writer_add = 2000
-		planet_stability_add = 5
-		planet_jobs_produces_mult = 0.05
-	}
-
-	triggered_desc = {
-		text = job_uf_entertainer_effect_desc
-	}
-	triggered_desc = {
-		text = job_uf_food_writer_effect_desc
-	}
+inline_script = {
+	script = wsg_districts/wsg_uf_rw_city_district
+	WSG_KEY = district_rw_auto_uf_city          # 区划 ID
+	WSG_TIER = 2                                # 档位（1=环世界 / 2=自动环世界，自动计算全部数值）
+	WSG_DISTRICT_SET = rw_auto_uf_world         # 区划集 ID
+	WSG_CONVERT_PAIR = district_rw_uf_city      # 互转目标区划 ID
 }
-district_rw_auto_uf_military = {
-	base_buildtime = 720
-	#is_uncapped = {}
-	icon = district_uf_military 
-	zone_slots = { slot_wsg_1 }
-	show_on_uncolonized = {
-		exists = from
-		OR = {
-			uses_district_set  = rw_auto_uf_world
-		}
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_potential_district_set
-		WSG_DISTRICT_SET = rw_auto_uf_world     # 允许建造该区划的区划集 ID
-	}	
-	
-	conversion_ratio = 1
-	convert_to = {
-		district_rw_uf_military
-	}
-	
-	inline_script = {
-		script = wsg_districts/wsg_resources_district_rare
-		WSG_COST_MINERALS = 2000        # 建造成本（矿物）
-		WSG_RARE_RESOURCE = sr_uf       # 稀有资源 ID
-		WSG_COST_RARE = 150             # 稀有资源建造成本
-		WSG_UPKEEP_RARE = 8             # 稀有资源维护费
-		WSG_HAS_ENERGY = yes            # 是否包含能量维护费
-		WSG_UPKEEP_ENERGY = 15          # 能量维护费
-	}
-	planet_modifier = {
-		planet_housing_add = 2500
-		job_uf_hm_soldier_add = 300
-		job_uf_admin_add = 1200
-	}
-	triggered_desc = {
-		text = job_uf_admin_effect_desc
-	}
-	triggered_desc = {
-		text = job_uf_hm_soldier_effect_desc
-	}
+inline_script = {
+	script = wsg_districts/wsg_uf_military_district
+	WSG_KEY = district_rw_auto_uf_military          # 区划 ID
+	WSG_TIER = 2                                    # 档位（1=天幕世界 / 2=环世界，自动计算造价/维护/住房/岗位）
+	WSG_BUILDTIME = 720                             # 建造时间（auto_uf 为 1600，其余 720）
+	WSG_ZONE_SLOT = slot_wsg_1                      # 专精槽位 ID
+	WSG_DISTRICT_SET = rw_auto_uf_world             # 区划集 ID
+	WSG_CONVERT_KIND = rw                           # 转换列表类型（world/rw）
+	WSG_CONVERT_PAIR = district_rw_uf_military      # 互转目标区划 ID
 }
-district_rw_auto_uf_alloys = {
-	base_buildtime = 1800
-	#is_uncapped = {}
-	icon = district_uf_alloys
-	zone_slots = { slot_wsg_2 }
-	show_on_uncolonized = {
-		exists = from
-		OR = {
-			uses_district_set  = rw_auto_uf_world
-		}
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_potential_district_set
-		WSG_DISTRICT_SET = rw_auto_uf_world     # 允许建造该区划的区划集 ID
-	}	
-
-	
-	conversion_ratio = 1
-	convert_to = {
-		district_rw_uf_alloys
-	}
-	
-	
-	resources = {
-		category = planet_districts
-		cost = {
-			minerals = 2500
-			sr_uf = 200
-		}
-		produces = {
-			alloys = 600
-			consumer_goods = 150
-		}
-		produces = {
-			multiplier = auto_building_upgrade
-			alloys = 50
-			consumer_goods = 10
-		}
-		upkeep = {
-			multiplier = auto_building_upgrade
-			minerals = 50
-			energy = 30
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			alloys = 100
-			consumer_goods = 50
-		}
-		upkeep = {
-			minerals = 200
-			energy = 80
-			sr_uf = 8
-			volatile_motes = 8
-		}			
-	}	
-	
+inline_script = {
+	script = wsg_districts/wsg_uf_auto_alloys_district
+	WSG_KEY = district_rw_auto_uf_alloys            # 区划 ID
+	WSG_TIER = 2                                    # 档位（1=自动天幕世界 / 2=自动环世界，自动计算全部数值）
+	WSG_ZONE_SLOT = slot_wsg_2                      # 专精槽位 ID
+	WSG_DISTRICT_SET = rw_auto_uf_world             # 区划集 ID
+	WSG_CONVERT_KIND = rw                           # 转换列表类型（world_basic/rw）
+	WSG_CONVERT_PAIR = district_rw_uf_alloys        # 互转目标区划 ID
 }
-district_rw_auto_uf_science = {
-	base_buildtime = 1800
-	#is_uncapped = {}
-	icon = district_uf_science
-	zone_slots = { slot_wsg_3 }
-	show_on_uncolonized = {
-		exists = from
-		OR = {
-			uses_district_set  = rw_auto_uf_world
-		}
-	}
-
-	inline_script = {
-		script = wsg_districts/wsg_potential_district_set
-		WSG_DISTRICT_SET = rw_auto_uf_world     # 允许建造该区划的区划集 ID
-	}	
-	
-	conversion_ratio = 1
-	convert_to = {
-		district_rw_uf_science
-	}
-	
-	planet_modifier = {
-		planet_jobs_physics_research_produces_mult = 0.05
-		planet_jobs_society_research_produces_mult = 0.05
-		planet_jobs_engineering_research_produces_mult = 0.05
-	}
-
-	
-	resources = {
-		category = planet_districts
-		cost = {
-			minerals = 2500
-			sr_uf = 200
-		}
-		produces = {
-			physics_research = 650
-			society_research = 650
-			engineering_research = 650
-		}
-		produces = {
-			multiplier = auto_building_upgrade
-			physics_research = 100
-			society_research = 100
-			engineering_research = 100
-		}
-		upkeep = {
-			multiplier = auto_building_upgrade
-			energy = 50
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			physics_research = 100
-			society_research = 100
-			engineering_research = 100
-		}
-		produces = {
-			trigger = {
-				has_building = building_uf_science_center
-			}
-			physics_research = 550
-			society_research = 550
-			engineering_research = 550
-		}
-		upkeep = {
-			energy = 80
-			exotic_gases = 8
-			sr_uf = 8
-		}		
-	}
+inline_script = {
+	script = wsg_districts/wsg_uf_auto_science_district
+	WSG_KEY = district_rw_auto_uf_science           # 区划 ID
+	WSG_TIER = 2                                    # 档位（1=自动天幕世界 / 2=自动环世界，自动计算全部数值）
+	WSG_DISTRICT_SET = rw_auto_uf_world             # 区划集 ID
+	WSG_CONVERT_KIND = rw                           # 转换列表类型（world_basic/rw）
+	WSG_CONVERT_PAIR = district_rw_uf_science       # 互转目标区划 ID
+	WSG_MOD_SCOPE = jobs                            # 修正作用域前缀（原版差异保留）
 }
 district_rw_auto_uf_rare_resource = {
 	base_buildtime = 1800
@@ -1250,46 +758,12 @@ district_rw_auto_uf_rare_resource = {
 		}
 	}
 }
-district_rw_auto_uf_hyperdimensional_matter = {
-	base_buildtime = 2500
-	#is_uncapped = {}
-	icon = district_uf_hyperdimensional_matter 
-	zone_slots = { slot_wsg_5 }
-	show_on_uncolonized = {
-		exists = from
-		owner = { has_ascension_perk = ap_uf_4 }
-		uses_district_set = rw_auto_uf_world
-	}
-
-	potential = {
-		exists = owner
-		owner = { has_ascension_perk = ap_uf_4 }
-		uses_district_set = rw_auto_uf_world
-	}	
-	
-	conversion_ratio = 1
-	convert_to = {
-		district_rw_uf_hyperdimensional_matter
-	}
-	
-	resources = {
-		category = planet_districts
-		produces = {
-			sr_uf = 150
-		}
-		produces = {
-			trigger = {
-				colony_type = col_uf_auto_world
-			}
-			sr_uf = 20
-		}
-		cost = {
-			alloys = 2500
-			sr_uf = 400
-		}
-		upkeep = {
-			energy = 350
-			alloys = 100
-		}
-	}
+inline_script = {
+	script = wsg_districts/wsg_uf_auto_hm_district
+	WSG_KEY = district_rw_auto_uf_hyperdimensional_matter           # 区划 ID
+	WSG_TIER = 2                                                    # 档位（1=自动天幕世界 / 2=自动环世界，自动计算全部数值）
+	WSG_ZONE_SLOT = slot_wsg_5                                      # 专精槽位 ID
+	WSG_DISTRICT_SET = rw_auto_uf_world                             # 区划集 ID
+	WSG_CONVERT_KIND = rw                                           # 转换列表类型（world_basic/rw）
+	WSG_CONVERT_PAIR = district_rw_uf_hyperdimensional_matter       # 互转目标区划 ID
 }

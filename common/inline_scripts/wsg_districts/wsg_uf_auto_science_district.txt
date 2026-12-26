@@ -1,0 +1,76 @@
+# 联舰自动科研区划完整顶层模板（天幕/环世界 2 合 1，全部数值按 WSG_TIER 自动计算）
+# 参数说明：
+#   WSG_KEY          ：区划 ID
+#   WSG_TIER         ：档位（1=自动天幕世界 / 2=自动环世界，自动计算造时、造价、产出与维护费）
+#   WSG_DISTRICT_SET ：区划集 ID
+#   WSG_CONVERT_KIND ：转换名单类型（world_basic / rw）
+#   WSG_CONVERT_PAIR ：互转目标区划 ID
+#   WSG_MOD_SCOPE    ：修正前缀（districts / jobs，原版两处存在差异，按参数原样保留）
+$WSG_KEY$ = {
+	base_buildtime = @[ 200 * $WSG_TIER$ + 1400 ]
+	icon = district_uf_science
+	zone_slots = { slot_wsg_3 }
+	show_on_uncolonized = {
+		exists = from
+		OR = {
+			uses_district_set = $WSG_DISTRICT_SET$
+		}
+	}
+	inline_script = {
+		script = wsg_districts/wsg_potential_district_set
+		WSG_DISTRICT_SET = $WSG_DISTRICT_SET$
+	}
+	conversion_ratio = 1
+	inline_script = {
+		script = wsg_districts/sub/wsg_uf_mil_convert_$WSG_CONVERT_KIND$
+		WSG_CONVERT_PAIR = $WSG_CONVERT_PAIR$
+	}
+	planet_modifier = {
+		planet_$WSG_MOD_SCOPE$_physics_research_produces_mult = 0.05
+		planet_$WSG_MOD_SCOPE$_society_research_produces_mult = 0.05
+		planet_$WSG_MOD_SCOPE$_engineering_research_produces_mult = 0.05
+	}
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = @[ 1500 * $WSG_TIER$ - 500 ]
+			sr_uf = @[ 100 * $WSG_TIER$ ]
+		}
+		produces = {
+			physics_research = @[ 250 * $WSG_TIER$ + 150 ]
+			society_research = @[ 250 * $WSG_TIER$ + 150 ]
+			engineering_research = @[ 250 * $WSG_TIER$ + 150 ]
+		}
+		produces = {
+			multiplier = auto_building_upgrade
+			physics_research = @[ 75 * $WSG_TIER$ - 50 ]
+			society_research = @[ 75 * $WSG_TIER$ - 50 ]
+			engineering_research = @[ 75 * $WSG_TIER$ - 50 ]
+		}
+		upkeep = {
+			multiplier = auto_building_upgrade
+			energy = @[ 40 * $WSG_TIER$ - 30 ]
+		}
+		produces = {
+			trigger = {
+				colony_type = col_uf_auto_world
+			}
+			physics_research = @[ 50 * $WSG_TIER$ ]
+			society_research = @[ 50 * $WSG_TIER$ ]
+			engineering_research = @[ 50 * $WSG_TIER$ ]
+		}
+		produces = {
+			trigger = {
+				has_building = building_uf_science_center
+			}
+			physics_research = @[ 250 * $WSG_TIER$ + 50 ]
+			society_research = @[ 250 * $WSG_TIER$ + 50 ]
+			engineering_research = @[ 250 * $WSG_TIER$ + 50 ]
+		}
+		upkeep = {
+			energy = @[ 30 * $WSG_TIER$ + 20 ]
+			exotic_gases = @[ 3 * $WSG_TIER$ + 2 ]
+			sr_uf = @[ 3 * $WSG_TIER$ + 2 ]
+		}
+	}
+}

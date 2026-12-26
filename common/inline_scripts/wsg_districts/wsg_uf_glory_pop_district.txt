@@ -1,0 +1,36 @@
+# 荣誉世界人口/行政区划完整顶层模板（glory_city / glory_military）
+# 参数说明：
+#   WSG_KEY      ：区划 ID
+#   WSG_SLOT_MODE：槽位模式（city / single）
+#   WSG_SHOW_MODE：未殖民可见模式（regular / or）
+#   WSG_JOB_1    ：岗位 1 修正键
+#   WSG_JOB_2    ：岗位 2 修正键
+#   WSG_DESC_ON  ：是否输出岗位提示 desc（yes / no）
+#   WSG_DESC_1   ：岗位 1 提示键
+#   WSG_DESC_2   ：岗位 2 提示键
+$WSG_KEY$ = {
+	base_buildtime = 2400
+	icon = $WSG_KEY$
+	inline_script = wsg_districts/sub/wsg_glory_slots_$WSG_SLOT_MODE$
+	inline_script = wsg_districts/sub/wsg_glory_show_$WSG_SHOW_MODE$
+	planet_modifier = {
+		planet_max_districts_add = 1
+		planet_housing_add = 10000
+		$WSG_JOB_1$ = 5000
+		$WSG_JOB_2$ = 4000
+	}
+	inline_script = {
+		script = wsg_districts/sub/wsg_glory_desc_$WSG_DESC_ON$
+		WSG_DESC_1 = $WSG_DESC_1$
+		WSG_DESC_2 = $WSG_DESC_2$
+	}
+	resources = {
+		category = planet_districts
+		cost = {
+			sr_uf = 800
+		}
+		upkeep = {
+			sr_uf = 10
+		}
+	}
+}
