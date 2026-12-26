@@ -1,7 +1,8 @@
-# 联舰科研完整建筑模板（1/2/3 级合一，已统一 modifier 包裹，等差/常规数值按 WSG_TIER 计算）
+# 联舰科研完整建筑模板（1/2/3 级合一，已统一 modifier 包裹，线性与倍增数值分别按 WSG_TIER / WSG_TIER_SCALE 计算）
 # 参数说明：
 #   WSG_KEY          ：建筑 ID
-#   WSG_TIER         ：建筑等级（1/2/3；自动计算造时=360/480/720、sr_uf造价=20/50/80、能量维护=5/10/15、稀有维护=无/1/3、基础岗位=100/200/300）
+#   WSG_TIER         ：建筑等级（1/2/3；自动计算 sr_uf造价=20/50/80、能量维护=5/10/15、稀有维护=无/1/3、基础岗位=100/200/300）
+#   WSG_TIER_SCALE   ：阶位倍增系数（1/2/4，即 2^(阶数-1)，扩 T4 填 8；自动计算造时=360/480/720/1200）
 #   WSG_IS_UPGRADED  ：是否为升级态（yes / no）
 #   WSG_COST_MIN     ：矿物造价（400/300/500 非线性，显式保留）
 #   WSG_HAS_UPGRADE  ：是否可升级（yes / no）
@@ -11,7 +12,7 @@
 #   WSG_UPG_JOB      ：升级科技 2 后额外三类基础科研岗位数量（100/200/200 封顶，显式保留）
 #   WSG_UPG_UF_JOB_ON：升级科技 2 后是否额外增加联舰研究员（yes / no）
 $WSG_KEY$ = {
-	base_buildtime = @[ 360 - 60 * $WSG_TIER$ + 60 * $WSG_TIER$ * $WSG_TIER$ ]
+	base_buildtime = @[ 240 + 120 * $WSG_TIER_SCALE$ ]
 	icon = $WSG_KEY$
 	inline_script = {
 		script = wsg_buildings/sub/wsg_uf_res_upgraded_$WSG_IS_UPGRADED$
