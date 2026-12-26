@@ -6,9 +6,9 @@ utility_component_template = {
 	icon_frame = 1
 	power = 1200
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_alloys
-		wsg_component_weapon_tier = 5
-		wsg_component_weapon_size = M
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_0
+		wsg_component_weapon_tier = 5       # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = M       # 武器槽位尺寸（P/S/M/G/L/H/X/T）
 	}
 	prerequisites = {
 		"tech_zero_point_power"
@@ -35,9 +35,9 @@ utility_component_template = {
 	icon_frame = 1
 	power = 1600
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_alloys
-		wsg_component_weapon_tier = 6
-		wsg_component_weapon_size = M
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_0
+		wsg_component_weapon_tier = 6       # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = M       # 武器槽位尺寸（P/S/M/G/L/H/X/T）
 	}
 	prerequisites = {
 		"tech_dark_matter_power_core"
@@ -63,9 +63,9 @@ utility_component_template = {
 	icon_frame = 1
 	power = -150
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_alloys
-		wsg_component_weapon_tier = 4
-		wsg_component_weapon_size = S
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_0
+		wsg_component_weapon_tier = 4       # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = S       # 武器槽位尺寸（P/S/M/G/L/H/X/T）
 	}
 	modifier = {
 		ship_speed_mult = 0.75
@@ -96,9 +96,9 @@ utility_component_template = {
 	icon_frame = 1
 	power = -180
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_alloys
-		wsg_component_weapon_tier = 5
-		wsg_component_weapon_size = S
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_0
+		wsg_component_weapon_tier = 5       # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = S       # 武器槽位尺寸（P/S/M/G/L/H/X/T）
 	}
 	modifier = {
 		ship_speed_mult = 1.25
@@ -129,9 +129,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = 600
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 5
-		wsg_component_weapon_size = P
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 5           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = P           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	prerequisites = {
 		"tech_sh_senergy_reactor"
@@ -156,9 +157,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = 1200
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 5
-		wsg_component_weapon_size = S
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 5           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = S           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	prerequisites = {
 		"tech_sh_senergy_reactor"
@@ -168,19 +170,14 @@ utility_component_template = {
 		ship_size_multiplier >= 5
 		ship_size_multiplier <= 10
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -191,9 +188,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = 3000
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 5
-		wsg_component_weapon_size = M
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 5           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = M           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	prerequisites = {
 		"tech_sh_senergy_reactor"
@@ -203,19 +201,14 @@ utility_component_template = {
 		ship_size_multiplier >= 10
 		ship_size_multiplier <= 20
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -226,9 +219,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = 4500
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 5
-		wsg_component_weapon_size = G
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 5           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = G           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	prerequisites = {
 		"tech_sh_senergy_reactor"
@@ -238,19 +232,14 @@ utility_component_template = {
 		ship_size_multiplier >= 20
 		ship_size_multiplier <= 40
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -261,9 +250,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = 13000
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 5
-		wsg_component_weapon_size = L
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 5           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = L           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	prerequisites = {
 		"tech_sh_senergy_reactor"
@@ -273,19 +263,14 @@ utility_component_template = {
 		ship_size_multiplier >= 40
 		ship_size_multiplier <= 80
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -296,9 +281,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = 40000
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 5
-		wsg_component_weapon_size = L_ONLY
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 5           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = L_ONLY      # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	prerequisites = {
 		"tech_sh_senergy_reactor"
@@ -307,19 +293,14 @@ utility_component_template = {
 	potential = {
 		ship_size_multiplier >= 80
 	}
-	ai_weight = {
-		weight = 5
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 5                  # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -441,9 +422,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = -40
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = P
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 1           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = P           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	ftl = yes
 	jumpdrive = yes
@@ -452,19 +434,14 @@ utility_component_template = {
 		ship_ftl_jumpdrive_range_mult = 0.75
 		ship_jumpdrive_cooldown_mult = -0.5
 	}
-	ai_weight = {
-		weight = 25
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 25                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 	class_restriction = {
 		shipclass_military
@@ -743,9 +720,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = -45
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = P
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 1           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = P           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	modifier = {
 		ship_base_speed_mult = 1.3
@@ -758,19 +736,14 @@ utility_component_template = {
 	potential = {
 		ship_size_multiplier <= 5
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -781,9 +754,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = -80
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = S
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 1           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = S           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	modifier = {
 		ship_base_speed_mult = 1.3
@@ -797,19 +771,14 @@ utility_component_template = {
 		ship_size_multiplier > 5
 		ship_size_multiplier <= 10
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -820,9 +789,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = -180
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = M
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 1           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = M           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	modifier = {
 		ship_base_speed_mult = 1.3
@@ -836,19 +806,14 @@ utility_component_template = {
 		ship_size_multiplier > 10
 		ship_size_multiplier <= 20
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -859,9 +824,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = -300
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = G
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 1           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = G           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	modifier = {
 		ship_base_speed_mult = 1.3
@@ -875,19 +841,14 @@ utility_component_template = {
 		ship_size_multiplier > 20
 		ship_size_multiplier <= 40
 	}
-	ai_weight = {
-		weight = 5
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 5                  # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -898,9 +859,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = -600
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = L
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 1           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = L           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	modifier = {
 		ship_base_speed_mult = 1.3
@@ -914,19 +876,14 @@ utility_component_template = {
 		ship_size_multiplier > 40
 		ship_size_multiplier <= 80
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -937,9 +894,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = -1000
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = L_ONLY
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 1           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = L_ONLY      # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	modifier = {
 		ship_base_speed_mult = 1.3
@@ -951,19 +909,14 @@ utility_component_template = {
 	potential = {
 		ship_size_multiplier > 80
 	}
-	ai_weight = {
-		weight = 20
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 200
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 20                 # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 200       # 资源最低需求量
 	}
 }
 
@@ -975,9 +928,10 @@ utility_component_template = {
 	icon_frame = 1
 	power = -30
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_sr_se
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = P
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_1
+		wsg_component_weapon_tier = 1           # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = P           # 武器槽位尺寸（P/S/M/G/L/H/X/T）
+		wsg_component_weapon_rare_1 = sr_se     # 额外稀有资源1（如 sr_se、sr_uf、sr_pantsu）
 	}
 	sensor_range = 5
 	hyperlane_range = 10
@@ -988,19 +942,14 @@ utility_component_template = {
 		"tech_sensors_SH"
 	}
 	component_set = "sensor_components"
-	ai_weight = {
-		weight = 1000
-		modifier = {
-			factor = 5
-			has_wg_authority = yes
-		}
-		modifier = {
-			factor = 0
-			component_no_resource = {
-				RESOURCE = sr_se
-				MIN_REQUIREMENT = 100
-			}
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_wg_no_resource
+		WSG_WEIGHT = 1000               # 基础 AI 权重
+		WG_MOD_KEY = factor             # 舰娘政体修正方式（factor 或 add）
+		WG_MOD_VALUE = 5                # 舰娘政体修正数值
+		WSG_MISSING_FACTOR = 0          # 资源不足时的权重倍率
+		WSG_RESOURCE = sr_se            # 检查的资源 ID
+		WSG_MIN_REQUIREMENT = 100       # 资源最低需求量
 	}
 }
 
@@ -1012,9 +961,9 @@ utility_component_template = {
 	icon_frame = 1
 	power = -15
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_alloys
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = S
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_0
+		wsg_component_weapon_tier = 1       # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = S       # 武器槽位尺寸（P/S/M/G/L/H/X/T）
 	}
 	ship_modifier = {
 		ship_accuracy_add = 5
@@ -1053,9 +1002,9 @@ utility_component_template = {
 	icon_frame = 1
 	power = -30
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_alloys
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = S
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_0
+		wsg_component_weapon_tier = 1       # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = S       # 武器槽位尺寸（P/S/M/G/L/H/X/T）
 	}
 	ship_modifier = {
 		ship_armor_penetration_mult = 0.1
@@ -1165,9 +1114,9 @@ utility_component_template = {
 	icon_frame = 1
 	power = -35
 	inline_script = {
-		script = component/wsg_component_weapon_cost/wsg_component_weapon_cost_alloys
-		wsg_component_weapon_tier = 1
-		wsg_component_weapon_size = S
+		script = wsg_component/wsg_component_weapon_cost/wsg_cost_0
+		wsg_component_weapon_tier = 1       # 武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+		wsg_component_weapon_size = S       # 武器槽位尺寸（P/S/M/G/L/H/X/T）
 	}
 	modifier = {
 		ship_speed_mult = 0.4

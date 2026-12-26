@@ -92,7 +92,12 @@ sh_research_affordable = {
 }
 
 # 资源判定
-wg_gas_require_trigger = {
+# 通用 S飞/深海 高预留资源需求判定
+# 参数说明：
+# WSG_RESOURCE    ：待检查的资源 ID
+# WSG_HIGH        ：S飞或深海政体下的月收入阈值（低于即判定紧缺）
+# WSG_LOW         ：其他政体下的月收入阈值（默认 0）
+wg_s_or_sh_resource_require_trigger = {
 	if = {
 		limit = { OR = {
 			AND = {
@@ -101,10 +106,13 @@ wg_gas_require_trigger = {
 			}
 			has_authority = auth_shenhai
 		}}
-		has_monthly_income = { resource = exotic_gases value < 5 } # 胖次很吃气体，因此需要预留多点气体
+		has_monthly_income = { resource = $WSG_RESOURCE$ value < $WSG_HIGH$ }
 	} else = {
-		has_monthly_income = { resource = exotic_gases value < 0 } 
+		has_monthly_income = { resource = $WSG_RESOURCE$ value < $WSG_LOW|0$ }
 	}
+}
+wg_gas_require_trigger = {
+	wg_s_or_sh_resource_require_trigger = { WSG_RESOURCE = exotic_gases WSG_HIGH = 5 } # 胖次很吃气体，因此需要预留多点气体
 }
 wg_mote_require_trigger = {
 	has_monthly_income = { resource = volatile_motes value < 0 }
@@ -119,18 +127,7 @@ wg_alpha_require_trigger = {
 	has_monthly_income = { resource = sr_alpha value < 0 }
 }
 wg_pantsu_require_trigger = {
-	if = {
-		limit = { OR = {
-			AND = {
-				has_authority = auth_warshipgirls
-				has_project_s_ascension_path = yes
-			}
-			has_authority = auth_shenhai
-		}}
-		has_monthly_income = { resource = sr_pantsu value < 10 } # S飞或深海的深海能源很吃胖次，需要预留多点
-	} else = {
-		has_monthly_income = { resource = sr_pantsu value < 0 }
-	}
+	wg_s_or_sh_resource_require_trigger = { WSG_RESOURCE = sr_pantsu WSG_HIGH = 10 } # S飞或深海的深海能源很吃胖次，需要预留多点
 }
 wg_se_require_trigger = {
 	has_monthly_income = { resource = sr_se value < 5 } # S飞或深海很吃深海能源，需要预留多点

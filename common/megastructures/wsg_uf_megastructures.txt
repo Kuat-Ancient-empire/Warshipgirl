@@ -937,47 +937,11 @@ uf_space_farm_core = {
 			}
 		}
 	}	
-	placement_rules = {
-		planet_possible = {
-			custom_tooltip = {
-				fail_text = "requires_no_anomaly"
-				NOT = { has_anomaly = yes }
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_minor_planetary_body"
-				NOR = {
-					is_asteroid = yes
-					is_moon = yes
-				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_star"
-				is_star = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_astral_scar"
-				is_astral_scar = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_ring_world"
-				is_ringworld = no
-			}
-			custom_tooltip = {
-				#can_build_megastructure_on_planet = yes
-				fail_text = "requires_no_farm_megastructure" 
-				NOT = {
-					has_carrier_flag = uf_farm_megastructure
-				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_no_existing_megastructure"
-				NOR = {
-					has_carrier_flag = megastructure
-					has_carrier_flag = has_megastructure
-					solar_system = { has_star_flag = ring_world_built }
-				}
-			}
-		} # use these for all non-star megastructures
+	inline_script = {
+		script = wsg_megastructures/wsg_placement_non_star
+		WSG_HAS_EXTRA = yes                                     # 是否附加额外旗标排斥
+		WSG_EXTRA_FAIL_TEXT = requires_no_farm_megastructure    # 额外排斥失败提示键
+		WSG_EXTRA_FLAG = uf_farm_megastructure                  # 排斥的载体旗标
 	}
 	ai_weight = { factor = 0 }
 	on_build_start = {}
@@ -1111,40 +1075,11 @@ uf_ews = {
 			}
 		}
 	}	
-	placement_rules = {
-		planet_possible = {
-			custom_tooltip = {
-				fail_text = "requires_no_anomaly"
-				NOT = { has_anomaly = yes }
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_minor_planetary_body"
-				NOR = {
-					is_asteroid = yes
-					is_moon = yes
-				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_star"
-				is_star = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_astral_scar"
-				is_astral_scar = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_ring_world"
-				is_ringworld = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_no_existing_megastructure"
-				NOR = {
-					has_carrier_flag = megastructure
-					has_carrier_flag = has_megastructure
-					solar_system = { has_star_flag = ring_world_built }
-				}
-			}
-		} # use these for all non-star megastructures
+	inline_script = {
+		script = wsg_megastructures/wsg_placement_non_star
+		WSG_HAS_EXTRA = no              # 是否附加额外旗标排斥
+		WSG_EXTRA_FAIL_TEXT = none      # 额外排斥失败提示键
+		WSG_EXTRA_FLAG = none           # 排斥的载体旗标
 	}
 	ai_weight = { factor = 0 }
 	on_build_start = {}
@@ -1311,22 +1246,7 @@ uf_resource_ring_0 = {
 		}
 	}
 
-	placement_rules = {
-		planet_possible = {
-			custom_tooltip = {
-				fail_text = "must_build_around_star"
-				is_star = yes
-			}
-			custom_tooltip = {
-				fail_text = "requires_no_anomaly"
-				NOT = { has_anomaly = yes }
-			}
-			custom_tooltip = {
-				fail_text = "requires_no_existing_megastructure"
-				has_any_megastructure = no
-			}
-		}
-	}
+	inline_script = wsg_megastructures/wsg_placement_star
 
 	# root = system
 	# from = country
@@ -2733,40 +2653,11 @@ uf_galactic_university = {
 			}
 		}
 	}	
-	placement_rules = {
-		planet_possible = {
-			custom_tooltip = {
-				fail_text = "requires_no_anomaly"
-				NOT = { has_anomaly = yes }
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_minor_planetary_body"
-				NOR = {
-					is_asteroid = yes
-					is_moon = yes
-				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_star"
-				is_star = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_astral_scar"
-				is_astral_scar = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_ring_world"
-				is_ringworld = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_no_existing_megastructure"
-				NOR = {
-					has_carrier_flag = megastructure
-					has_carrier_flag = has_megastructure
-					solar_system = { has_star_flag = ring_world_built }
-				}
-			}
-		}
+	inline_script = {
+		script = wsg_megastructures/wsg_placement_non_star
+		WSG_HAS_EXTRA = no              # 是否附加额外旗标排斥
+		WSG_EXTRA_FAIL_TEXT = none      # 额外排斥失败提示键
+		WSG_EXTRA_FLAG = none           # 排斥的载体旗标
 	}
 	ai_weight = { factor = 0 }
 	on_build_start = {}
@@ -2884,40 +2775,11 @@ uf_galactic_university_sub = {
 			}
 		}
 	}	
-	placement_rules = {
-		planet_possible = {
-			custom_tooltip = {
-				fail_text = "requires_no_anomaly"
-				NOT = { has_anomaly = yes }
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_minor_planetary_body"
-				NOR = {
-					is_asteroid = yes
-					is_moon = yes
-				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_star"
-				is_star = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_astral_scar"
-				is_astral_scar = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_ring_world"
-				is_ringworld = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_no_existing_megastructure"
-				NOR = {
-					has_carrier_flag = megastructure
-					has_carrier_flag = has_megastructure
-					solar_system = { has_star_flag = ring_world_built }
-				}
-			}
-		}
+	inline_script = {
+		script = wsg_megastructures/wsg_placement_non_star
+		WSG_HAS_EXTRA = no              # 是否附加额外旗标排斥
+		WSG_EXTRA_FAIL_TEXT = none      # 额外排斥失败提示键
+		WSG_EXTRA_FLAG = none           # 排斥的载体旗标
 	}
 	ai_weight = { factor = 0 }
 	on_build_start = {}
@@ -3624,47 +3486,11 @@ uf_star_city = {
 			from = { NOT = { has_country_flag = built_uf_star_city } }
 		}
 	}	
-	placement_rules = {
-		planet_possible = {
-			custom_tooltip = {
-				fail_text = "requires_no_anomaly"
-				NOT = { has_anomaly = yes }
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_minor_planetary_body"
-				NOR = {
-					is_asteroid = yes
-					is_moon = yes
-				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_star"
-				is_star = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_astral_scar"
-				is_astral_scar = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_ring_world"
-				is_ringworld = no
-			}
-			custom_tooltip = {
-				#can_build_megastructure_on_planet = yes
-				fail_text = "requires_no_farm_megastructure" 
-				NOT = {
-					has_carrier_flag = uf_farm_megastructure
-				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_no_existing_megastructure"
-				NOR = {
-					has_carrier_flag = megastructure
-					has_carrier_flag = has_megastructure
-					solar_system = { has_star_flag = ring_world_built }
-				}
-			}
-		} # use these for all non-star megastructures
+	inline_script = {
+		script = wsg_megastructures/wsg_placement_non_star
+		WSG_HAS_EXTRA = yes                                     # 是否附加额外旗标排斥
+		WSG_EXTRA_FAIL_TEXT = requires_no_farm_megastructure    # 额外排斥失败提示键
+		WSG_EXTRA_FLAG = uf_farm_megastructure                  # 排斥的载体旗标
 	}
 	ai_weight = { factor = 0 }
 	on_build_start = {}
@@ -3721,40 +3547,11 @@ uf_mega_store = {
 			}
 		}
 	}	
-	placement_rules = {
-		planet_possible = {
-			custom_tooltip = {
-				fail_text = "requires_no_anomaly"
-				NOT = { has_anomaly = yes }
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_minor_planetary_body"
-				NOR = {
-					is_asteroid = yes
-					is_moon = yes
-				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_star"
-				is_star = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_astral_scar"
-				is_astral_scar = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_ring_world"
-				is_ringworld = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_no_existing_megastructure"
-				NOR = {
-					has_carrier_flag = megastructure
-					has_carrier_flag = has_megastructure
-					solar_system = { has_star_flag = ring_world_built }
-				}
-			}
-		} # use these for all non-star megastructures
+	inline_script = {
+		script = wsg_megastructures/wsg_placement_non_star
+		WSG_HAS_EXTRA = no              # 是否附加额外旗标排斥
+		WSG_EXTRA_FAIL_TEXT = none      # 额外排斥失败提示键
+		WSG_EXTRA_FLAG = none           # 排斥的载体旗标
 	}
 	ai_weight = { factor = 0 }
 	on_build_start = {}

@@ -1,0 +1,21 @@
+# 参数说明：
+# WSG_COST_MINERALS   ：建造成本（矿物）
+# WSG_RARE_RESOURCE   ：稀有资源 ID
+# WSG_COST_RARE       ：稀有资源建造成本
+# WSG_UPKEEP_RARE     ：稀有资源维护费
+# WSG_HAS_ENERGY      ：是否包含能量维护费（yes/no）
+# WSG_UPKEEP_ENERGY   ：能量维护费（no 模式填 0）
+resources = {
+	category = planet_districts
+	cost = {
+		minerals = $WSG_COST_MINERALS$
+		$WSG_RARE_RESOURCE$ = $WSG_COST_RARE$
+	}
+	upkeep = {
+		inline_script = {
+			script = wsg_districts/sub/wsg_upkeep_energy_$WSG_HAS_ENERGY$
+			WSG_UPKEEP_ENERGY = $WSG_UPKEEP_ENERGY$
+		}
+		$WSG_RARE_RESOURCE$ = $WSG_UPKEEP_RARE$
+	}
+}

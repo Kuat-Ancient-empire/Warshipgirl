@@ -54,8 +54,12 @@ utility_component_template = {
 	power = -180
 
 	inline_script = {
-		script = component/wsg_defender_utility_coponent
-		SIZE = 9 TIER = 4 ARMOR = yes HULL = yes SHIELD = yes
+		script = wsg_component/wsg_defender_utility_component
+		SIZE = L        # 防御组件尺寸倍率键（S/M/L/G，对应 @wsg_defender_size_*）
+		TIER = 4        # 防御组件等级（对应 @wsg_t*_mult）
+		ARMOR = yes     # 是否启用装甲加成（yes/no）
+		HULL = yes      # 是否启用船体加成（yes/no）
+		SHIELD = yes    # 是否启用护盾加成（yes/no）
 	}
 
 	hidden = yes	
@@ -69,8 +73,12 @@ utility_component_template = {
 	icon_frame = 1
 	power = -20
 	inline_script = {
-		script = component/wsg_defender_utility_coponent
-		SIZE = 1 TIER = 4 ARMOR = yes HULL = yes SHIELD = yes
+		script = wsg_component/wsg_defender_utility_component
+		SIZE = S        # 防御组件尺寸倍率键（S/M/L/G，对应 @wsg_defender_size_*）
+		TIER = 4        # 防御组件等级（对应 @wsg_t*_mult）
+		ARMOR = yes     # 是否启用装甲加成（yes/no）
+		HULL = yes      # 是否启用船体加成（yes/no）
+		SHIELD = yes    # 是否启用护盾加成（yes/no）
 	}
 	hidden = yes	
 	prerequisites = { "tech_UNITEDFLEET" }
@@ -122,12 +130,11 @@ weapon_component_template = {
 	accuracy = 1.0
 	tracking = 0.2
 	power = -150
-	ai_weight = {
-		weight = 1
-		modifier = {
-			factor = 0.0
-			has_monthly_income = { resource = volatile_motes value <= 0 }
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_monthly_income_zero
+		WSG_WEIGHT = 1                      # 基础 AI 权重
+		WSG_MISSING_FACTOR = 0.0            # 资源月收入<=0时的权重倍率
+		WSG_RESOURCE = volatile_motes       # 检查月收入的资源 ID
 	}
 
 	missile_speed = 40
@@ -198,12 +205,11 @@ weapon_component_template = {
 	tags = { weapon_type_energy weapon_type_kinetic }
 	ai_tags = { weapon_role_artillery l_slot weapon_role_artillery }
 	ai_tag_weight = 0
-	ai_weight = {
-		weight = 1
-		modifier = {
-			factor = 0.0
-			has_monthly_income = { resource = rare_crystals value <= 0 }
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_monthly_income_zero
+		WSG_WEIGHT = 1                  # 基础 AI 权重
+		WSG_MISSING_FACTOR = 0.0        # 资源月收入<=0时的权重倍率
+		WSG_RESOURCE = rare_crystals    # 检查月收入的资源 ID
 	}
 }
 weapon_component_template = {
@@ -233,12 +239,11 @@ weapon_component_template = {
 	tags = { weapon_type_energy weapon_type_kinetic weapon_role_artillery x_slot }
 	ai_tags = { weapon_role_artillery }
 	ai_tag_weight = 0
-	ai_weight = {
-		weight = 1
-		modifier = {
-			factor = 0.0
-			has_monthly_income = { resource = rare_crystals value <= 0 }
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_monthly_income_zero
+		WSG_WEIGHT = 1                  # 基础 AI 权重
+		WSG_MISSING_FACTOR = 0.0        # 资源月收入<=0时的权重倍率
+		WSG_RESOURCE = rare_crystals    # 检查月收入的资源 ID
 	}
 }
 
@@ -271,11 +276,10 @@ weapon_component_template = {
 	tags = { weapon_type_energy weapon_type_kinetic weapon_role_artillery t_slot }
 	ai_tags = { weapon_role_artillery }
 	ai_tag_weight = 0
-	ai_weight = {
-		weight = 1
-		modifier = {
-			factor = 0.0
-			has_monthly_income = { resource = rare_crystals value <= 0 }
-		}
+	inline_script = {
+		script = wsg_component/wsg_ai_weight_monthly_income_zero
+		WSG_WEIGHT = 1                  # 基础 AI 权重
+		WSG_MISSING_FACTOR = 0.0        # 资源月收入<=0时的权重倍率
+		WSG_RESOURCE = rare_crystals    # 检查月收入的资源 ID
 	}
 }

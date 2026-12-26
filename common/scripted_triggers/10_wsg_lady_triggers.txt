@@ -33,50 +33,17 @@ is_lady_army = {
 }
 
 wg_lady_changing_prev_warship_allow_triggers = {
-	hidden_trigger = {
-		any_controlled_fleet = { has_fleet_flag = lady_fleet2 }
-	}
-	custom_tooltip = {
-		fail_text = wg_lady.27.allow.a
-		any_controlled_fleet = { 
-			has_fleet_flag = lady_fleet2
-			is_in_combat = no
-		}
-	}
-	custom_tooltip = {
-		fail_text = wg_lady.27.allow.b
-		any_controlled_fleet = { 
-			has_fleet_flag = lady_fleet2
-			NOT = { has_hp_percentage < 0.7 }
-		}
+	wg_changing_prev_warship_allow_base = {
+		WSG_FLAG = lady_fleet2
+		WSG_FAIL_A = wg_lady.27.allow.a
+		WSG_FAIL_B = wg_lady.27.allow.b
 	}
 }
 
 wg_lady_changing_prev_army_allow_triggers = {
-	hidden_trigger = {
-		any_owned_army = {
-			is_lady_army = yes
-			OR = {
-				exists = planet
-				AND = {
-					exists = fleet
-					fleet? = { num_ships > 0 }
-				}
-			}
-		}
-	}
-	custom_tooltip = {
-		fail_text = wg_lady.27.allow.a
-		any_owned_army = {
-			is_lady_army = yes
-			if = {
-				limit = { exists = fleet }
-				fleet? = { is_in_combat = no }
-			} else_if = {
-				limit = { exists = planet }
-				planet? = { has_ground_combat = no }
-			}
-		}
+	wg_changing_prev_army_allow_base = {
+		WSG_ARMY_TRIGGER = is_lady_army
+		WSG_FAIL_A = wg_lady.27.allow.a
 	}
 }
 wg_lady_changing_prev_armed_science_allow_triggers = {

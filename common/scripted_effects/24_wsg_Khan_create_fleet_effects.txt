@@ -105,562 +105,190 @@ create_wg_Khan_home_fleet = {
 	}
 }
 
-# 创建堕落妈泰坦
-# 参数：Titan_Min, Titan_Num
-# 随机参数有40%概率创建船
-create_WG_Khan_titan = {
+# 通用可汗刷船子组核心函数（保留全部 create_WG_Khan_* 原函数名作为薄壳）
+# 参数说明：
+# WSG_VAR_PREFIX      ：临时计数变量前缀（生成 $WSG_VAR_PREFIX$_Min / $WSG_VAR_PREFIX$_Num）
+# WSG_MIN             ：保底生成数量（会乘以 DIFF_MULT）
+# WSG_NUM             ：随机生成尝试次数（会乘以 DIFF_MULT）
+# WSG_DIFF_MULT       ：难度数量倍率
+# WSG_DESIGN          ：舰船设计名
+# WSG_PREFIX          ：可选的 name prefix 开关（yes/no）
+# WSG_GRAPHICS        ：可选的舰船外观文化（graphical_culture）
+# WSG_UPGRADABLE      ：可选的是否可升级（yes/no）
+# WSG_MODIFIER        ：可选的建船后附加永久修正名
+# WSG_CHANCE          ：随机单船生成概率（默认 50）
+# WSG_REST_CHANCE     ：随机未生成概率（默认 50，与 CHANCE 之和应为 100）
+create_WG_Khan_ship_group_base = {
 	optimize_memory
-	set_variable = { which = Titan_Min value = $Titan_Min$ }
-	set_variable = { which = Titan_Num value = $Titan_Num$ }
-	multiply_variable = { which = Titan_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = Titan_Num value = $DIFF_MULT$ }
+	set_variable = { which = $WSG_VAR_PREFIX$_Min value = $WSG_MIN$ }
+	set_variable = { which = $WSG_VAR_PREFIX$_Num value = $WSG_NUM$ }
+	multiply_variable = { which = $WSG_VAR_PREFIX$_Min value = $WSG_DIFF_MULT$ }
+	multiply_variable = { which = $WSG_VAR_PREFIX$_Num value = $WSG_DIFF_MULT$ }
 	while = {
-		count = Titan_Min
+		count = $WSG_VAR_PREFIX$_Min
 		create_ship = {
 			fleet_cache_recalc = no
 			name = random
-			design = "NAME_WG_FE_TITAN"
-			graphical_culture = "fallen_empire_03"
-			upgradable = no
-			effect = {
+			design = $WSG_DESIGN$
+			[[WSG_PREFIX] prefix = $WSG_PREFIX$ ]
+			[[WSG_GRAPHICS] graphical_culture = $WSG_GRAPHICS$ ]
+			[[WSG_UPGRADABLE] upgradable = $WSG_UPGRADABLE$ ]
+			[[WSG_MODIFIER] effect = {
 				add_modifier = {
-					modifier = "wg_khan_1st_debuff"
+					modifier = $WSG_MODIFIER$
 					days = -1
 				}
-			}
+			} ]
 		}
 	}
 	while = {
-		count = Titan_Num
+		count = $WSG_VAR_PREFIX$_Num
 		random_list = {
-			40 = {
+			$WSG_CHANCE|50$ = {
 				create_ship = {
 					fleet_cache_recalc = no
 					name = random
-					design = "NAME_WG_FE_TITAN"
-					graphical_culture = "fallen_empire_03"
-					upgradable = no
-					effect = {
+					design = $WSG_DESIGN$
+					[[WSG_PREFIX] prefix = $WSG_PREFIX$ ]
+					[[WSG_GRAPHICS] graphical_culture = $WSG_GRAPHICS$ ]
+					[[WSG_UPGRADABLE] upgradable = $WSG_UPGRADABLE$ ]
+					[[WSG_MODIFIER] effect = {
 						add_modifier = {
-							modifier = "wg_khan_1st_debuff"
+							modifier = $WSG_MODIFIER$
 							days = -1
 						}
-					}
+					} ]
 				}
 			}
-			60 = {}
+			$WSG_REST_CHANCE|50$ = {}
 		}
+	}
+}
+
+# 创建堕落妈泰坦
+create_WG_Khan_titan = {
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = Titan WSG_MIN = $Titan_Min$ WSG_NUM = $Titan_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_WG_FE_TITAN" WSG_GRAPHICS = "fallen_empire_03" WSG_UPGRADABLE = no
+		WSG_MODIFIER = "wg_khan_1st_debuff" WSG_CHANCE = 40 WSG_REST_CHANCE = 60
 	}
 }
 
 # 创建可汗无畏舰
-# 参数：Dreadnought_Min, Dreadnought_Num
-# 随机参数有10%概率创建船
 create_WG_Khan_dreadnought = {
-	optimize_memory
-	set_variable = { which = Dreadnought_Min value = $Dreadnought_Min$ }
-	set_variable = { which = Dreadnought_Num value = $Dreadnought_Num$ }
-	multiply_variable = { which = Dreadnought_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = Dreadnought_Num value = $DIFF_MULT$ }
-	while = {
-		count = Dreadnought_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_WG_Khan_dreadnought"
-			graphical_culture = "npf_01_dirty"
-			upgradable = no
-		}
-	}
-	while = {
-		count = Dreadnought_Num
-		random_list = {
-			10 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_WG_Khan_dreadnought"
-					graphical_culture = "npf_01_dirty"
-					upgradable = no
-				}
-			}
-			90 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = Dreadnought WSG_MIN = $Dreadnought_Min$ WSG_NUM = $Dreadnought_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_WG_Khan_dreadnought" WSG_GRAPHICS = "npf_01_dirty" WSG_UPGRADABLE = no
+		WSG_CHANCE = 10 WSG_REST_CHANCE = 90
 	}
 }
 
 # 咸鱼海盗战列
-# 参数：SF_Min, SF_Num
-# 随机参数有50%概率创建船
 create_WG_Khan_salted_fish = {
-	optimize_memory
-	set_variable = { which = SF_Min value = $SF_Min$ }
-	set_variable = { which = SF_Num value = $SF_Num$ }
-	multiply_variable = { which = SF_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = SF_Num value = $DIFF_MULT$ }
-	while = { 
-		count = SF_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_Salted_Fish_Glory"
-			prefix = no
-			graphical_culture = "pirate_01"
-		}
-	}
-	while = { 
-		count = SF_Num
-		random_list = {
-			50 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_Salted_Fish_Glory"
-					prefix = no
-					graphical_culture = "pirate_01"
-				}
-			}
-			50 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = SF WSG_MIN = $SF_Min$ WSG_NUM = $SF_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_Salted_Fish_Glory" WSG_PREFIX = no WSG_GRAPHICS = "pirate_01"
 	}
 }
+
 # 可汗驱逐舰
-# 参数：DD_Min, DD_Num, GRAPHICS
-# 随机参数有50%概率创建船
 create_WG_Khan_DD = {
-	optimize_memory
-	set_variable = { which = DD_Min value = $DD_Min$ }
-	set_variable = { which = DD_Num value = $DD_Num$ }
-	multiply_variable = { which = DD_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = DD_Num value = $DIFF_MULT$ }
-	while = { 
-		count = DD_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_WG_Khan_Destroyer"
-			prefix = no
-			graphical_culture = $GRAPHICS$
-		}
-	}
-	while = { 
-		count = DD_Num
-		random_list = {
-			50 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_WG_Khan_Destroyer"
-					prefix = no
-					graphical_culture = $GRAPHICS$
-				}
-			}
-			50 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = DD WSG_MIN = $DD_Min$ WSG_NUM = $DD_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_WG_Khan_Destroyer" WSG_PREFIX = no WSG_GRAPHICS = $GRAPHICS$
 	}
 }
+
 # 可汗巡洋舰
-# 参数：CA_Min, CA_Num, GRAPHICS
-# 随机参数有50%概率创建船
 create_WG_Khan_CA = {
-	optimize_memory
-	set_variable = { which = CA_Min value = $CA_Min$ }
-	set_variable = { which = CA_Num value = $CA_Num$ }
-	multiply_variable = { which = CA_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = CA_Num value = $DIFF_MULT$ }
-	while = { 
-		count = CA_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_WG_Khan_Cruiser"
-			prefix = no
-			graphical_culture = $GRAPHICS$
-		}
-	}
-	while = { 
-		count = CA_Num
-		random_list = {
-			50 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_WG_Khan_Cruiser"
-					prefix = no
-					graphical_culture = $GRAPHICS$
-				}
-			}
-			50 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = CA WSG_MIN = $CA_Min$ WSG_NUM = $CA_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_WG_Khan_Cruiser" WSG_PREFIX = no WSG_GRAPHICS = $GRAPHICS$
 	}
 }
 
 # design为NAME_WG_Khan_battleship的战列
-# 参数：BB1_Min, BB1_Num, GRAPHICS
-# 随机参数有50%概率创建船
 create_WG_Khan_BB1 = {
-	optimize_memory
-	set_variable = { which = BB1_Min value = $BB1_Min$ }
-	set_variable = { which = BB1_Num value = $BB1_Num$ }
-	multiply_variable = { which = BB1_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = BB1_Num value = $DIFF_MULT$ }
-	while = { 
-		count = BB1_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_WG_Khan_battleship"
-			prefix = no
-			graphical_culture = $GRAPHICS$
-		}
-	}
-	while = { 
-		count = BB1_Num
-		random_list = {
-			50 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_WG_Khan_battleship"
-					prefix = no
-					graphical_culture = $GRAPHICS$
-				}
-			}
-			50 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = BB1 WSG_MIN = $BB1_Min$ WSG_NUM = $BB1_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_WG_Khan_battleship" WSG_PREFIX = no WSG_GRAPHICS = $GRAPHICS$
 	}
 }
 
 # design为NAME_WG_Khan_battleship2的战列
-# 参数：BB2_Min, BB2_Num, GRAPHICS
-# 随机参数有50%概率创建船
 create_WG_Khan_BB2 = {
-	optimize_memory
-	set_variable = { which = BB2_Min value = $BB2_Min$ }
-	set_variable = { which = BB2_Num value = $BB2_Num$ }
-	multiply_variable = { which = BB2_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = BB2_Num value = $DIFF_MULT$ }
-	while = {
-		count = BB2_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_WG_Khan_battleship2"
-			prefix = no
-			graphical_culture = $GRAPHICS$
-		}
-	}
-	while = {
-		count = BB2_Num
-		random_list = {
-			50 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_WG_Khan_battleship2"
-					prefix = no
-					graphical_culture = $GRAPHICS$
-				}
-			}
-			50 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = BB2 WSG_MIN = $BB2_Min$ WSG_NUM = $BB2_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_WG_Khan_battleship2" WSG_PREFIX = no WSG_GRAPHICS = $GRAPHICS$
 	}
 }
 
 # design为NAME_WG_Khan_battleship3的战列
-# 参数：BB3_Min, BB3_Num, GRAPHICS
-# 随机参数有50%概率创建船
 create_WG_Khan_BB3 = {
-	optimize_memory
-	set_variable = { which = BB3_Min value = $BB3_Min$ }
-	set_variable = { which = BB3_Num value = $BB3_Num$ }
-	multiply_variable = { which = BB3_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = BB3_Num value = $DIFF_MULT$ }
-	while = {
-		count = BB3_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_WG_Khan_battleship3"
-			prefix = no
-			graphical_culture = $GRAPHICS$
-		}
-	}
-	while = {
-		count = BB3_Num
-		random_list = {
-			50 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_WG_Khan_battleship3"
-					prefix = no
-					graphical_culture = $GRAPHICS$
-				}
-			}
-			50 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = BB3 WSG_MIN = $BB3_Min$ WSG_NUM = $BB3_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_WG_Khan_battleship3" WSG_PREFIX = no WSG_GRAPHICS = $GRAPHICS$
 	}
 }
 
 # design为NAME_WG_Khan_battleship4的战列
-# 参数：BB4_Min, BB4_Num, GRAPHICS
-# 随机参数有50%概率创建船
 create_WG_Khan_BB4 = {
-	optimize_memory
-	set_variable = { which = BB4_Min value = $BB4_Min$ }
-	set_variable = { which = BB4_Num value = $BB4_Num$ }
-	multiply_variable = { which = BB4_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = BB4_Num value = $DIFF_MULT$ }
-	while = {
-		count = BB4_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_WG_Khan_battleship4"
-			prefix = no
-			graphical_culture = $GRAPHICS$
-		}
-	}
-	while = {
-		count = BB4_Num
-		random_list = {
-			50 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_WG_Khan_battleship4"
-					prefix = no
-					graphical_culture = $GRAPHICS$
-				}
-			}
-			50 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = BB4 WSG_MIN = $BB4_Min$ WSG_NUM = $BB4_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_WG_Khan_battleship4" WSG_PREFIX = no WSG_GRAPHICS = $GRAPHICS$
 	}
 }
 
 # 海盗护卫舰
-# 参数：Outrider_Min, Outrider_Num
-# 随机参数有70%概率创建船
 create_WG_Khan_Outrider = {
-	optimize_memory
-	set_variable = { which = Outrider_Min value = $Outrider_Min$ }
-	set_variable = { which = Outrider_Num value = $Outrider_Num$ }
-	multiply_variable = { which = Outrider_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = Outrider_Num value = $DIFF_MULT$ }
-	while = {
-		count = Outrider_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_Outrider"
-			prefix = no
-			graphical_culture = "pirate_01"
-			effect = {
-				add_modifier = {
-					modifier = "wg_khan_speed_buff"
-					days = -1
-				}
-			}
-		}
-	}
-	while = {
-		count = Outrider_Num
-		random_list = {
-			70 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_Outrider"
-					prefix = no
-					graphical_culture = "pirate_01"
-					effect = {
-						add_modifier = {
-							modifier = "wg_khan_speed_buff"
-							days = -1
-						}
-					}
-				}
-			}
-			30 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = Outrider WSG_MIN = $Outrider_Min$ WSG_NUM = $Outrider_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_Outrider" WSG_PREFIX = no WSG_GRAPHICS = "pirate_01"
+		WSG_MODIFIER = "wg_khan_speed_buff" WSG_CHANCE = 70 WSG_REST_CHANCE = 30
 	}
 }
 
 # 海盗巡洋舰
-# 参数：Champion_Min, Champion_Num
-# 随机参数有60%概率创建船
 create_WG_Khan_Champion = {
-	optimize_memory
-	set_variable = { which = Champion_Min value = $Champion_Min$ }
-	set_variable = { which = Champion_Num value = $Champion_Num$ }
-	multiply_variable = { which = Champion_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = Champion_Num value = $DIFF_MULT$ }
-	while = {
-		count = Champion_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_Void_Champion"
-			prefix = no
-			graphical_culture = "pirate_01"
-		}
-	}
-	while = {
-		count = Champion_Num
-		random_list = {
-			60 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_Void_Champion"
-					prefix = no
-					graphical_culture = "pirate_01"
-				}
-			}
-			40 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = Champion WSG_MIN = $Champion_Min$ WSG_NUM = $Champion_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_Void_Champion" WSG_PREFIX = no WSG_GRAPHICS = "pirate_01"
+		WSG_CHANCE = 60 WSG_REST_CHANCE = 40
 	}
 }
 
 # 流浪族巡洋舰
-# 参数：NomadCL_Min, NomadCL_Num
-# 随机参数有60%概率创建船
 create_WG_Khan_NomadCruiser = {
-	optimize_memory
-	set_variable = { which = NomadCL_Min value = $NomadCL_Min$ }
-	set_variable = { which = NomadCL_Num value = $NomadCL_Num$ }
-	multiply_variable = { which = NomadCL_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = NomadCL_Num value = $DIFF_MULT$ }
-	while = {
-		count = NomadCL_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_Nomad_Cruiser"
-			upgradable = no
-		}
-	}
-	while = {
-		count = NomadCL_Num
-		random_list = {
-			60 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_Nomad_Cruiser"
-					upgradable = no
-				}
-			}
-			40 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = NomadCL WSG_MIN = $NomadCL_Min$ WSG_NUM = $NomadCL_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_Nomad_Cruiser" WSG_UPGRADABLE = no
+		WSG_CHANCE = 60 WSG_REST_CHANCE = 40
 	}
 }
 
 # 行商驱逐舰
-# 参数：CaraDD_Min, CaraDD_Num
-# 随机参数有70%概率创建船
 create_WG_Khan_Cara_Destroyer = {
-	optimize_memory
-	set_variable = { which = CaraDD_Min value = $CaraDD_Min$ }
-	set_variable = { which = CaraDD_Num value = $CaraDD_Num$ }
-	multiply_variable = { which = CaraDD_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = CaraDD_Num value = $DIFF_MULT$ }
-	while = {
-		count = CaraDD_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_Khan_caravaneer_destroyer"
-			graphical_culture = "caravaneer_01"
-			upgradable = no
-		}
-	}
-	while = {
-		count = CaraDD_Num
-		random_list = {
-			70 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_Khan_caravaneer_destroyer"
-					graphical_culture = "caravaneer_01"
-					upgradable = no
-				}
-			}
-			30 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = CaraDD WSG_MIN = $CaraDD_Min$ WSG_NUM = $CaraDD_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_Khan_caravaneer_destroyer" WSG_GRAPHICS = "caravaneer_01" WSG_UPGRADABLE = no
+		WSG_CHANCE = 70 WSG_REST_CHANCE = 30
 	}
 }
 
 # 马达克·沃尔事件巡洋舰
-# 参数：Haters_CL_Min, Haters_CL_Num
-# 随机参数有60%概率创建船
 create_WG_Khan_Haters_Cruiser = {
-	optimize_memory
-	set_variable = { which = Haters_CL_Min value = $Haters_CL_Min$ }
-	set_variable = { which = Haters_CL_Num value = $Haters_CL_Num$ }
-	multiply_variable = { which = Haters_CL_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = Haters_CL_Num value = $DIFF_MULT$ }
-	while = {
-		count = Haters_CL_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_mardak_vol_haters_cruiser"
-			graphical_culture = "mammalian_01"
-			upgradable = no
-		}
-	}
-	while = {
-		count = Haters_CL_Num
-		random_list = {
-			60 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_mardak_vol_haters_cruiser"
-					graphical_culture = "mammalian_01"
-					upgradable = no
-				}
-			}
-			40 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = Haters_CL WSG_MIN = $Haters_CL_Min$ WSG_NUM = $Haters_CL_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_mardak_vol_haters_cruiser" WSG_GRAPHICS = "mammalian_01" WSG_UPGRADABLE = no
+		WSG_CHANCE = 60 WSG_REST_CHANCE = 40
 	}
 }
 
 # 马达克·沃尔事件护卫舰
-# 参数：Haters_VE_Min, Haters_VE_Num
-# 随机参数有70%概率创建船
 create_WG_Khan_Haters_Corvette = {
-	optimize_memory
-	set_variable = { which = Haters_VE_Min value = $Haters_VE_Min$ }
-	set_variable = { which = Haters_VE_Num value = $Haters_VE_Num$ }
-	multiply_variable = { which = Haters_VE_Min value = $DIFF_MULT$ }
-	multiply_variable = { which = Haters_VE_Num value = $DIFF_MULT$ }
-	while = {
-		count = Haters_VE_Min
-		create_ship = {
-			fleet_cache_recalc = no
-			name = random
-			design = "NAME_mardak_vol_haters_corvette"
-			graphical_culture = "mammalian_01"
-			upgradable = no
-		}
-	}
-	while = {
-		count = Haters_VE_Num
-		random_list = {
-			70 = {
-				create_ship = {
-					fleet_cache_recalc = no
-					name = random
-					design = "NAME_mardak_vol_haters_corvette"
-					graphical_culture = "mammalian_01"
-					upgradable = no
-				}
-			}
-			30 = {}
-		}
+	create_WG_Khan_ship_group_base = {
+		WSG_VAR_PREFIX = Haters_VE WSG_MIN = $Haters_VE_Min$ WSG_NUM = $Haters_VE_Num$ WSG_DIFF_MULT = $DIFF_MULT$
+		WSG_DESIGN = "NAME_mardak_vol_haters_corvette" WSG_GRAPHICS = "mammalian_01" WSG_UPGRADABLE = no
+		WSG_CHANCE = 70 WSG_REST_CHANCE = 30
 	}
 }

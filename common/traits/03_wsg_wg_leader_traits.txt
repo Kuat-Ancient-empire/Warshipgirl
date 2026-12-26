@@ -524,13 +524,10 @@ leader_trait_admiral_sh_weapon_master_3 = {
 	sorting_priority = 250
 	icon = "gfx/interface/icons/traits/leader_trait_admiral_sh_weapon_master.dds"
 	replace_traits = { "leader_trait_admiral_sh_weapon_master_2" }
-	icon = {
-		layer = {
-			icon = "GFX_trait_sh_tier_III"
-		}
-		layer = {
-			icon = "GFX_trait_frame_veteran"
-		}
+	inline_script = {
+		script = wsg_trait/wsg_icon_tiered_frame
+		WSG_TIER_ICON = GFX_trait_sh_tier_III       # 等级背景图标 GFX ID
+		WSG_FRAME_ICON = GFX_trait_frame_veteran    # 边框图标 GFX ID
 	}
 	modifier = {
 		ship_weapon_damage = 0.15
@@ -600,13 +597,10 @@ leader_trait_admiral_sh_sniper_3 = {
 	sorting_priority = 250
 	icon = "gfx/interface/icons/traits/leader_trait_admiral_sh_sniper.dds"
 	replace_traits = { "leader_trait_admiral_sh_sniper_2" }
-	icon = {
-		layer = {
-			icon = "GFX_trait_sh_tier_III"
-		}
-		layer = {
-			icon = "GFX_trait_frame_veteran"
-		}
+	inline_script = {
+		script = wsg_trait/wsg_icon_tiered_frame
+		WSG_TIER_ICON = GFX_trait_sh_tier_III       # 等级背景图标 GFX ID
+		WSG_FRAME_ICON = GFX_trait_frame_veteran    # 边框图标 GFX ID
 	}
 	modifier = {
 		ship_accuracy_add = 25
@@ -855,13 +849,10 @@ leader_trait_scientist_sh_nursing_3 = {
 	sorting_priority = 250
 	icon = "gfx/interface/icons/traits/leader_trait_scientist_sh_nursing.dds"
 	replace_traits = { "leader_trait_scientist_sh_nursing_2" }
-	icon = {
-		layer = {
-			icon = "GFX_trait_sh_tier_III"
-		}
-		layer = {
-			icon = "GFX_trait_frame_veteran"
-		}
+	inline_script = {
+		script = wsg_trait/wsg_icon_tiered_frame
+		WSG_TIER_ICON = GFX_trait_sh_tier_III       # 等级背景图标 GFX ID
+		WSG_FRAME_ICON = GFX_trait_frame_veteran    # 边框图标 GFX ID
 	}	
 	planet_modifier = {
 		pop_amenities_usage_mult = -0.25
@@ -1043,11 +1034,12 @@ leader_trait_legend_sh = {
 leader_trait_wsg_fleet_guardian = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_fleet_guardian
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg          # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_fleet_guardian     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1057,10 +1049,12 @@ leader_trait_wsg_fleet_guardian = {
 		ship_disengage_chance_mult = 0.25
 	}
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { NOT  = { has_ascension_perk = ap_project_s }}
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = not_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1069,11 +1063,12 @@ leader_trait_wsg_fleet_guardian = {
 leader_trait_wsg_fleet_guardian_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_fleet_guardian
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg           # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_fleet_guardian     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1083,10 +1078,12 @@ leader_trait_wsg_fleet_guardian_sep = {
 		ship_disengage_chance_mult = 0.35
 	}
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { has_ascension_perk = ap_project_s }
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = has_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1095,11 +1092,12 @@ leader_trait_wsg_fleet_guardian_sep = {
 leader_trait_wsg_mega_fleet = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_mega_fleet
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg      # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                   # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_mega_fleet     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                    # 特质稀有度
+		WSG_COUNCIL = no                        # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1108,10 +1106,12 @@ leader_trait_wsg_mega_fleet = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { NOT  = { has_ascension_perk = ap_project_s }}
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = not_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1120,11 +1120,12 @@ leader_trait_wsg_mega_fleet = {
 leader_trait_wsg_mega_fleet_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_mega_fleet
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg       # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                   # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_mega_fleet     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                    # 特质稀有度
+		WSG_COUNCIL = no                        # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1132,10 +1133,12 @@ leader_trait_wsg_mega_fleet_sep = {
 		ships_upkeep_mult = -0.1
 	}
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { has_ascension_perk = ap_project_s }
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = has_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1145,11 +1148,12 @@ leader_trait_wsg_mega_fleet_sep = {
 leader_trait_wsg_heavy_weapon = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_heavy_weapon
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg          # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_heavy_weapon       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1170,10 +1174,12 @@ leader_trait_wsg_heavy_weapon = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { NOT  = { has_ascension_perk = ap_project_s }}
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = not_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1182,11 +1188,12 @@ leader_trait_wsg_heavy_weapon = {
 leader_trait_wsg_heavy_weapon_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_heavy_weapon
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg           # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_heavy_weapon       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1207,10 +1214,12 @@ leader_trait_wsg_heavy_weapon_sep = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { has_ascension_perk = ap_project_s }
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = has_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1219,11 +1228,12 @@ leader_trait_wsg_heavy_weapon_sep = {
 leader_trait_wsg_penetration = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_penetration
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg      # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                   # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_penetration    # 特质主图标 GFX ID
+		WSG_RARITY = paragon                    # 特质稀有度
+		WSG_COUNCIL = no                        # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1233,10 +1243,12 @@ leader_trait_wsg_penetration = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { NOT  = { has_ascension_perk = ap_project_s }}
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = not_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1245,11 +1257,12 @@ leader_trait_wsg_penetration = {
 leader_trait_wsg_penetration_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_penetration
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg       # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                   # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_penetration    # 特质主图标 GFX ID
+		WSG_RARITY = paragon                    # 特质稀有度
+		WSG_COUNCIL = no                        # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1259,10 +1272,12 @@ leader_trait_wsg_penetration_sep = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { has_ascension_perk = ap_project_s }
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = has_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1272,11 +1287,12 @@ leader_trait_wsg_penetration_sep = {
 leader_trait_wsg_dancing_with_death = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_dancing_with_death
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg              # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                           # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_dancing_with_death     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = no                                # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1286,10 +1302,12 @@ leader_trait_wsg_dancing_with_death = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { NOT  = { has_ascension_perk = ap_project_s }}
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = not_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1298,11 +1316,12 @@ leader_trait_wsg_dancing_with_death = {
 leader_trait_wsg_dancing_with_death_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_dancing_with_death
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                           # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_dancing_with_death     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = no                                # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1312,10 +1331,12 @@ leader_trait_wsg_dancing_with_death_sep = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_warshipgirls" } 
-		from = { has_ascension_perk = ap_project_s }
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_warshipgirls               # 要求的国家政体 ID
+		WSG_EXTRA_MODE = has_ap                         # 附加飞升条件
+		WSG_EXTRA_AP = ap_project_s                     # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1324,11 +1345,12 @@ leader_trait_wsg_dancing_with_death_sep = {
 leader_trait_wsg_naval_recruiters = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_naval_recruiters
-		RARITY = paragon
-		COUNCIL = yes
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg              # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                           # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_naval_recruiters       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = yes                               # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	icon = {
@@ -1355,11 +1377,12 @@ leader_trait_wsg_naval_recruiters = {
 leader_trait_wsg_naval_recruiters_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_naval_recruiters
-		RARITY = paragon
-		COUNCIL = yes
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                           # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_naval_recruiters       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = yes                               # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	icon = {
@@ -1388,11 +1411,12 @@ leader_trait_wsg_naval_recruiters_sep = {
 leader_trait_sh_extreme_shooter = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = commander
-		ICON = GFX_trait_sh_extreme_shooter
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_extreme_shooter     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1403,9 +1427,12 @@ leader_trait_sh_extreme_shooter = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_shenhai" } 
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_shenhai                    # 要求的国家政体 ID
+		WSG_EXTRA_MODE = none                           # 附加飞升条件
+		WSG_EXTRA_AP = none                             # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1414,11 +1441,12 @@ leader_trait_sh_extreme_shooter = {
 leader_trait_sh_penetration = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = commander
-		ICON = GFX_trait_sh_penetration
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg           # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                   # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_penetration     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                    # 特质稀有度
+		WSG_COUNCIL = no                        # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1428,9 +1456,12 @@ leader_trait_sh_penetration = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_shenhai" } 
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_shenhai                    # 要求的国家政体 ID
+		WSG_EXTRA_MODE = none                           # 附加飞升条件
+		WSG_EXTRA_AP = none                             # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1439,11 +1470,12 @@ leader_trait_sh_penetration = {
 leader_trait_sh_jump_tactics = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = commander
-		ICON = GFX_trait_sh_jump_tactics
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg           # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                   # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_jump_tactics    # 特质主图标 GFX ID
+		WSG_RARITY = paragon                    # 特质稀有度
+		WSG_COUNCIL = no                        # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1465,11 +1497,12 @@ leader_trait_sh_jump_tactics = {
 leader_trait_sh_weapon_master = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = commander
-		ICON = GFX_trait_sh_weapon_master
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_weapon_master       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1478,9 +1511,12 @@ leader_trait_sh_weapon_master = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_shenhai" } 
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_shenhai                    # 要求的国家政体 ID
+		WSG_EXTRA_MODE = none                           # 附加飞升条件
+		WSG_EXTRA_AP = none                             # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1489,11 +1525,12 @@ leader_trait_sh_weapon_master = {
 leader_trait_sh_assassins = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = commander
-		ICON = GFX_trait_sh_assassins
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg           # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                   # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_assassins       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                    # 特质稀有度
+		WSG_COUNCIL = no                        # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1509,9 +1546,12 @@ leader_trait_sh_assassins = {
 	}
 
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_shenhai" } 
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_shenhai                    # 要求的国家政体 ID
+		WSG_EXTRA_MODE = none                           # 附加飞升条件
+		WSG_EXTRA_AP = none                             # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1521,11 +1561,12 @@ leader_trait_sh_assassins = {
 leader_trait_sh_fleet_resident = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = commander
-		ICON = GFX_trait_sh_fleet_resident
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_fleet_resident      # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	modifier = {
@@ -1533,9 +1574,12 @@ leader_trait_sh_fleet_resident = {
 		ships_upkeep_mult = -0.1
 	}
 	leader_class = { commander }
-	leader_potential_add = {
-		has_trait = subclass_commander_admiral
-		from = { has_authority = "auth_shenhai" } 
+	inline_script = {
+		script = wsg_trait/wsg_potential_subclass_auth
+		WSG_SUBCLASS = subclass_commander_admiral       # 要求的领袖子职业特质 ID
+		WSG_AUTHORITY = auth_shenhai                    # 要求的国家政体 ID
+		WSG_EXTRA_MODE = none                           # 附加飞升条件
+		WSG_EXTRA_AP = none                             # 附加飞升天赋 ID
 	}	
 	selectable_weight = @wg_subclass_trait_weight
 	destiny_background_icon = "GFX_leader_background_destiny_1"
@@ -1545,11 +1589,12 @@ leader_trait_sh_fleet_resident = {
 leader_trait_sh_naval_builder = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = commander
-		ICON = GFX_trait_sh_naval_builder
-		RARITY = paragon
-		COUNCIL = yes
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_naval_builder       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = yes                           # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	icon = {
@@ -1577,11 +1622,12 @@ leader_trait_sh_naval_builder = {
 leader_trait_wsg_mass_construction = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = official
-		ICON = GFX_trait_wsg_mass_construction
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg              # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                            # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_mass_construction      # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = no                                # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	planet_modifier = {
@@ -1605,11 +1651,12 @@ leader_trait_wsg_mass_construction = {
 leader_trait_wsg_mass_construction_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = official
-		ICON = GFX_trait_wsg_mass_construction
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                            # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_mass_construction      # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = no                                # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	planet_modifier = {
@@ -1633,11 +1680,12 @@ leader_trait_wsg_mass_construction_sep = {
 leader_trait_wsg_harbor_designer = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = official
-		ICON = GFX_trait_wsg_harbor_designer
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg          # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                        # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_harbor_designer    # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	planet_modifier = {
@@ -1661,11 +1709,12 @@ leader_trait_wsg_harbor_designer = {
 leader_trait_wsg_harbor_designer_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = official
-		ICON = GFX_trait_wsg_harbor_designer
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg           # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                        # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_harbor_designer    # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = no                            # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	planet_modifier = {
@@ -1689,11 +1738,12 @@ leader_trait_wsg_harbor_designer_sep = {
 leader_trait_wsg_operations_manager = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = official
-		ICON = GFX_trait_wsg_operations_manager
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg              # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                            # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_operations_manager     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = no                                # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	planet_modifier = {
@@ -1717,11 +1767,12 @@ leader_trait_wsg_operations_manager = {
 leader_trait_wsg_operations_manager_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = official
-		ICON = GFX_trait_wsg_operations_manager
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                            # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_operations_manager     # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = no                                # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	planet_modifier = {
@@ -1746,11 +1797,12 @@ leader_trait_wsg_operations_manager_sep = {
 leader_trait_wsg_resource_producer = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_resource_producer
-		RARITY = paragon
-		COUNCIL = yes
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg              # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                           # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_resource_producer      # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = yes                               # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	icon = {
@@ -1776,11 +1828,12 @@ leader_trait_wsg_resource_producer = {
 leader_trait_wsg_resource_producer_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = official
-		ICON = GFX_trait_wsg_resource_producer
-		RARITY = paragon
-		COUNCIL = yes
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                            # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_resource_producer      # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = yes                               # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	icon = {
@@ -1805,11 +1858,12 @@ leader_trait_wsg_resource_producer_sep = {
 leader_trait_wsg_megastructure = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_mist_destiny
-		CLASS = commander
-		ICON = GFX_trait_wsg_megastructure
-		RARITY = paragon
-		COUNCIL = yes
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgmist_bg          # 命运特质背景图标 GFX ID
+		WSG_CLASS = commander                       # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_megastructure      # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = yes                           # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	icon = {
@@ -1835,11 +1889,12 @@ leader_trait_wsg_megastructure = {
 leader_trait_wsg_megastructure_sep = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sep_destiny
-		CLASS = official
-		ICON = GFX_trait_wsg_megastructure
-		RARITY = paragon
-		COUNCIL = yes
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_wsgsep_bg           # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                        # 适用领袖职业
+		WSG_ICON = GFX_trait_wsg_megastructure      # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = yes                           # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	icon = {
@@ -1866,11 +1921,12 @@ leader_trait_wsg_megastructure_sep = {
 leader_trait_sh_mass_construction = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = official
-		ICON = GFX_trait_sh_mass_construction
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg                   # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                            # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_mass_construction       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                            # 特质稀有度
+		WSG_COUNCIL = no                                # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	planet_modifier = {
@@ -1893,11 +1949,12 @@ leader_trait_sh_mass_construction = {
 leader_trait_sh_shepherd = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = official
-		ICON = GFX_trait_sh_shepherd
-		RARITY = paragon
-		COUNCIL = no
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg       # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_shepherd    # 特质主图标 GFX ID
+		WSG_RARITY = paragon                # 特质稀有度
+		WSG_COUNCIL = no                    # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	planet_modifier = {
@@ -1922,11 +1979,12 @@ leader_trait_sh_shepherd = {
 leader_trait_sh_megastructure = {
 	leader_trait_type = destiny
 	inline_script = {
-		script = trait/icon_sh_destiny
-		CLASS = official
-		ICON = GFX_trait_sh_megastructure
-		RARITY = paragon
-		COUNCIL = yes
+		script = wsg_trait/wsg_icon_destiny
+		WSG_BG_ICON = GFX_trait_sh_bg               # 命运特质背景图标 GFX ID
+		WSG_CLASS = official                        # 适用领袖职业
+		WSG_ICON = GFX_trait_sh_megastructure       # 特质主图标 GFX ID
+		WSG_RARITY = paragon                        # 特质稀有度
+		WSG_COUNCIL = yes                           # 是否为内阁特质（yes/no）
 		TIER = none
 	}
 	icon = {

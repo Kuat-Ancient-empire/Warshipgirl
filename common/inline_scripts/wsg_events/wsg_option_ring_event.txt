@@ -1,0 +1,16 @@
+# 参数说明：
+# WSG_OPTION_NAME     ：选项按钮本地化键
+# WSG_TRIGGER         ：显示该选项的脚本触发器名（返回 yes）
+# WSG_RING_VAR        ：消耗的戒指变量名（默认 wsg_rings）
+# WSG_EVENT_ID        ：确认后触发的国家事件 ID
+option = {
+	name = "$WSG_OPTION_NAME$"
+	trigger = { $WSG_TRIGGER$ = yes }
+	allow = {
+		check_variable = { which = $WSG_RING_VAR$ value >= 1 }
+	}
+	subtract_variable = { which = $WSG_RING_VAR$ value = 1 }
+	hidden_effect = {
+		country_event = { id = $WSG_EVENT_ID$ }
+	}
+}

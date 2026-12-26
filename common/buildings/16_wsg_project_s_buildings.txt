@@ -128,12 +128,9 @@ building_sep_factory = {
 building_sep_foundry = {
 	base_buildtime = 360
 	category = manufacturing	
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls				
-		}
-		NOT = { has_modifier = slave_colony }
+	inline_script = {
+		script = wsg_buildings/wsg_potential_owner_auth_no_slave
+		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
 	}
 	building_sets = {
 		government
@@ -202,12 +199,9 @@ building_sep_foundry2 = {
 		factory
 		foundry
 	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls				
-		}
-		NOT = { has_modifier = slave_colony }
+	inline_script = {
+		script = wsg_buildings/wsg_potential_owner_auth_no_slave
+		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
 	}
 	allow = {
 		has_upgraded_capital = yes
@@ -259,431 +253,132 @@ building_sep_foundry2 = {
 }
 
 #一级科研
-building_sep_research = {
-	base_buildtime = 300
-	category = research
-	building_sets = {
-		government
-		research
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls	
-			OR = {
-				has_ascension_perk = ap_project_s
-				has_country_flag = wg_ascension_path_project_s
-			}
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-		NOT = { has_modifier = slave_colony }
-	}		
-
-	planet_modifier = {
-		planet_jobs_physics_research_produces_mult = 0.01
-		planet_jobs_society_research_produces_mult = 0.01
-		planet_jobs_engineering_research_produces_mult = 0.01
-		planet_researchers_upkeep_mult = -0.01
-	}	
-
-	triggered_planet_modifier = {
-		potential = {
-			always = yes
-		}
-		job_wsg_researcher_add = 200
-		job_physicist_add = 200 
-        job_biologist_add = 200 
-        job_engineer_add = 200
-		multiplier = 1
-	}
-	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 350
-		}	
-		upkeep = {
-			energy = 5
-		}
-	}
-	prerequisites = {
-		"tech_building_wsg_research"
-	}
-	convert_to = {
-		"building_gray_nano_research"
-	}	
-			
-	upgrades = {
-		"building_sep_research2"
-	}	
-	
-	triggered_desc = {
-		text = job_researcher_effect_desc
-	}
-	triggered_desc = {
-		text = job_wsg_researcher_effect_desc
-	}
-	ai_resource_production = {
-		physics_research = 2
-		society_research = 2
-		engineering_research = 2
-		trigger = { always = yes }
-	}
+inline_script = {
+	script = wsg_buildings/wsg_research_building
+	WSG_BUILDING_KEY = building_sep_research            # 建筑定义键名
+	WSG_TIER = 1                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_BUILDTIME = 300                                 # 基础建造时间
+	WSG_CAN_BUILD = yes                                 # 是否可直接建造（yes/no）
+	WSG_POT_MODE = sep_t1                               # 准入条件子模板
+	WSG_ALLOW_MODE = none                               # 建造条件子模板
+	WSG_CONVERT_MODE = gray                             # 转换目标子模板
+	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
+	WSG_CONVERT_GRAY = building_gray_nano_research      # 转灰风后对应建筑
+	WSG_BONUS_MULT = @[ 0.005 + 0.005 * 1 ]             # 三项科研产出加成倍率
+	WSG_UPKEEP_MULT = @[ -0.005 - 0.005 * 1 ]           # 研究者维护费修正
+	WSG_JOB_KEY = job_wsg_researcher_add                # 专属研究员岗位修正键
+	WSG_RES_MODE = t1                                   # 造价子模板
+	WSG_COST_MINERALS = 350                             # 建造成本（矿物）
+	WSG_UPKEEP_ENERGY = 5                               # 维护费（能量币）
+	WSG_RARE_1 = none                                   # 稀有资源1 ID
+	WSG_COST_RARE_1 = 0                                 # 稀有资源1建造成本
+	WSG_UPKEEP_RARE_1 = 0                               # 稀有资源1维护费
+	WSG_RARE_2 = none                                   # 稀有资源2 ID
+	WSG_COST_RARE_2 = 0                                 # 稀有资源2建造成本
+	WSG_UPKEEP_RARE_2 = 0                               # 稀有资源2维护费
+	WSG_PREREQ = tech_building_wsg_research             # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                               # 是否有升级目标（yes/no）
+	WSG_UPGRADE = building_sep_research2                # 升级目标建筑 ID
+	WSG_DESC_MODE = both                                # 描述子模板
+	WSG_JOB_DESC = job_wsg_researcher_effect_desc       # 岗位提示本地化键
+	WSG_EXTRA_MODE = none                               # 额外修正子模板
 }
-building_sep_research2 = {
-	base_buildtime = 360
-	category = research
-	can_build = no
-	building_sets = {
-		government
-		research
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls	
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-		NOT = { has_modifier = slave_colony }
-	}		
-	allow = {
-		pop_amount >= 1900
-	}
-
-	planet_modifier = {
-		planet_jobs_physics_research_produces_mult = 0.02
-		planet_jobs_society_research_produces_mult = 0.02
-		planet_jobs_engineering_research_produces_mult = 0.02
-		planet_researchers_upkeep_mult = -0.02
-	}	
-
-	triggered_planet_modifier = {
-		potential = {
-			always = yes
-		}
-		job_wsg_researcher_add = 200
-		job_physicist_add = 200 
-        job_biologist_add = 200 
-        job_engineer_add = 200
-		multiplier = 2
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 400
-			sr_pantsu = 50
-			sr_se = 20
-		}	
-		upkeep = {
-			energy = 9
-			sr_pantsu = 1
-			sr_se = 0.5
-		}
-	}
-	prerequisites = {
-		"tech_building_sep_research2"
-	}	
-			
-	upgrades = {
-		"building_sep_research3"
-	}	
-	convert_to = {
-		"building_gray_nano_research2"
-	}
-	
-
-	triggered_desc = {
-		text = job_wsg_researcher_effect_desc
-	}
-	ai_resource_production = {
-		physics_research = 4
-		society_research = 4
-		engineering_research = 4
-		trigger = { always = yes }
-	}
+inline_script = {
+	script = wsg_buildings/wsg_research_building
+	WSG_BUILDING_KEY = building_sep_research2           # 建筑定义键名
+	WSG_TIER = 2                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_BUILDTIME = 360                                 # 基础建造时间
+	WSG_CAN_BUILD = no                                  # 是否可直接建造（yes/no）
+	WSG_POT_MODE = sep_high                             # 准入条件子模板
+	WSG_ALLOW_MODE = pop1900                            # 建造条件子模板
+	WSG_CONVERT_MODE = gray                             # 转换目标子模板
+	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
+	WSG_CONVERT_GRAY = building_gray_nano_research2     # 转灰风后对应建筑
+	WSG_BONUS_MULT = @[ 0.01 * 2 ]                      # 三项科研产出加成倍率
+	WSG_UPKEEP_MULT = @[ -0.01 * 2 ]                    # 研究者维护费修正
+	WSG_JOB_KEY = job_wsg_researcher_add                # 专属研究员岗位修正键
+	WSG_RES_MODE = 2rare                                # 造价子模板
+	WSG_COST_MINERALS = 400                             # 建造成本（矿物）
+	WSG_UPKEEP_ENERGY = 9                               # 维护费（能量币）
+	WSG_RARE_1 = sr_pantsu                              # 稀有资源1 ID
+	WSG_COST_RARE_1 = 50                                # 稀有资源1建造成本
+	WSG_UPKEEP_RARE_1 = 1                               # 稀有资源1维护费
+	WSG_RARE_2 = sr_se                                  # 稀有资源2 ID
+	WSG_COST_RARE_2 = 20                                # 稀有资源2建造成本
+	WSG_UPKEEP_RARE_2 = 0.5                             # 稀有资源2维护费
+	WSG_PREREQ = tech_building_sep_research2            # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                               # 是否有升级目标（yes/no）
+	WSG_UPGRADE = building_sep_research3                # 升级目标建筑 ID
+	WSG_DESC_MODE = single                              # 描述子模板
+	WSG_JOB_DESC = job_wsg_researcher_effect_desc       # 岗位提示本地化键
+	WSG_EXTRA_MODE = none                               # 额外修正子模板
 }
-building_sep_research3 = {
-	base_buildtime = 360
-	category = research
-	can_build = no
-	building_sets = {
-		government
-		research
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls	
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-		NOT = { has_modifier = slave_colony }
-	}		
-	allow = {
-		has_upgraded_capital = yes
-	}
-
-	planet_modifier = {
-		planet_jobs_physics_research_produces_mult = 0.025
-		planet_jobs_society_research_produces_mult = 0.025
-		planet_jobs_engineering_research_produces_mult = 0.025
-		planet_researchers_upkeep_mult = -0.025
-	}	
-
-	triggered_planet_modifier = {
-		potential = {
-			always = yes
-		}
-		job_wsg_researcher_add = 200
-		job_physicist_add = 200 
-        job_biologist_add = 200 
-        job_engineer_add = 200
-		multiplier = 3
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 400
-			sr_pantsu = 50
-			sr_se = 50
-		}	
-		upkeep = {
-			energy = 15
-			sr_pantsu = 1.5
-			sr_se = 0.75
-		}
-	}
-	prerequisites = {
-		"tech_building_sep_research3"
-	}	
-	convert_to = {
-		"building_gray_nano_research3"
-	}
-			
-	triggered_desc = {
-		text = job_wsg_researcher_effect_desc
-	}
-	ai_resource_production = {
-		physics_research = 6
-		society_research = 6
-		engineering_research = 6
-		trigger = { always = yes }
-	}
+inline_script = {
+	script = wsg_buildings/wsg_research_building
+	WSG_BUILDING_KEY = building_sep_research3           # 建筑定义键名
+	WSG_TIER = 3                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_BUILDTIME = 360                                 # 基础建造时间
+	WSG_CAN_BUILD = no                                  # 是否可直接建造（yes/no）
+	WSG_POT_MODE = sep_high                             # 准入条件子模板
+	WSG_ALLOW_MODE = capital                            # 建造条件子模板
+	WSG_CONVERT_MODE = gray                             # 转换目标子模板
+	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
+	WSG_CONVERT_GRAY = building_gray_nano_research3     # 转灰风后对应建筑
+	WSG_BONUS_MULT = 0.025                              # 三项科研产出加成倍率
+	WSG_UPKEEP_MULT = -0.025                            # 研究者维护费修正
+	WSG_JOB_KEY = job_wsg_researcher_add                # 专属研究员岗位修正键
+	WSG_RES_MODE = 2rare                                # 造价子模板
+	WSG_COST_MINERALS = 400                             # 建造成本（矿物）
+	WSG_UPKEEP_ENERGY = 15                              # 维护费（能量币）
+	WSG_RARE_1 = sr_pantsu                              # 稀有资源1 ID
+	WSG_COST_RARE_1 = 50                                # 稀有资源1建造成本
+	WSG_UPKEEP_RARE_1 = 1.5                             # 稀有资源1维护费
+	WSG_RARE_2 = sr_se                                  # 稀有资源2 ID
+	WSG_COST_RARE_2 = 50                                # 稀有资源2建造成本
+	WSG_UPKEEP_RARE_2 = 0.75                            # 稀有资源2维护费
+	WSG_PREREQ = tech_building_sep_research3            # 前置科技 ID
+	WSG_HAS_UPGRADE = no                                # 是否有升级目标（yes/no）
+	WSG_UPGRADE = none                                  # 升级目标建筑 ID
+	WSG_DESC_MODE = single                              # 描述子模板
+	WSG_JOB_DESC = job_wsg_researcher_effect_desc       # 岗位提示本地化键
+	WSG_EXTRA_MODE = none                               # 额外修正子模板
 }
 
-building_wsg_senergy_1 = {
-	base_buildtime = 800
-
-	category = manufacturing
-	building_sets = {
-		government
-		industrial
-		factory
-		foundry
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls
-		}
-		NOT = { has_modifier = slave_colony }
-	}
-
-	upgrades = {
-		building_wsg_senergy_2
-	}	
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner			
-		}
-		modifier = {
-			job_wsg_senergy_add = 200
-		}
-	}
-	
-	resources = {
-		category = planet_buildings
-		cost = {
-			alloys = 200
-			minerals = 600
-		}		
-		upkeep = {
-			energy = 15
-			sr_pantsu = 1
-		}
-		upkeep = {
-			energy = 15
-			sr_pantsu = 3
-			trigger = {
-				owner = { has_country_flag = senergy_produce_tradition_adopted }
-			}
-		}
-		produces = {
-			trigger = {
-				owner = { has_country_flag = senergy_produce_tradition_adopted }
-			}
-			sr_se = 3
-		}
-	}	
-	
-	prerequisites = {
-		"tech_wsg_senergy"
-	}
-	
-	triggered_desc = {
-		text = job_wsg_senergy_effect_desc
-	}
-
-	ai_resource_production = {
-		energy = 5
-		sr_se = 4
-		trigger = {
-			always = yes
-		}
-	}
+inline_script = {
+	script = wsg_buildings/wsg_senergy_building
+	WSG_BUILDING_KEY = building_wsg_senergy_1       # 建筑定义键名
+	WSG_TIER = 1                                    # 建筑等级（自动计算合金造价与 AI sr_se 产出）
+	WSG_BUILDTIME = 800                             # 基础建造时间
+	WSG_POT_MODE = t1                               # 准入条件子模板
+	WSG_RES_MODE = t1_only                          # 等级造价与条件子模板
+	WSG_JOB_AMOUNT = 200                            # 深海能源岗数量
+	WSG_UPKEEP_ENERGY = 15                          # 基础能量维护费
+	WSG_HAS_UPGRADE = yes                           # 是否有升级目标（yes/no）
+	WSG_UPGRADE = building_wsg_senergy_2            # 升级目标建筑 ID
 }
-building_wsg_senergy_2 = {
-	base_buildtime = 600
-	can_build = no
-
-	category = manufacturing
-	building_sets = {
-		government
-		industrial
-		factory
-		foundry
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls
-			has_ascension_perk = ap_project_s
-		}
-		NOT = { has_modifier = slave_colony }
-	}
-	
-	allow = {
-		has_upgraded_capital = yes
-	}
-	upgrades = {
-		building_wsg_senergy_3
-	}
-	
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner			
-		}
-		modifier = {
-			job_wsg_senergy_add = 400
-		}
-	}
-	
-	resources = {
-		category = planet_buildings
-		cost = {
-			alloys = 300
-		}
-		upkeep = {
-			sr_pantsu = 1
-			energy = 25
-		}		
-		upkeep = {
-			energy = 15
-			sr_pantsu = 3
-			trigger = {
-				owner = { has_country_flag = senergy_produce_tradition_adopted }
-			}
-		}
-		produces = {
-			trigger = {
-				owner = { has_country_flag = senergy_produce_tradition_adopted }
-			}
-			sr_se = 3
-		}
-	}	
-	
-	triggered_desc = {
-		text = job_wsg_senergy_effect_desc
-	}
-
-	ai_resource_production = {
-		energy = 5
-		sr_se = 6
-		trigger = {
-			always = yes
-		}
-	}
+inline_script = {
+	script = wsg_buildings/wsg_senergy_building
+	WSG_BUILDING_KEY = building_wsg_senergy_2       # 建筑定义键名
+	WSG_TIER = 2                                    # 建筑等级（自动计算合金造价与 AI sr_se 产出）
+	WSG_BUILDTIME = 600                             # 基础建造时间
+	WSG_POT_MODE = high                             # 准入条件子模板
+	WSG_RES_MODE = t_high                           # 等级造价与条件子模板
+	WSG_JOB_AMOUNT = 400                            # 深海能源岗数量
+	WSG_UPKEEP_ENERGY = 25                          # 基础能量维护费
+	WSG_HAS_UPGRADE = yes                           # 是否有升级目标（yes/no）
+	WSG_UPGRADE = building_wsg_senergy_3            # 升级目标建筑 ID
 }
-building_wsg_senergy_3 = {
-	base_buildtime = 600
-	can_build = no
-	building_sets = {
-		government
-		industrial
-		factory
-		foundry
-	}
-	category = manufacturing
-	
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls
-			has_ascension_perk = ap_project_s
-		}
-		NOT = { has_modifier = slave_colony }
-	}
-	
-	allow = {
-		has_upgraded_capital = yes
-	}
-	
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner				
-		}
-		modifier = {
-			job_wsg_senergy_add = 700
-		}
-	}
-	
-	resources = {
-		category = planet_buildings
-		cost = {
-			alloys = 400
-		}
-		upkeep = {
-			sr_pantsu = 1
-			energy = 40
-		}		
-		upkeep = {
-			energy = 15
-			sr_pantsu = 3
-			trigger = {
-				owner = { has_country_flag = senergy_produce_tradition_adopted }
-			}
-		}
-		produces = {
-			trigger = {
-				owner = { has_country_flag = senergy_produce_tradition_adopted }
-			}
-			sr_se = 3
-		}
-	}	
-	
-	triggered_desc = {
-		text = job_wsg_senergy_effect_desc
-	}
-
-	ai_resource_production = {
-		energy = 5
-		sr_se = 8
-		trigger = {
-			always = yes
-		}
-	}
-
+inline_script = {
+	script = wsg_buildings/wsg_senergy_building
+	WSG_BUILDING_KEY = building_wsg_senergy_3       # 建筑定义键名
+	WSG_TIER = 3                                    # 建筑等级（自动计算合金造价与 AI sr_se 产出）
+	WSG_BUILDTIME = 600                             # 基础建造时间
+	WSG_POT_MODE = high                             # 准入条件子模板
+	WSG_RES_MODE = t_high                           # 等级造价与条件子模板
+	WSG_JOB_AMOUNT = 700                            # 深海能源岗数量
+	WSG_UPKEEP_ENERGY = 40                          # 基础能量维护费
+	WSG_HAS_UPGRADE = no                            # 是否有升级目标（yes/no）
+	WSG_UPGRADE = none                              # 升级目标建筑 ID
 }
 
 building_wsg_senergy_distributor = {
@@ -745,12 +440,9 @@ building_wsg_rare_resource_factory = {
 		factory
 		foundry
 	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_warshipgirls
-		}
-		NOT = { has_modifier = slave_colony }
+	inline_script = {
+		script = wsg_buildings/wsg_potential_owner_auth_no_slave
+		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
 	}
 	
 	allow = {

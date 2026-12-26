@@ -1,0 +1,48 @@
+# 参数说明：
+# WSG_OPTION_NAME     ：选项按钮本地化键
+# WSG_AFFECTION_VAR   ：好感度变量名
+# WSG_THRESHOLD_VAR   ：好感度阈值 @常量名（不含 @）
+# WSG_DONE_FLAG       ：已完成旗标（未置位时显示）
+# WSG_RING_VAR        ：舰娘政体消耗的戒指变量名
+# WSG_FAIL_TEXT       ：戒指不足提示本地化键
+# WSG_RES_1           ：非舰娘政体消耗资源1
+# WSG_COST_1          ：资源1消耗数量（正数）
+# WSG_RES_2           ：非舰娘政体消耗资源2
+# WSG_COST_2          ：资源2消耗数量（正数）
+# WSG_EVENT_ID        ：确认后触发的国家事件 ID
+option = {
+	name = $WSG_OPTION_NAME$
+	trigger = {
+		check_variable = { which = $WSG_AFFECTION_VAR$ value > @$WSG_THRESHOLD_VAR$ }
+		NOT = { has_country_flag = $WSG_DONE_FLAG$ }
+	}
+	allow = {
+		OR = {
+			AND = {
+				has_wg_special_authority = no
+				resource_stockpile_compare = {
+					resource = $WSG_RES_1$
+					value >= $WSG_COST_1$
+				}
+				resource_stockpile_compare = {
+					resource = $WSG_RES_2$
+					value >= $WSG_COST_2$
+				}
+			}
+			custom_tooltip = {
+				check_variable = { which = $WSG_RING_VAR$ value >= 1 }
+				fail_text = $WSG_FAIL_TEXT$
+			}
+		}
+	}
+	if = {
+		limit = { has_wg_special_authority = yes }
+		subtract_variable = { which = $WSG_RING_VAR$ value = 1 }
+	} else = {
+		add_resource = {
+			$WSG_RES_1$ = -$WSG_COST_1$
+			$WSG_RES_2$ = -$WSG_COST_2$
+		}
+	}
+	hidden_effect = { country_event = { id = $WSG_EVENT_ID$ }}
+}

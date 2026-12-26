@@ -3,216 +3,72 @@
 #       稀有度UR                                                 #
 ##################################################################
 
+# 通用反抗军提督创建核心函数（原 create_ra_admiral_* 均保留为薄壳转发）
+# 参数说明：
+# WSG_NAME            ：提督名字本地化键
+# WSG_SPECIES         ：物种引用（默认 event_target:wg_crisis_species）
+# WSG_SKILL           ：初始技能等级（默认 7）
+# WSG_FLEET_TRAIT     ：反抗军舰队特质（默认 leader_trait_admiral_resistant_fleet2）
+# WSG_TRAIT           ：专属主特质 ID
+# WSG_TRAIT2          ：可选的第二专属特质 ID
+# WSG_TIER            ：可选的领袖品阶（如 leader_tier_legendary）
+# WSG_COUNT_VAR       ：可选的招募计数变量名（如 SR_num、SSR_num）
+# WSG_PORTRAIT        ：立绘 ID
+# WSG_FLAG            ：专属领袖旗标名
+create_ra_admiral_base = {
+	optimize_memory
+	[[WSG_COUNT_VAR] change_variable = { which = $WSG_COUNT_VAR$ value = 1 } ]
+	create_leader = {
+		class = commander
+		species = $WSG_SPECIES|event_target:wg_crisis_species$
+		name = $WSG_NAME$
+		skill = $WSG_SKILL|7$
+		gender = female
+		event_leader = yes
+		[[WSG_TIER] tier = $WSG_TIER$ ]
+		traits = {
+			trait = subclass_commander_admiral
+			trait = $WSG_FLEET_TRAIT|leader_trait_admiral_resistant_fleet2$
+			trait = $WSG_TRAIT$
+			[[WSG_TRAIT2] trait = $WSG_TRAIT2$ ]
+		}
+		effect = {
+			change_leader_portrait = $WSG_PORTRAIT$
+			set_leader_flag = $WSG_FLAG$
+			set_leader_flag = ra_admiral
+		}
+	}
+}
+
 create_ra_admiral_101 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_101"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Eugen
-        }
-        effect = {
-            change_leader_portrait = wsg38
-            set_leader_flag = ra_eugen
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_101" WSG_TRAIT = leader_trait_admiral_ra_Eugen WSG_PORTRAIT = wsg38 WSG_FLAG = ra_eugen }
 }
 create_ra_admiral_102 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_102"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Helena
-        }
-        effect = {
-            change_leader_portrait = wsg59
-            set_leader_flag = ra_helena
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_102" WSG_TRAIT = leader_trait_admiral_ra_Helena WSG_PORTRAIT = wsg59 WSG_FLAG = ra_helena }
 }
 create_ra_admiral_103 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_103"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Renown
-            trait = leader_trait_admiral_ra_Renown2
-        }
-        effect = {
-            change_leader_portrait = wsg18
-            set_leader_flag = ra_renown
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_103" WSG_TRAIT = leader_trait_admiral_ra_Renown WSG_TRAIT2 = leader_trait_admiral_ra_Renown2 WSG_PORTRAIT = wsg18 WSG_FLAG = ra_renown }
 }
 create_ra_admiral_104 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species_sh
-        name = "RA_ADMIRAL_104"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Yamato
-        }
-        effect = {
-            change_leader_portrait = sh65
-            set_leader_flag = ra_yamato
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_104" WSG_SPECIES = event_target:wg_crisis_species_sh WSG_TRAIT = leader_trait_admiral_ra_Yamato WSG_PORTRAIT = sh65 WSG_FLAG = ra_yamato }
 }
 create_ra_admiral_105 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_105"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Changchun
-        }
-        effect = {
-            change_leader_portrait = wsg97
-            set_leader_flag = ra_changchun
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_105" WSG_TRAIT = leader_trait_admiral_ra_Changchun WSG_PORTRAIT = wsg97 WSG_FLAG = ra_changchun }
 }
 create_ra_admiral_106 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_106"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Johnston
-        }
-        effect = {
-            change_leader_portrait = wsg280
-            set_leader_flag = ra_johnston
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_106" WSG_TRAIT = leader_trait_admiral_ra_Johnston WSG_PORTRAIT = wsg280 WSG_FLAG = ra_johnston }
 }
 create_ra_admiral_107 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_107"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Richelieu
-        }
-        effect = {
-            change_leader_portrait = wsg113
-            set_leader_flag = ra_richelieu
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_107" WSG_TRAIT = leader_trait_admiral_ra_Richelieu WSG_PORTRAIT = wsg113 WSG_FLAG = ra_richelieu }
 }
 create_ra_admiral_108 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_108"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Royal_Ark
-        }
-        effect = {
-            change_leader_portrait = wsg119
-            set_leader_flag = ra_royal_ark
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_108" WSG_TRAIT = leader_trait_admiral_ra_Royal_Ark WSG_PORTRAIT = wsg119 WSG_FLAG = ra_royal_ark }
 }
 create_ra_admiral_109 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_109"
-        skill = 7
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_U47
-        }
-        effect = {
-            change_leader_portrait = wsg197
-            set_leader_flag = ra_U47
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_109" WSG_TRAIT = leader_trait_admiral_ra_U47 WSG_PORTRAIT = wsg197 WSG_FLAG = ra_U47 }
 }
 create_ra_admiral_110 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_110"
-        skill = 10
-        gender = female
-        event_leader = yes
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet2
-            trait = leader_trait_admiral_ra_Hutton
-        }
-        effect = {
-            change_leader_portrait = wsg367
-            set_leader_flag = ra_hutton
-            set_leader_flag = ra_admiral
-        }
-    }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_110" WSG_SKILL = 10 WSG_TRAIT = leader_trait_admiral_ra_Hutton WSG_PORTRAIT = wsg367 WSG_FLAG = ra_hutton }
 }
 
 ##################################################################
@@ -220,125 +76,19 @@ create_ra_admiral_110 = {
 ##################################################################
 
 create_ra_admiral_201 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_201"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet3
-            trait = leader_trait_admiral_ra_Enterprise
-            trait = leader_trait_admiral_ra_Enterprise2
-        }
-        effect = {
-            change_leader_portrait = wsg121
-            set_leader_flag = ra_enterprise
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_201" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet3 WSG_TRAIT = leader_trait_admiral_ra_Enterprise WSG_TRAIT2 = leader_trait_admiral_ra_Enterprise2 WSG_PORTRAIT = wsg121 WSG_FLAG = ra_enterprise WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SR_num }
 }
 create_ra_admiral_202 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_202"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet3
-            trait = leader_trait_admiral_ra_VV
-        }
-        effect = {
-            change_leader_portrait = wsg112
-            set_leader_flag = ra_VV
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_202" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet3 WSG_TRAIT = leader_trait_admiral_ra_VV WSG_PORTRAIT = wsg112 WSG_FLAG = ra_VV WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SR_num }
 }
 create_ra_admiral_203 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_203"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet3
-            trait = leader_trait_admiral_ra_Hood
-        }
-        effect = {
-            change_leader_portrait = wsg1
-            set_leader_flag = ra_hood
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_203" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet3 WSG_TRAIT = leader_trait_admiral_ra_Hood WSG_PORTRAIT = wsg1 WSG_FLAG = ra_hood WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SR_num }
 }
 create_ra_admiral_204 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_204"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet3
-            trait = leader_trait_admiral_Rodney_ra
-        }
-        effect = {
-            change_leader_portrait = wsg9
-            set_leader_flag = ra_rodney
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_204" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet3 WSG_TRAIT = leader_trait_admiral_Rodney_ra WSG_PORTRAIT = wsg9 WSG_FLAG = ra_rodney WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SR_num }
 }
 create_ra_admiral_205 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_205"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet3
-            trait = leader_trait_admiral_ra_Yukikaze
-        }
-        effect = {
-            change_leader_portrait = wsg169
-            set_leader_flag = ra_yukikaze
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_205" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet3 WSG_TRAIT = leader_trait_admiral_ra_Yukikaze WSG_PORTRAIT = wsg169 WSG_FLAG = ra_yukikaze WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SR_num }
 }
 
 ##################################################################
@@ -346,102 +96,17 @@ create_ra_admiral_205 = {
 ##################################################################
 
 create_ra_admiral_1001 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_1001"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet4
-            trait = leader_trait_admiral_ra_Lexington
-            trait = leader_trait_admiral_ra_Lexington2
-        }
-        effect = {
-            change_leader_portrait = wsg9989
-            set_leader_flag = ra_lexington
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SSR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_1001" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet4 WSG_TRAIT = leader_trait_admiral_ra_Lexington WSG_TRAIT2 = leader_trait_admiral_ra_Lexington2 WSG_PORTRAIT = wsg9989 WSG_FLAG = ra_lexington WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SSR_num }
 }
 
 create_ra_admiral_1002 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_1002"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet4
-            trait = leader_trait_admiral_ra_Missouri
-        }
-        effect = {
-            change_leader_portrait = wsg9987
-            set_leader_flag = ra_missouri
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SSR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_1002" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet4 WSG_TRAIT = leader_trait_admiral_ra_Missouri WSG_PORTRAIT = wsg9987 WSG_FLAG = ra_missouri WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SSR_num }
 }
 
 create_ra_admiral_1003 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_1003"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet4
-            trait = leader_trait_admiral_ra_Taiho_sh
-        }
-        effect = {
-            change_leader_portrait = wsg9985
-            set_leader_flag = ra_taiho_sh
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SSR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_1003" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet4 WSG_TRAIT = leader_trait_admiral_ra_Taiho_sh WSG_PORTRAIT = wsg9985 WSG_FLAG = ra_taiho_sh WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SSR_num }
 }
 
 create_ra_admiral_1004 = {
-    optimize_memory
-    create_leader = {
-        class = commander
-        species = event_target:wg_crisis_species
-        name = "RA_ADMIRAL_1004"
-        skill = 10
-        gender = female
-        event_leader = yes
-        tier = leader_tier_legendary
-        traits = {
-            trait = subclass_commander_admiral
-            trait = leader_trait_admiral_resistant_fleet4
-            trait = leader_trait_admiral_ra_Cabot
-        }
-        effect = {
-            change_leader_portrait = wsg9991
-            set_leader_flag = ra_cobot
-            set_leader_flag = ra_admiral
-            #set_leader_tier = leader_tier_legendary
-        }
-    }
-    change_variable = { which = SSR_num value = 1 }
+	create_ra_admiral_base = { WSG_NAME = "RA_ADMIRAL_1004" WSG_SKILL = 10 WSG_FLEET_TRAIT = leader_trait_admiral_resistant_fleet4 WSG_TRAIT = leader_trait_admiral_ra_Cabot WSG_PORTRAIT = wsg9991 WSG_FLAG = ra_cobot WSG_TIER = leader_tier_legendary WSG_COUNT_VAR = SSR_num }
 }

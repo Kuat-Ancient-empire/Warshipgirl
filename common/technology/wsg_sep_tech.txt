@@ -19,11 +19,9 @@ tech_wsg_senergy = {
 			has_authority = auth_warshipgirls
 		}
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -149,11 +147,9 @@ tech_wsg_senergy_implantation = {
 			has_authority = auth_warshipgirls
 		}
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -201,20 +197,15 @@ tech_warshipgirl_senergy_assembly_plantF = {
 	weight = @tier5weight1
 	
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_materials" }			
-		}
+	inline_script = {
+		script = wsg_tech/wsg_weight_expertise
+		WSG_TRAIT = "leader_trait_expertise_materials"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		modifier = {
-			factor = 100
-			OR = {
-				has_authority = auth_warshipgirls
-			}
-		}
+	inline_script = {
+		script = wsg_tech/wsg_ai_weight_authority
+		WSG_FACTOR = 100                        # 匹配政体时的 AI 权重倍率
+		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
 	}
 	potential = {
 		OR = {
@@ -237,13 +228,10 @@ tech_building_wsg_elevator = {
 	weight = @tier3weight3
 
 	
-	ai_weight = {
-		modifier = {
-			factor = 100
-			OR = {
-				has_authority = auth_warshipgirls
-			}
-		}
+	inline_script = {
+		script = wsg_tech/wsg_ai_weight_authority
+		WSG_FACTOR = 100                        # 匹配政体时的 AI 权重倍率
+		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID
 	}
 	potential = {
 		OR = {
@@ -395,11 +383,9 @@ tech_building_sep_research2 = {
 	prerequisites = { "tech_building_wsg_research" }
 	weight = @tier3weight3
 
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_computing" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_weight_expertise
+		WSG_TRAIT = "leader_trait_expertise_computing"      # 内阁专精特质 ID
 	}
 
 	ai_weight = {
@@ -429,11 +415,9 @@ tech_building_sep_research3 = {
 	prerequisites = { "tech_building_sep_research2" }
 	weight = @tier5weight3
 
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_computing" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_weight_expertise
+		WSG_TRAIT = "leader_trait_expertise_computing"      # 内阁专精特质 ID
 	}
 
 	ai_weight = {
@@ -491,23 +475,16 @@ tech_building_wsg_rare_resource_factory = {
 	prerequisites = { "tech_wsg_senergy" }
 	weight = @tier2weight2
 
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_industry" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_auth_expertise_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_TRAIT = "leader_trait_expertise_industry"       # 内阁专精特质 ID
 	}
 
 	ai_weight = {
 		modifier = {
 			factor = 1.25
 			has_trait_in_council = { TRAIT = "leader_trait_expertise_industry" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
 		}
 	}
 }
@@ -524,42 +501,13 @@ tech_wsg_s_ia = {
 
 	gateway = senergy_tech
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 #SE
@@ -576,42 +524,13 @@ tech_wsg_ses = {
 	is_reverse_engineerable = no
 
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}		
 }
 
 #HA
@@ -643,26 +562,14 @@ tech_wsg_sha = {
 		}
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_materials" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_ai_weight_militarist_expertise
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_materials"      # 内阁专精特质 ID
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}		
 }
 
@@ -685,11 +592,9 @@ tech_wsg_senergy_reactor = {
 			has_authority = auth_shenhai
 		}
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -731,11 +636,9 @@ tech_wsg_senergy_sensors = {
 			desc = "TECH_UNLOCK_WSG_SENERGY_SENSOR_DESC"
 		}
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -778,11 +681,9 @@ tech_wsg_senergy_propulsion = {
 			has_trait_in_council = { TRAIT = "leader_trait_expertise_propulsion" }
 		}
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}	
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}	
 }
 
@@ -799,41 +700,19 @@ tech_wsg_senergy_computer = {
 
 	gateway = senergy_tech
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_computing" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_weight_militarist_expertise
+		WSG_TRAIT = "leader_trait_expertise_computing"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_ai_weight_militarist_expertise
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}	
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}	
 }
 
@@ -851,19 +730,9 @@ tech_wsg_senergy_jump_drive = {
 
 	gateway = senergy_tech
 
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_field_manipulation" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_weight_militarist_expertise
+		WSG_TRAIT = "leader_trait_expertise_field_manipulation"     # 内阁专精特质 ID
 	}
 
 	ai_weight = {
@@ -872,11 +741,9 @@ tech_wsg_senergy_jump_drive = {
 			has_authority = auth_shenhai
 		}
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -893,42 +760,13 @@ tech_wsg_weapon_S_300 = {
 
 	gateway = energy_weapons
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 tech_wsg_weapon_S_380 = {
 	area = physics
@@ -943,42 +781,13 @@ tech_wsg_weapon_S_380 = {
 
 	gateway = energy_weapons
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_wsg_weapon_S_460 = {
@@ -994,42 +803,13 @@ tech_wsg_weapon_S_460 = {
 	
 	gateway = energy_weapons
 
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_wsg_weapon_S_A2 = {
@@ -1046,11 +826,10 @@ tech_wsg_weapon_S_A2 = {
 	modifier = {
 		# local_trade_protection_add = 10
 	}
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_voidcraft" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_auth_expertise_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_TRAIT = "leader_trait_expertise_voidcraft"      # 内阁专精特质 ID
 	}
 	
 	ai_weight = {
@@ -1059,12 +838,6 @@ tech_wsg_weapon_S_A2 = {
 			has_trait_in_council = { TRAIT = "leader_trait_expertise_voidcraft" }
 		}
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_wsg_weapon_S_40 = {
@@ -1077,42 +850,13 @@ tech_wsg_weapon_S_40 = {
 	is_rare = yes
 	is_reverse_engineerable = no
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_wsg_weapon_S_301 = {
@@ -1141,26 +885,14 @@ tech_wsg_weapon_S_301 = {
 		}
 	}
 
-	ai_weight = {
-		factor = 2
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_propulsion" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_ai_weight_militarist_expertise
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_propulsion"     # 内阁专精特质 ID
 	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -1177,42 +909,13 @@ tech_wsg_weapon_ES_300 = {
 
 	gateway = senergy_tech
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 tech_wsg_weapon_ES_406 = {
 	area = physics
@@ -1227,42 +930,13 @@ tech_wsg_weapon_ES_406 = {
 
 	gateway = senergy_tech
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_wsg_weapon_ES_460 = {
@@ -1278,42 +952,13 @@ tech_wsg_weapon_ES_460 = {
 	is_reverse_engineerable = no
 	
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 # 胖次商店特供 S450
@@ -1327,42 +972,13 @@ tech_wsg_weapon_X_S450 = {
 	is_rare = yes
 	is_reverse_engineerable = no
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 # 胖次商店特供 S508
@@ -1378,42 +994,13 @@ tech_wsg_weapon_T_S510 = {
 	is_reverse_engineerable = no
 	
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_wsg_senergy_fire_control = {
@@ -1429,11 +1016,10 @@ tech_wsg_senergy_fire_control = {
 	
 	gateway = senergy_tech
 
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_computing" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_auth_expertise_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_TRAIT = "leader_trait_expertise_computing"      # 内阁专精特质 ID
 	}
 	
 	ai_weight = {
@@ -1443,12 +1029,6 @@ tech_wsg_senergy_fire_control = {
 		}
 	}
 
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}
 }
 
 tech_wsg_weapon_S_6 = {
@@ -1464,42 +1044,13 @@ tech_wsg_weapon_S_6 = {
 
 	gateway = energy_weapons
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_wsg_weapon_S_305 = {
@@ -1515,42 +1066,13 @@ tech_wsg_weapon_S_305 = {
 
 	gateway = energy_weapons
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_warshipgirls                   # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_particles"      # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_particles" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_senergy_space_compression = {
@@ -1575,11 +1097,9 @@ tech_senergy_space_compression = {
 		country_resource_max_add = 40000
 	}
 
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}	
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -1605,11 +1125,9 @@ tech_senergy_aura = {
 		}
 	}
 
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}	
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_warshipgirls       # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -1695,19 +1213,10 @@ tech_building_wsg_base_resources_department = {
 	category = { statecraft }
 	weight = @tier2weight1
 	is_rare = yes
-	ai_weight = {
-		modifier = {
-			factor = 100
-			OR = {
-				has_authority = auth_warshipgirls
-			}
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_auth_ai_bundle
+		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID（堕落帝国同样允许研究）
+		WSG_FACTOR = 100                        # 匹配政体时的 AI 权重倍率
 	}
 }
 
@@ -1723,18 +1232,9 @@ tech_building_wsg_base_resources_department_2 = {
 		"tech_wsg_pantsu"
 		"tech_building_wsg_base_resources_department"
 	}
-	ai_weight = {
-		modifier = {
-			factor = 100
-			OR = {
-				has_authority = auth_warshipgirls
-			}
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_warshipgirls
-			is_wg_fallen_empire = yes
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_auth_ai_bundle
+		WSG_AUTHORITY = auth_warshipgirls       # 要求的国家政体 ID（堕落帝国同样允许研究）
+		WSG_FACTOR = 100                        # 匹配政体时的 AI 权重倍率
 	}
 }

@@ -1,0 +1,20 @@
+# 参数说明：
+# wsg_component_weapon_tier     ：武器成本等级（对应 @wsg_component_weapon_cost_tier_*）
+# wsg_component_weapon_size     ：武器槽位尺寸（P/S/M/G/L/H/X/T）
+# wsg_component_weapon_rare_1   ：额外稀有资源1
+# wsg_component_weapon_rare_2   ：额外稀有资源2
+# wsg_component_weapon_rare_3   ：额外稀有资源3
+resources = {
+	category = ship_components
+	cost = {
+		alloys = @[ wsg_component_weapon_cost_tier_$wsg_component_weapon_tier$ * wsg_component_weapon_cost_$wsg_component_weapon_size$ * wsg_component_weapon_cost_factor ]
+		$wsg_component_weapon_rare_1$ = @[ wsg_component_weapon_cost_tier_$wsg_component_weapon_tier$ * wsg_component_weapon_cost_$wsg_component_weapon_size$ * wsg_component_weapon_cost_factor * wsg_component_weapon_rare_base_cost_factor * wsg_component_weapon_$wsg_component_weapon_rare_1$_cost_factor ]
+		$wsg_component_weapon_rare_2$ = @[ wsg_component_weapon_cost_tier_$wsg_component_weapon_tier$ * wsg_component_weapon_cost_$wsg_component_weapon_size$ * wsg_component_weapon_cost_factor * wsg_component_weapon_rare_base_cost_factor * wsg_component_weapon_$wsg_component_weapon_rare_2$_cost_factor ]
+		$wsg_component_weapon_rare_3$ = @[ wsg_component_weapon_cost_tier_$wsg_component_weapon_tier$ * wsg_component_weapon_cost_$wsg_component_weapon_size$ * wsg_component_weapon_cost_factor * wsg_component_weapon_rare_base_cost_factor * wsg_component_weapon_$wsg_component_weapon_rare_3$_cost_factor ]
+	}
+	inline_script = {
+		script = wsg_component/sub/wsg_weapon_cost_upkeep
+		wsg_component_weapon_tier = $wsg_component_weapon_tier$
+		wsg_component_weapon_size = $wsg_component_weapon_size$
+	}
+}

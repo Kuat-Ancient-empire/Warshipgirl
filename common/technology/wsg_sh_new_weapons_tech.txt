@@ -9,42 +9,13 @@ tech_sh_autocannon = {
 	weight = 0 #Hidden Technology
 	is_rare = yes
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_propulsion" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_mil_auth_bundle
+		WSG_AUTHORITY = auth_shenhai                        # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_propulsion"     # 内阁专精特质 ID
 	}
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_propulsion" }
-		}
-	}
-	potential = {
-		OR = {
-			has_authority = auth_shenhai
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_sh_fighter = {
@@ -59,11 +30,10 @@ tech_sh_fighter = {
 	is_reverse_engineerable = no
 		
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_voidcraft" }
-		}
+		inline_script = {
+		script = wsg_tech/wsg_tech_auth_expertise_bundle
+		WSG_AUTHORITY = auth_shenhai                        # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
+		WSG_TRAIT = "leader_trait_expertise_voidcraft"      # 内阁专精特质 ID
 	}
 	
 	ai_weight = {
@@ -72,12 +42,6 @@ tech_sh_fighter = {
 			has_trait_in_council = { TRAIT = "leader_trait_expertise_voidcraft" }
 		}
 	}
-	potential = {
-		OR = {
-			has_authority = auth_shenhai
-			is_wg_fallen_empire = yes
-		}
-	}	
 }
 
 tech_sh_torpedo = {
@@ -92,26 +56,14 @@ tech_sh_torpedo = {
 	is_rare = yes
 	is_reverse_engineerable = no
 	
-	ai_weight = {
-		factor = 2		#weapons are good
-		modifier = {
-			factor = 1.25
-			has_ethic = ethic_militarist
-		}
-		modifier = {
-			factor = 1.5
-			is_fanatic_militarist = yes
-		}
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_propulsion" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_ai_weight_militarist_expertise
+		WSG_FACTOR = 2                                      # 武器/科技基础 AI 权重系数
+		WSG_TRAIT = "leader_trait_expertise_propulsion"     # 内阁专精特质 ID
 	}
-	potential = {
-		OR = {
-			has_authority = auth_shenhai
-			is_wg_fallen_empire = yes
-		}	
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_shenhai    # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}		
 }
 
@@ -125,11 +77,9 @@ tech_sh_XACweapon = {
 	weight = 0
 	is_rare = yes
 
-	potential = {
-		OR = {
-			has_authority = auth_shenhai
-			is_wg_fallen_empire = yes
-		}	
+	inline_script = {
+		script = wsg_tech/wsg_potential_authority_or_fe
+		WSG_AUTHORITY = auth_shenhai    # 允许研究该科技的国家政体 ID（堕落帝国同样允许）
 	}
 }
 
@@ -146,11 +96,9 @@ tech_sh_md = {
 	is_reverse_engineerable = no
 		
 	
-	weight_modifier = {
-		modifier = {
-			factor = 1.25
-			has_trait_in_council = { TRAIT = "leader_trait_expertise_voidcraft" }
-		}
+	inline_script = {
+		script = wsg_tech/wsg_weight_expertise
+		WSG_TRAIT = "leader_trait_expertise_voidcraft"      # 内阁专精特质 ID
 	}
 	
 	ai_weight = {

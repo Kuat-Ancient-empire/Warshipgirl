@@ -1,216 +1,92 @@
-building_sh_research = {
-	base_buildtime = 480
-
-	category = research
-	building_sets = {
-		government
-		research
-	}
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_shenhai	
-			NOT = { has_ascension_perk = ap_become_the_gray } 
-		}
-		NOT = { has_modifier = slave_colony }
-	}
-
-
-	convert_to = {
-		"building_gray_nano_research"
-	}
-	
-	planet_modifier = {
-		planet_jobs_physics_research_produces_mult = 0.01
-		planet_jobs_society_research_produces_mult = 0.01
-		planet_jobs_engineering_research_produces_mult = 0.01
-		planet_researchers_upkeep_mult = -0.01
-	}	
-
-	triggered_planet_modifier = {
-		potential = { always = yes }
-		job_sh_researcher_add = 200
-		job_physicist_add = 200 
-        job_biologist_add = 200 
-        job_engineer_add = 200
-		multiplier = 1
-	}
-	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 450
-		}	
-		upkeep = {
-			energy = 5
-		}
-	}	
-	upgrades = {
-		"building_sh_research2"
-	}	
-	prerequisites = {
-		"tech_sh_research"
-	}
-	
-	triggered_desc = {
-		text = job_researcher_effect_desc
-	}
-    triggered_desc = {
-		text = job_sh_researcher_effect_desc
-	}
-	ai_resource_production = {
-		physics_research = 2
-		society_research = 2
-		engineering_research = 2
-		trigger = { always = yes }
-	}
+inline_script = {
+	script = wsg_buildings/wsg_research_building
+	WSG_BUILDING_KEY = building_sh_research             # 建筑定义键名
+	WSG_TIER = 1                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_BUILDTIME = 480                                 # 基础建造时间
+	WSG_CAN_BUILD = yes                                 # 是否可直接建造（yes/no）
+	WSG_POT_MODE = sh                                   # 准入条件子模板
+	WSG_ALLOW_MODE = none                               # 建造条件子模板
+	WSG_CONVERT_MODE = gray                             # 转换目标子模板
+	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
+	WSG_CONVERT_GRAY = building_gray_nano_research      # 转灰风后对应建筑
+	WSG_BONUS_MULT = @[ 0.005 + 0.005 * 1 ]             # 三项科研产出加成倍率
+	WSG_UPKEEP_MULT = @[ -0.005 - 0.005 * 1 ]           # 研究者维护费修正
+	WSG_JOB_KEY = job_sh_researcher_add                 # 专属研究员岗位修正键
+	WSG_RES_MODE = t1                                   # 造价子模板
+	WSG_COST_MINERALS = 450                             # 建造成本（矿物）
+	WSG_UPKEEP_ENERGY = 5                               # 维护费（能量币）
+	WSG_RARE_1 = none                                   # 稀有资源1 ID
+	WSG_COST_RARE_1 = 0                                 # 稀有资源1建造成本
+	WSG_UPKEEP_RARE_1 = 0                               # 稀有资源1维护费
+	WSG_RARE_2 = none                                   # 稀有资源2 ID
+	WSG_COST_RARE_2 = 0                                 # 稀有资源2建造成本
+	WSG_UPKEEP_RARE_2 = 0                               # 稀有资源2维护费
+	WSG_PREREQ = tech_sh_research                       # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                               # 是否有升级目标（yes/no）
+	WSG_UPGRADE = building_sh_research2                 # 升级目标建筑 ID
+	WSG_DESC_MODE = both                                # 描述子模板
+	WSG_JOB_DESC = job_sh_researcher_effect_desc        # 岗位提示本地化键
+	WSG_EXTRA_MODE = none                               # 额外修正子模板
 }
-building_sh_research2 = {
-	base_buildtime = 480
-	can_build = no
-	building_sets = {
-		government
-		research
-	}
-	category = research
-	
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_shenhai	
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-		NOT = { has_modifier = slave_colony }
-	}
-	
-	allow = {
-		has_upgraded_capital = yes
-	}
-
-	convert_to = {
-		"building_gray_nano_research2"
-	}
-
-	planet_modifier = {
-		planet_jobs_physics_research_produces_mult = 0.015
-		planet_jobs_society_research_produces_mult = 0.015
-		planet_jobs_engineering_research_produces_mult = 0.015
-		planet_researchers_upkeep_mult = -0.015
-	}	
-
-	triggered_planet_modifier = {
-		potential = { always = yes }
-		job_sh_researcher_add = 200
-		job_physicist_add = 200 
-        job_biologist_add = 200 
-        job_engineer_add = 200
-		multiplier = 2
-	}
-	
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 400
-			sr_pantsu = 80
-		}	
-		upkeep = {
-			energy = 6
-			sr_pantsu = 1
-		}
-	}	
-	upgrades = {
-		"building_sh_research3"
-	}	
-	prerequisites = {
-		"tech_sh_research2"
-	}
-	
-	triggered_desc = {
-		text = job_sh_researcher_effect_desc
-	}
-
-	ai_resource_production = {
-		physics_research = 4
-		society_research = 4
-		engineering_research = 4
-		trigger = { always = yes }
-	}
+inline_script = {
+	script = wsg_buildings/wsg_research_building
+	WSG_BUILDING_KEY = building_sh_research2            # 建筑定义键名
+	WSG_TIER = 2                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_BUILDTIME = 480                                 # 基础建造时间
+	WSG_CAN_BUILD = no                                  # 是否可直接建造（yes/no）
+	WSG_POT_MODE = sh                                   # 准入条件子模板
+	WSG_ALLOW_MODE = capital                            # 建造条件子模板
+	WSG_CONVERT_MODE = gray                             # 转换目标子模板
+	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
+	WSG_CONVERT_GRAY = building_gray_nano_research2     # 转灰风后对应建筑
+	WSG_BONUS_MULT = @[ 0.005 + 0.005 * 2 ]             # 三项科研产出加成倍率
+	WSG_UPKEEP_MULT = @[ -0.005 - 0.005 * 2 ]           # 研究者维护费修正
+	WSG_JOB_KEY = job_sh_researcher_add                 # 专属研究员岗位修正键
+	WSG_RES_MODE = 1rare                                # 造价子模板
+	WSG_COST_MINERALS = 400                             # 建造成本（矿物）
+	WSG_UPKEEP_ENERGY = 6                               # 维护费（能量币）
+	WSG_RARE_1 = sr_pantsu                              # 稀有资源1 ID
+	WSG_COST_RARE_1 = 80                                # 稀有资源1建造成本
+	WSG_UPKEEP_RARE_1 = 1                               # 稀有资源1维护费
+	WSG_RARE_2 = none                                   # 稀有资源2 ID
+	WSG_COST_RARE_2 = 0                                 # 稀有资源2建造成本
+	WSG_UPKEEP_RARE_2 = 0                               # 稀有资源2维护费
+	WSG_PREREQ = tech_sh_research2                      # 前置科技 ID
+	WSG_HAS_UPGRADE = yes                               # 是否有升级目标（yes/no）
+	WSG_UPGRADE = building_sh_research3                 # 升级目标建筑 ID
+	WSG_DESC_MODE = single                              # 描述子模板
+	WSG_JOB_DESC = job_sh_researcher_effect_desc        # 岗位提示本地化键
+	WSG_EXTRA_MODE = none                               # 额外修正子模板
 }
-building_sh_research3 = {
-	base_buildtime = 500
-	can_build = no
-	building_sets = {
-		government
-		research
-	}
-	category = research
-	
-	potential = {
-		exists = owner
-		owner = { 
-			has_authority = auth_shenhai	
-			NOT = { has_ascension_perk = ap_become_the_gray }
-		}
-		NOT = { has_modifier = slave_colony }
-	}
-	
-	allow = {
-		has_upgraded_capital = yes
-	}
-
-	convert_to = {
-		"building_gray_nano_research3"
-	}
-
-	planet_modifier = {
-		planet_jobs_physics_research_produces_mult = 0.02
-		planet_jobs_society_research_produces_mult = 0.02
-		planet_jobs_engineering_research_produces_mult = 0.02
-		planet_researchers_upkeep_mult = -0.02
-	}	
-
-	triggered_planet_modifier = {
-		potential = { always = yes }
-		job_sh_researcher_add = 200
-		job_physicist_add = 200 
-        job_biologist_add = 200 
-        job_engineer_add = 200
-		multiplier = 3
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = { has_ascension_perk = ap_shenhai_icebreaking }					
-		}
-		job_sh_researcher_add = 100
-		planet_jobs_physics_research_produces_mult = 0.005
-		planet_jobs_society_research_produces_mult = 0.005
-	}
-
-	resources = {
-		category = planet_buildings
-		cost = {
-			minerals = 500
-			sr_se = 150
-		}	
-		upkeep = {
-			sr_se = 1
-		}
-	}		
-	prerequisites = {
-		"tech_sh_research3"
-	}
-	
-	triggered_desc = {
-		text = job_sh_researcher_effect_desc
-	}
-	ai_resource_production = {
-		physics_research = 6
-		society_research = 6
-		engineering_research = 6
-		trigger = { always = yes }
-	}
+inline_script = {
+	script = wsg_buildings/wsg_research_building
+	WSG_BUILDING_KEY = building_sh_research3            # 建筑定义键名
+	WSG_TIER = 3                                        # 建筑等级（自动计算岗位倍率与 AI 三科研产出）
+	WSG_BUILDTIME = 500                                 # 基础建造时间
+	WSG_CAN_BUILD = no                                  # 是否可直接建造（yes/no）
+	WSG_POT_MODE = sh                                   # 准入条件子模板
+	WSG_ALLOW_MODE = capital                            # 建造条件子模板
+	WSG_CONVERT_MODE = gray                             # 转换目标子模板
+	WSG_CONVERT_SEP = none                              # 转 S 飞后对应建筑
+	WSG_CONVERT_GRAY = building_gray_nano_research3     # 转灰风后对应建筑
+	WSG_BONUS_MULT = @[ 0.005 + 0.005 * 3 ]             # 三项科研产出加成倍率
+	WSG_UPKEEP_MULT = @[ -0.005 - 0.005 * 3 ]           # 研究者维护费修正
+	WSG_JOB_KEY = job_sh_researcher_add                 # 专属研究员岗位修正键
+	WSG_RES_MODE = 1rare_no_e                           # 造价子模板
+	WSG_COST_MINERALS = 500                             # 建造成本（矿物）
+	WSG_UPKEEP_ENERGY = 0                               # 维护费（能量币）
+	WSG_RARE_1 = sr_se                                  # 稀有资源1 ID
+	WSG_COST_RARE_1 = 150                               # 稀有资源1建造成本
+	WSG_UPKEEP_RARE_1 = 1                               # 稀有资源1维护费
+	WSG_RARE_2 = none                                   # 稀有资源2 ID
+	WSG_COST_RARE_2 = 0                                 # 稀有资源2建造成本
+	WSG_UPKEEP_RARE_2 = 0                               # 稀有资源2维护费
+	WSG_PREREQ = tech_sh_research3                      # 前置科技 ID
+	WSG_HAS_UPGRADE = no                                # 是否有升级目标（yes/no）
+	WSG_UPGRADE = none                                  # 升级目标建筑 ID
+	WSG_DESC_MODE = single                              # 描述子模板
+	WSG_JOB_DESC = job_sh_researcher_effect_desc        # 岗位提示本地化键
+	WSG_EXTRA_MODE = sh_t3                              # 额外修正子模板
 }
 
 building_sh_data_centre = {

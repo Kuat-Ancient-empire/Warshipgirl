@@ -12,30 +12,40 @@ wg_dragon_available = {
 	NOT = { has_country_flag = wg_dragon_changing }
 }
 
-wg_dragon_changing_prev_warship_allow_triggers = {
+# 通用战舰形态切换准入条件
+# 参数说明：
+# WSG_FLEET_SCOPE     ：舰队检查迭代器（默认 any_controlled_fleet，可传 any_owned_fleet）
+# WSG_FLAG            ：目标战舰舰队旗标
+# WSG_FAIL_A          ：不在非战斗状态时的提示本地化键
+# WSG_FAIL_B          ：耐久度低于 70% 时的提示本地化键
+wg_changing_prev_warship_allow_base = {
 	hidden_trigger = {
-		any_controlled_fleet = { has_fleet_flag = wg_dragon_fleet }
+		$WSG_FLEET_SCOPE|any_controlled_fleet$ = { has_fleet_flag = $WSG_FLAG$ }
 	}
 	custom_tooltip = {
-		fail_text = wg_dragon_allow_triggers.a
-		any_controlled_fleet = { 
-			has_fleet_flag = wg_dragon_fleet
+		fail_text = $WSG_FAIL_A$
+		$WSG_FLEET_SCOPE|any_controlled_fleet$ = {
+			has_fleet_flag = $WSG_FLAG$
 			is_in_combat = no
 		}
 	}
 	custom_tooltip = {
-		fail_text = wg_dragon_allow_triggers.b
-		any_controlled_fleet = { 
-			has_fleet_flag = wg_dragon_fleet
+		fail_text = $WSG_FAIL_B$
+		$WSG_FLEET_SCOPE|any_controlled_fleet$ = {
+			has_fleet_flag = $WSG_FLAG$
 			NOT = { has_hp_percentage < 0.7 }
 		}
 	}
 }
 
-wg_dragon_changing_prev_army_allow_triggers = {
+# 通用陆军形态切换准入条件
+# 参数说明：
+# WSG_ARMY_TRIGGER    ：识别目标陆军类型的触发器名
+# WSG_FAIL_A          ：处于战斗中时的提示本地化键
+wg_changing_prev_army_allow_base = {
 	hidden_trigger = {
 		any_owned_army = {
-			is_wg_dragon_army = yes
+			$WSG_ARMY_TRIGGER$ = yes
 			OR = {
 				exists = planet
 				AND = {
@@ -46,9 +56,9 @@ wg_dragon_changing_prev_army_allow_triggers = {
 		}
 	}
 	custom_tooltip = {
-		fail_text = wg_dragon_allow_triggers.a
+		fail_text = $WSG_FAIL_A$
 		any_owned_army = {
-			is_wg_dragon_army = yes
+			$WSG_ARMY_TRIGGER$ = yes
 			if = {
 				limit = { exists = fleet }
 				fleet? = { is_in_combat = no }
@@ -57,5 +67,20 @@ wg_dragon_changing_prev_army_allow_triggers = {
 				planet? = { has_ground_combat = no }
 			}
 		}
+	}
+}
+
+wg_dragon_changing_prev_warship_allow_triggers = {
+	wg_changing_prev_warship_allow_base = {
+		WSG_FLAG = wg_dragon_fleet
+		WSG_FAIL_A = wg_dragon_allow_triggers.a
+		WSG_FAIL_B = wg_dragon_allow_triggers.b
+	}
+}
+
+wg_dragon_changing_prev_army_allow_triggers = {
+	wg_changing_prev_army_allow_base = {
+		WSG_ARMY_TRIGGER = is_wg_dragon_army
+		WSG_FAIL_A = wg_dragon_allow_triggers.a
 	}
 }

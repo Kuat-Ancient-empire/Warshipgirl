@@ -195,17 +195,22 @@ special_leader_affection_lv1_trigger = {
 		check_variable = { which = $LEADER$_affection value < @wg_$LEADER$_affection_to_lv2 }
 	}}
 }
-special_leader_affection_lv2_trigger = {
-	owner? = { 
-		check_variable = { which = $LEADER$_affection value >= @wg_$LEADER$_affection_to_lv2 }
-		check_variable = { which = $LEADER$_affection value < @wg_$LEADER$_affection_to_lv3 }
+# 通用特殊领袖好感区间判断
+# 参数说明：
+# WSG_LEADER  ：特殊领袖标识（对应 $WSG_LEADER$_affection 与 @wg_$WSG_LEADER$_affection_to_lv*）
+# WSG_MIN_LV  ：下界等级数字（含 >=）
+# WSG_MAX_LV  ：上界等级数字（不含 <）
+special_leader_affection_range_trigger = {
+	owner? = {
+		check_variable = { which = $WSG_LEADER$_affection value >= @wg_$WSG_LEADER$_affection_to_lv$WSG_MIN_LV$ }
+		check_variable = { which = $WSG_LEADER$_affection value < @wg_$WSG_LEADER$_affection_to_lv$WSG_MAX_LV$ }
 	}
 }
+special_leader_affection_lv2_trigger = {
+	special_leader_affection_range_trigger = { WSG_LEADER = $LEADER$ WSG_MIN_LV = 2 WSG_MAX_LV = 3 }
+}
 special_leader_affection_lv3_trigger = {
-	owner? = { 
-		check_variable = { which = $LEADER$_affection value >= @wg_$LEADER$_affection_to_lv3 }
-		check_variable = { which = $LEADER$_affection value < @wg_$LEADER$_affection_to_lv4 }
-	}
+	special_leader_affection_range_trigger = { WSG_LEADER = $LEADER$ WSG_MIN_LV = 3 WSG_MAX_LV = 4 }
 }
 special_leader_affection_lv4_trigger = {
 	owner? = { 

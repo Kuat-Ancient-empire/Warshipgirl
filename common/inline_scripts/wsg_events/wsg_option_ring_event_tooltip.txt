@@ -1,0 +1,26 @@
+# 参数说明：
+# WSG_OPTION_NAME     ：选项按钮本地化键
+# WSG_CAN_FLAG        ：允许求婚的国家旗标
+# WSG_DONE_FLAG       ：已完成求婚的国家旗标（未置位时显示）
+# WSG_RING_VAR        ：消耗的戒指变量名
+# WSG_FAIL_TEXT       ：戒指不足提示本地化键
+# WSG_EVENT_ID        ：确认后触发的国家事件 ID
+# WSG_QUIT_EFFECT     ：关闭外交窗口的脚本效果名
+option = {
+	name = $WSG_OPTION_NAME$
+	trigger = {
+		has_country_flag = $WSG_CAN_FLAG$
+		NOT = { has_country_flag = $WSG_DONE_FLAG$ }
+	}
+	allow = {
+		custom_tooltip = {
+			check_variable = { which = $WSG_RING_VAR$ value >= 1 }
+			fail_text = $WSG_FAIL_TEXT$
+		}
+	}
+	hidden_effect = {
+		change_variable = { which = $WSG_RING_VAR$ value = -1 }
+		country_event = { id = $WSG_EVENT_ID$ }
+	}
+	$WSG_QUIT_EFFECT$ = yes
+}

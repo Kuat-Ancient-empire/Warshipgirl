@@ -1,0 +1,21 @@
+# 参数说明：
+# WSG_OPTION_NAME     ：选项按钮本地化键
+# WSG_EVENT_ID        ：触发的国家事件 ID
+# WSG_COUNTRY_TARGET  ：拥有待清理舰队的 event_target 引用
+# WSG_FLEET_FLAG      ：待删除舰队的旗标名
+# WSG_QUIT_EFFECT     ：关闭外交窗口的脚本效果名
+# WSG_TOOLTIP         ：选项附加提示本地化键
+option = {
+	name = $WSG_OPTION_NAME$
+	hidden_effect = {
+		country_event = { id = $WSG_EVENT_ID$ }
+		$WSG_COUNTRY_TARGET$? = {
+			every_owned_fleet = {
+				limit = { has_fleet_flag = $WSG_FLEET_FLAG$ }
+				delete_fleet = this
+			}
+		}
+	}
+	$WSG_QUIT_EFFECT$ = yes
+	custom_tooltip = $WSG_TOOLTIP$
+}
