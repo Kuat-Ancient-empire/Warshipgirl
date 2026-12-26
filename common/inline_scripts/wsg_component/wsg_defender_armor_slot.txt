@@ -1,0 +1,48 @@
+# 参数说明：
+# WSG_ICON            ：图标 GFX ID
+# WSG_PREREQ          ：前置科技 ID
+# WSG_HAS_POWER       ：是否消耗电力（yes/no）
+# WSG_POWER           ：槽位电力值（无则填 0）
+# WSG_DEF_SIZE        ：防御组件尺寸（S/M/L）
+# WSG_DEF_TIER        ：防御组件等级（对应 @wsg_t*_mult）
+# WSG_ARMOR           ：是否启用装甲加成（yes/no）
+# WSG_HULL            ：是否启用船体加成（yes/no）
+# WSG_SHIELD          ：是否启用护盾加成（yes/no）
+# WSG_HAS_UPGRADE     ：是否有升级目标（yes/no）
+# WSG_UPGRADE         ：升级目标组件键名（无则填 none）
+# WSG_COST_MODE       ：造价稀有资源数（1/2）
+# WSG_COST_TIER       ：武器/组件成本等级
+# WSG_RARE_1          ：稀有资源1 ID
+# WSG_RARE_2          ：稀有资源2 ID（仅 1 种时填 none）
+# WSG_AI_MODE         ：AI 权重模式（alpha/se/se_or）
+# WSG_AI_WEIGHT       ：基础 AI 权重
+icon = "$WSG_ICON$"
+icon_frame = 1
+inline_script = {
+	script = wsg_component/sub/wsg_armor_power_$WSG_HAS_POWER$
+	WSG_POWER = $WSG_POWER$
+}
+inline_script = {
+	script = wsg_component/wsg_defender_utility_component
+	SIZE = $WSG_DEF_SIZE$
+	TIER = $WSG_DEF_TIER$
+	ARMOR = $WSG_ARMOR$
+	HULL = $WSG_HULL$
+	SHIELD = $WSG_SHIELD$
+}
+prerequisites = { "$WSG_PREREQ$" }
+inline_script = {
+	script = wsg_component/sub/wsg_armor_upgrade_$WSG_HAS_UPGRADE$
+	WSG_UPGRADE = $WSG_UPGRADE$
+}
+inline_script = {
+	script = wsg_component/sub/wsg_armor_cost_$WSG_COST_MODE$
+	WSG_COST_TIER = $WSG_COST_TIER$
+	WSG_COST_SIZE = $WSG_DEF_SIZE$
+	WSG_RARE_1 = $WSG_RARE_1$
+	WSG_RARE_2 = $WSG_RARE_2$
+}
+inline_script = {
+	script = wsg_component/sub/wsg_armor_ai_$WSG_AI_MODE$
+	WSG_AI_WEIGHT = $WSG_AI_WEIGHT$
+}
