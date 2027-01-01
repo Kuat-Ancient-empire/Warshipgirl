@@ -58,6 +58,77 @@ wg_astesia_portrait_3 = {
 	effect = { } #no need
 }
 
+wg_astesia_portrait_4 = {
+	potential = { 
+		exists = event_target:wg_astesia_own_country
+		event_target:wg_astesia_own_country = {
+			check_variable = { which = wg_astesia_cloth value = 4 }
+			OR = {
+				has_country_flag = get_wg_astesia
+				is_same_value = event_target:wg_astesia_own_country
+			}
+		}
+	}
+	allow = { always = yes }
+	effect = { } #no need
+}
+wg_astesia_portrait_5 = {
+	potential = { 
+		exists = event_target:wg_astesia_own_country
+		event_target:wg_astesia_own_country = {
+			check_variable = { which = wg_astesia_cloth value = 5 }
+			OR = {
+				has_country_flag = get_wg_astesia
+				is_same_value = event_target:wg_astesia_own_country
+			}
+		}
+	}
+	allow = { always = yes }
+	effect = { } #no need
+}
+wg_astesia_portrait_6 = {
+	potential = { 
+		exists = event_target:wg_astesia_own_country
+		event_target:wg_astesia_own_country = {
+			check_variable = { which = wg_astesia_cloth value = 6 }
+			OR = {
+				has_country_flag = get_wg_astesia
+				is_same_value = event_target:wg_astesia_own_country
+			}
+		}
+	}
+	allow = { always = yes }
+	effect = { } #no need
+}
+wg_astesia_portrait_7 = {
+	potential = { 
+		exists = event_target:wg_astesia_own_country
+		event_target:wg_astesia_own_country = {
+			check_variable = { which = wg_astesia_cloth value = 7 }
+			OR = {
+				has_country_flag = get_wg_astesia
+				is_same_value = event_target:wg_astesia_own_country
+			}
+		}
+	}
+	allow = { always = yes }
+	effect = { } #no need
+}
+wg_astesia_portrait_8 = {
+	potential = { 
+		exists = event_target:wg_astesia_own_country
+		event_target:wg_astesia_own_country = {
+			check_variable = { which = wg_astesia_cloth value = 8 }
+			OR = {
+				has_country_flag = get_wg_astesia
+				is_same_value = event_target:wg_astesia_own_country
+			}
+		}
+	}
+	allow = { always = yes }
+	effect = { } #no need
+}
+
 wg_astesia_cloth_button_prev = {
 	potential = { always = yes }
 	allow = { always = yes }
@@ -67,7 +138,15 @@ wg_astesia_cloth_button_prev = {
 				change_variable = { which = wg_astesia_cloth value = -1 }
 				if = {
 					limit = { check_variable = { which = wg_astesia_cloth value < 0 }}
-					set_variable = { which = wg_astesia_cloth value = 3 }
+					if = {
+						limit = {
+							has_country_flag = wg_astesia_find_self
+						}
+						set_variable = { which = wg_astesia_cloth value = 8 }
+					}
+					else = {
+						set_variable = { which = wg_astesia_cloth value = 4 }
+					}
 				}
 			}
 		}
@@ -82,8 +161,19 @@ wg_astesia_cloth_button_next = {
 			hidden_effect = {
 				change_variable = { which = wg_astesia_cloth value = 1 }
 				if = {
-					limit = { check_variable = { which = wg_astesia_cloth value > 3 }}
-					set_variable = { which = wg_astesia_cloth value = 0 }
+					limit = {
+						has_country_flag = wg_astesia_find_self
+					}
+					if = {
+						limit = { check_variable = { which = wg_astesia_cloth value > 8 }}
+						set_variable = { which = wg_astesia_cloth value = 0 }
+					}
+				}
+				else = {
+					if = {
+						limit = { check_variable = { which = wg_astesia_cloth value > 4 }}
+						set_variable = { which = wg_astesia_cloth value = 0 }
+					}
 				}
 			}
 		}
